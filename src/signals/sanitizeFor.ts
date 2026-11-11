@@ -23,7 +23,13 @@ const ALLOWED = /^[\p{L}\p{N} .,&'\u2019-]+$/u
 export function sanitizeFor(raw: string | null): string | null {
   if (raw === null || raw.length > MAX_RAW_LENGTH) return null
 
-  const value = raw.normalize('NFKC').replace(WHITESPACE_RUN, ' ').trim()
+  const normalized = raw.normalize('NFKC')
+
+  // String.prototype.trim() strips U+FEFF, which would silently drop a leading
+  // or trailing BOM. It is a format character, so reject it outright first.
+  if (normalized.includes('\uFEFF')) return null
+
+  const value = normalized.replace(WHITESPACE_RUN, ' ').trim()
   if (value === '') return null
 
   // Input is already bounded by MAX_RAW_LENGTH, so this allocation is small.

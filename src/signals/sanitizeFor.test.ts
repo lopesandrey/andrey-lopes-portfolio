@@ -124,6 +124,13 @@ describe('sanitizeFor', () => {
       expect(sanitizeFor('\ufeff')).toBeNull()
     })
 
+    it('a leading or trailing BOM is rejected, not trimmed away', () => {
+      expect(sanitizeFor('\ufeffAcme')).toBeNull()
+      expect(sanitizeFor('Acme\ufeff')).toBeNull()
+      expect(sanitizeFor('\ufeff\ufeffAcme Corp\ufeff')).toBeNull()
+      expect(sanitizeFor(' \ufeff Acme ')).toBeNull()
+    })
+
     it('control characters', () => {
       expect(sanitizeFor('Acme\u0000Corp')).toBeNull()
       expect(sanitizeFor('Acme\u0007Corp')).toBeNull()
