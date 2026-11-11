@@ -7,11 +7,15 @@
     "dev": "vite",
     "build": "vite build",
     "check:headers": "node scripts/check-headers.mjs",
+    "check:budget": "node scripts/check-bundle-budget.mjs",
     "check:terms": "node scripts/check-forbidden-terms.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run check:headers"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run check:headers && npm run check:budget"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
     "react": "19.3.1",
