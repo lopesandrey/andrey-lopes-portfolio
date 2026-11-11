@@ -76,7 +76,7 @@ export function deriveSignals(env: BrowserEnv): VisitorSignals {
 
 export function describeAdaptations(signals: VisitorSignals): Adaptation[] {
   const adaptations: Adaptation[] = [
-    { id: 'locale', params: { locale: signals.locale } },
+    { id: 'locale', params: {} },
     { id: 'theme', params: { theme: signals.theme } },
     { id: 'tier', params: { tier: signals.tier } },
   ]

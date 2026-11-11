@@ -14,18 +14,27 @@ The page reads these browser values, all in the browser:
 - pointer type (coarse or fine)
 - color scheme preference and reduced-motion preference
 - the Save-Data preference (`navigator.connection.saveData`)
-- approximate device memory (`navigator.deviceMemory`) and CPU core count (`navigator.hardwareConcurrency`)
-- the referrer, of which only the host is kept (a same-origin referrer is dropped)
-- the `for` query parameter, the only query parameter read (for the optional greeting)
+- approximate device memory (`navigator.deviceMemory`) and CPU core count
+  (`navigator.hardwareConcurrency`)
+- the referrer, of which only the host is kept (a same-origin referrer is
+  dropped)
+- the `for` query parameter, the only query parameter read (for the optional
+  greeting)
 
 The Save-Data preference, device memory and CPU core count are used only to
 choose the tier of the 3D scene (full, lite or poster). No 3D scene is rendered
 yet, so the tier is currently only described in a caption. The other values
-choose the language and theme, and appear in captions; the time zone and local
-time are derived but not displayed.
+choose the language and theme, and appear in captions; the viewport width and
+pointer type feed the tier and the device class; the time zone and local time
+are derived but not displayed.
 
-Nothing about the visitor is sent anywhere. The site makes no network requests
-for visitor data, sets no cookies, uses no storage, and runs no analytics.
+No script on this page sends anything about the visitor anywhere. As with any
+website, the host's servers still see the ordinary request for the page (for
+example the IP address, the User-Agent and the requested URL). The page sets no
+cookies, runs no analytics and uses no storage.
+
+The `for` parameter accepts letters, digits, space and `. , & ' ’ -` (up to 60
+characters); anything else gives the generic greeting.
 
 ## Run it
 
@@ -63,7 +72,9 @@ git config core.hooksPath .githooks
 
 ## Guards
 
-A pre-commit hook runs the forbidden-terms check and, when installed, gitleaks on the staged changes. CI runs the forbidden-terms check over the checked-out tree, including tracked file names, and gitleaks over the full history.
+A pre-commit hook runs the forbidden-terms check and, when installed, gitleaks on the staged changes. CI runs the forbidden-terms check over the checked-out tree, including tracked file names, and gitleaks on the pushed commits.
+
+Before the first publish, run `gitleaks git .` manually over the whole history; CI only scans the commits it is given.
 
 The forbidden terms are never stored in the repository, only their SHA-256 hashes. Each entry is one or two distinctive words; longer entries are rejected by `hash-term`. Add a term with:
 

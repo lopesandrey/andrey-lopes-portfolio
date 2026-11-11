@@ -4,13 +4,14 @@ export const en = {
   'intro.greetingGeneric': 'Hello. Thanks for stopping by.',
   'intro.role':
     'Front-end-led full-stack engineer working with React and TypeScript, learning AI engineering in public.',
-  'intro.privacy': 'Nothing leaves your browser.',
+  'intro.privacy': "This page's code sends nothing about you anywhere.",
   'intro.captionsTitle': 'What your browser told me',
   'lang.toggleLabel': 'Language',
   'lang.en': 'English',
   'lang.pt': 'Português',
-  'adapt.locale': 'I picked the language because your browser lists {locale} as its first choice.',
-  'adapt.theme': 'I used the {theme} theme because your browser asked for it.',
+  'adapt.locale': "I picked the language from your browser's language list, defaulting to English.",
+  'adapt.theme':
+    "I set the {theme} theme from your browser's color-scheme preference, light unless it asks for dark.",
   'adapt.tier':
     'I chose the {tier} version of the 3D scene based on your screen size, input type and device hints.',
   'adapt.motion': 'I turned the animation down because your browser asked for reduced motion.',

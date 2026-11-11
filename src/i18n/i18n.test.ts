@@ -80,7 +80,7 @@ describe('describeAdaptations', () => {
       }),
     )
     expect(describeAdaptations(signals)).toEqual([
-      { id: 'locale', params: { locale: 'pt' } },
+      { id: 'locale', params: {} },
       { id: 'theme', params: { theme: 'dark' } },
       { id: 'tier', params: { tier: 'poster' } },
       { id: 'motion', params: {} },
@@ -97,7 +97,7 @@ describe('describeAdaptations', () => {
       }),
     )
     expect(describeAdaptations(signals)).toEqual([
-      { id: 'locale', params: { locale: 'en' } },
+      { id: 'locale', params: {} },
       { id: 'theme', params: { theme: 'light' } },
       { id: 'tier', params: { tier: 'full' } },
       { id: 'greeting', params: { company: 'Acme' } },
@@ -119,6 +119,11 @@ describe('English dictionary', () => {
       expect(typeof en[key]).toBe('string')
       expect(en[key].trim()).not.toBe('')
     }
+  })
+
+  it('keeps the locale caption free of placeholders and the theme caption on {theme}', () => {
+    expect(en['adapt.locale']).not.toMatch(/\{\w+\}/)
+    expect(en['adapt.theme']).toContain('{theme}')
   })
 
   it('has a caption for every adaptation id', () => {
