@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
-import { findForbidden, hashTerm, parseHashFile } from './check-forbidden-terms.mjs';
+import { findForbidden, hashTerm, parseHashFile, scanFiles } from './check-forbidden-terms.mjs';
 
 const SINGLE = 'zzfakeinternalname';
 const PAIR = 'zzfake pairname';
@@ -81,6 +81,75 @@ describe('findForbidden', () => {
 
   it('finds nothing when the hash set is empty', () => {
     expect(findForbidden(SINGLE, new Set())).toEqual([]);
+  });
+});
+
+describe('findForbidden with identifier-style names', () => {
+  const ACME = new Set([hashTerm('zzacme'), hashTerm('zzacme corp')]);
+  const SINGLE_ONLY = new Set([hashTerm('zzacme')]);
+  const PAIR_ONLY = new Set([hashTerm('zzacme corp')]);
+
+  it.each([
+    ['PascalCase', 'ZzAcmeClient'],
+    ['camelCase', 'const zzAcmeClient = 1'],
+    ['a trailing digit', 'zzacme2'],
+    ['a leading digit', '2zzacme'],
+    ['snake_case', 'zzacme_client'],
+    ['SCREAMING_SNAKE_CASE', 'ZZACME_CLIENT'],
+    ['a domain name', 'zzacme.example.com'],
+    ['an acronym before a word', 'ZZAcmeClient'],
+  ])('finds the single term inside %s', (_label, text) => {
+    expect(findForbidden(text, SINGLE_ONLY)).toEqual([{ line: 1 }]);
+  });
+
+  it.each([
+    ['PascalCase', 'import ZzAcmeCorp'],
+    ['camelCase after a lowercase word', 'zzacmeCorp'],
+    ['SCREAMING_SNAKE_CASE', 'ZZACME_CORP'],
+    ['kebab-case', 'zzacme-corp'],
+    ['two separate words', 'ZzAcme Corp'],
+    ['a pair whose second word is camelCase-attached', 'zzacme CorpLtd'],
+  ])('finds the pair inside %s', (_label, text) => {
+    expect(findForbidden(text, PAIR_ONLY)).toEqual([{ line: 1 }]);
+  });
+
+  it('still reports one finding per line when several forms appear', () => {
+    expect(findForbidden('ZzAcmeClient zzacme2 zzacme_client', ACME)).toEqual([{ line: 1 }]);
+  });
+
+  it('returns no findings for a clean identifier', () => {
+    expect(findForbidden('const UserProfileCard = HttpClient2 + parseURLString', ACME)).toEqual([]);
+  });
+
+  it('does not match when another word separates the pair', () => {
+    expect(findForbidden('ZzAcme Other Corp', PAIR_ONLY)).toEqual([]);
+  });
+
+  it('keeps a hyphenated split of one word from matching', () => {
+    expect(findForbidden('zz-acme', SINGLE_ONLY)).toEqual([]);
+  });
+});
+
+describe('scanFiles path matching', () => {
+  const roots = [];
+  afterAll(() => {
+    for (const root of roots) rmSync(root, { recursive: true, force: true });
+  });
+
+  it('reports a file whose path contains a forbidden term even with a binary or empty body', () => {
+    const root = mkdtempSync(join(tmpdir(), 'forbidden-paths-'));
+    roots.push(root);
+    mkdirSync(join(root, 'public', 'logos'), { recursive: true });
+    writeFileSync(join(root, 'public', 'logos', 'zzacme-logo.png'), Buffer.from([0, 1, 2, 3]));
+    writeFileSync(join(root, 'ZzAcmeCaseStudy.md'), '');
+    writeFileSync(join(root, 'clean.txt'), 'clean\n');
+    const hashes = new Set([hashTerm('zzacme')]);
+    const findings = scanFiles(
+      ['public/logos/zzacme-logo.png', 'ZzAcmeCaseStudy.md', 'clean.txt'],
+      hashes,
+      root,
+    );
+    expect(findings).toEqual(['public/logos/zzacme-logo.png:path', 'ZzAcmeCaseStudy.md:path']);
   });
 });
 
@@ -184,6 +253,23 @@ describe('check-forbidden-terms CLI', () => {
   it('treats a missing hash file as no terms and skips binary files', () => {
     const cwd = makeRepo({ 'notes.txt': `${SINGLE}\n` });
     expect(run(cwd).status).toBe(0);
+  });
+
+  it('exits 1 for a tracked file whose name contains the term, without printing the term', () => {
+    const cwd = makeRepo({
+      'forbidden-terms.sha256': `${hashTerm('zzacme')}\n`,
+      'public/logos/zzacme-logo.svg': '',
+      'src/content/ZzAcmeCaseStudy.md': 'neutral body\n',
+    });
+    const result = run(cwd);
+    expect(result.status).toBe(1);
+    expect(result.output).toContain('public/logos/zzacme-logo.svg:path');
+    expect(result.output).toContain('src/content/ZzAcmeCaseStudy.md:path');
+    // The reported paths are tracked already and are the only place the term may appear.
+    const withoutPaths = result.output
+      .replace('public/logos/zzacme-logo.svg', '')
+      .replace('src/content/ZzAcmeCaseStudy.md', '');
+    expect(withoutPaths.toLowerCase()).not.toContain('zzacme');
   });
 
   it('skips binary files and the lockfile', () => {

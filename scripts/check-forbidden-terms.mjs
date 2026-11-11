@@ -38,10 +38,82 @@ export function hashTerm(term) {
   return sha256(tokens.join(' '));
 }
 
+// Identifier-style names hide word boundaries in letter case and digits
+// ("ZzAcmeClient", "zzacme2"), so the scanner also splits each word run into
+// segments at these boundaries. A word may then be any concatenation of up to
+// MAX_SEGMENTS_PER_WORD consecutive segments of one run, or a whole run, so
+// "ZzAcmeClient" still contains the single word "zzacme". The cap keeps the
+// work linear on long generated strings such as base64 blobs.
+const MAX_SEGMENTS_PER_WORD = 4;
+const SEGMENT_BOUNDARY = /(?<=\p{Ll})(?=\p{Lu})|(?<=\p{Lu})(?=\p{Lu}\p{Ll})|(?<=\p{L})(?=\p{N})|(?<=\p{N})(?=\p{L})/gu;
+
 /**
- * Finds lines containing a forbidden word or adjacent word pair.
+ * Splits a line into lowercase segments. `runStart[i]` is true when segment i
+ * begins a new alphanumeric run, i.e. a separator (space, hyphen, dot, ...) precedes it.
+ */
+function segmentLine(line) {
+  const segments = [];
+  const runStart = [];
+  for (const run of line.normalize('NFKC').match(/[\p{L}\p{N}]+/gu) ?? []) {
+    let first = true;
+    for (const piece of run.replace(SEGMENT_BOUNDARY, ' ').split(' ')) {
+      // Lowercasing can introduce a non-word character, which separates tokens
+      // exactly as it does when a term is hashed.
+      for (const token of piece.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []) {
+        segments.push(token);
+        runStart.push(first);
+        first = false;
+      }
+    }
+  }
+  return { segments, runStart };
+}
+
+/** True when the line contains a hashed word or adjacent word pair. */
+function lineHasForbidden(line, hashes) {
+  const { segments, runStart } = segmentLine(line);
+  const count = segments.length;
+  if (count === 0) return false;
+
+  // runEnd[i]: index of the last segment of the run that contains segment i.
+  const runEnd = new Array(count);
+  for (let i = count - 1; i >= 0; i -= 1) {
+    runEnd[i] = i + 1 < count && !runStart[i + 1] ? runEnd[i + 1] : i;
+  }
+
+  // Inclusive end indexes of every word that starts at segment i.
+  const wordEnds = (i) => {
+    const ends = [];
+    const last = Math.min(runEnd[i], i + MAX_SEGMENTS_PER_WORD - 1);
+    for (let e = i; e <= last; e += 1) ends.push(e);
+    // Only a whole run counts beyond the cap, which keeps long runs linear.
+    if (runStart[i] && runEnd[i] > last) ends.push(runEnd[i]);
+    return ends;
+  };
+
+  for (let i = 0; i < count; i += 1) {
+    let word = '';
+    let cursor = i;
+    for (const end of wordEnds(i)) {
+      word += segments.slice(cursor, end + 1).join('');
+      cursor = end + 1;
+      if (hashes.has(sha256(word))) return true;
+      if (end + 1 >= count) continue;
+      for (const nextEnd of wordEnds(end + 1)) {
+        const next = segments.slice(end + 1, nextEnd + 1).join('');
+        if (hashes.has(sha256(`${word} ${next}`))) return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * Finds lines containing a forbidden word or adjacent word pair, including
+ * words written in camelCase, PascalCase or attached to digits.
  * Matching is per line: a term whose two words sit on different lines is not
  * matched. At most one finding is reported per line, and never the matched text.
+ * A name glued into one lowercase word is only found if that exact word is listed.
  * @param {string} text
  * @param {ReadonlySet<string>} hashes
  * @returns {{ line: number }[]} line numbers are 1-based
@@ -49,16 +121,9 @@ export function hashTerm(term) {
 export function findForbidden(text, hashes) {
   const findings = [];
   if (hashes.size === 0) return findings;
-  const lines = text.split(/\r\n|\r|\n/);
-  for (let index = 0; index < lines.length; index += 1) {
-    const tokens = tokenize(lines[index]);
-    let hit = false;
-    for (let i = 0; i < tokens.length && !hit; i += 1) {
-      if (hashes.has(sha256(tokens[i]))) hit = true;
-      else if (i + 1 < tokens.length && hashes.has(sha256(`${tokens[i]} ${tokens[i + 1]}`))) hit = true;
-    }
-    if (hit) findings.push({ line: index + 1 });
-  }
+  text.split(/\r\n|\r|\n/).forEach((line, index) => {
+    if (lineHasForbidden(line, hashes)) findings.push({ line: index + 1 });
+  });
   return findings;
 }
 
@@ -96,12 +161,15 @@ function isBinary(path) {
  * @param {string[]} files paths relative to `root`
  * @param {ReadonlySet<string>} hashes
  * @param {string} root
- * @returns {string[]} one `<file>:<line>` entry per finding
+ * @returns {string[]} `<file>:<line>` per matching line, and `<file>:path` when the path itself matches
  */
 export function scanFiles(files, hashes, root) {
   const findings = [];
   for (const file of files) {
     if (file === HASH_FILE || file === LOCKFILE) continue;
+    // File and directory names count too, whatever the file contains. The path
+    // is already tracked, so reporting it is fine; the matched text is not.
+    if (findForbidden(file, hashes).length > 0) findings.push(`${file}:path`);
     const full = join(root, file);
     if (!existsSync(full) || isBinary(full)) continue;
     for (const { line } of findForbidden(readFileSync(full, 'utf8'), hashes)) {
