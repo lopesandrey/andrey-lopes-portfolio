@@ -1,5 +1,5 @@
 import { sanitizeFor } from './sanitizeFor'
-import type { BrowserEnv, Tier, VisitorSignals } from './types'
+import type { Adaptation, BrowserEnv, Tier, VisitorSignals } from './types'
 
 function deriveLocale(languages: readonly string[]): VisitorSignals['locale'] {
   const primary = (languages[0] ?? '').split('-')[0]?.toLowerCase()
@@ -72,4 +72,20 @@ export function deriveSignals(env: BrowserEnv): VisitorSignals {
     forCompany: deriveForCompany(env.search),
     tier: chooseTier(env),
   }
+}
+
+export function describeAdaptations(signals: VisitorSignals): Adaptation[] {
+  const adaptations: Adaptation[] = [
+    { id: 'locale', params: { locale: signals.locale } },
+    { id: 'theme', params: { theme: signals.theme } },
+    { id: 'tier', params: { tier: signals.tier } },
+  ]
+  if (signals.reducedMotion) adaptations.push({ id: 'motion', params: {} })
+  if (signals.forCompany !== null) {
+    adaptations.push({ id: 'greeting', params: { company: signals.forCompany } })
+  }
+  if (signals.referrerHost !== null) {
+    adaptations.push({ id: 'referrer', params: { host: signals.referrerHost } })
+  }
+  return adaptations
 }
