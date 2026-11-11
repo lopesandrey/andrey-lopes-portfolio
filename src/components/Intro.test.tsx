@@ -137,12 +137,15 @@ describe('Intro', () => {
 describe('index.html', () => {
   const doc = new DOMParser().parseFromString(html, 'text/html')
 
-  it('has a noscript fallback with the name and a role line', () => {
-    const noscript = doc.querySelector('body noscript')
-    expect(noscript).not.toBeNull()
-    const text = noscript?.textContent ?? ''
-    expect(text).toContain('Andrey Lopes')
-    expect(text).toMatch(/engineer/i)
+  it('has a static fallback with the name and a role line inside the root', () => {
+    const root = doc.querySelector('#root')
+    expect(root).not.toBeNull()
+    expect(root?.querySelector('h1')?.textContent).toBe('Andrey Lopes')
+    expect(root?.querySelector('p')?.textContent ?? '').toMatch(/engineer/i)
+  })
+
+  it('does not depend on a noscript block', () => {
+    expect(doc.querySelector('noscript')).toBeNull()
   })
 
   it('has no inline script and no style attributes', () => {

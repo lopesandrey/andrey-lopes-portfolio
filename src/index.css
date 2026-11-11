@@ -18,6 +18,20 @@
   color-scheme: dark;
 }
 
+/* Dark-mode default before (or without) JavaScript; an explicit data-theme
+   attribute always wins because :not([data-theme]) stops matching. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0f1115;
+    --fg: #eceef3;
+    --muted: #b4b9c6;
+    --accent: #8fb0ff;
+    --surface: #1a1d24;
+    --border: #3a3f4b;
+    color-scheme: dark;
+  }
+}
+
 * {
   box-sizing: border-box;
 }

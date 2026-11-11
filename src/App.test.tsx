@@ -1,5 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { createRoot } from 'react-dom/client'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import html from '../index.html?raw'
 import { App } from './App'
 import * as collect from './signals/collectEnv'
 
@@ -47,6 +49,28 @@ describe('App', () => {
     })
     render(<App />)
     expect(screen.getByRole('heading', { level: 1, name: 'Andrey Lopes' })).toBeTruthy()
+  })
+
+  it('replaces the static fallback markup inside the root when it mounts', () => {
+    const doc = new DOMParser().parseFromString(html, 'text/html')
+    const staticRoot = doc.querySelector('#root')
+    const container = document.createElement('div')
+    container.innerHTML = staticRoot?.innerHTML ?? ''
+    expect(container.querySelector('p')).not.toBeNull()
+    document.body.append(container)
+    const root = createRoot(container)
+    act(() => {
+      root.render(<App />)
+    })
+    expect(container.querySelectorAll('h1')).toHaveLength(1)
+    expect(container.textContent).not.toContain(
+      'Front-end-led full-stack engineer working with React and TypeScript.',
+    )
+    expect(container.querySelector('main')).not.toBeNull()
+    act(() => {
+      root.unmount()
+    })
+    container.remove()
   })
 
   it('collects the environment only once across re-renders', () => {
