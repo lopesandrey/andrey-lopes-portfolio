@@ -6,12 +6,26 @@ greeting and layout to the visitor's browser, without any server-side logic.
 
 ## Privacy
 
-The page reads only: language, time zone, local time, viewport size and pointer
-type, color scheme, reduced-motion preference, the referrer's host, and an
-optional `?for=` greeting parameter. All of this is read and used in the browser.
+The page reads these browser values, all in the browser:
+
+- preferred languages (`navigator.languages`)
+- time zone and local time
+- viewport width
+- pointer type (coarse or fine)
+- color scheme preference and reduced-motion preference
+- the Save-Data preference (`navigator.connection.saveData`)
+- approximate device memory (`navigator.deviceMemory`) and CPU core count (`navigator.hardwareConcurrency`)
+- the referrer, of which only the host is kept (a same-origin referrer is dropped)
+- the `for` query parameter, the only query parameter read (for the optional greeting)
+
+The Save-Data preference, device memory and CPU core count are used only to
+choose the tier of the 3D scene (full, lite or poster). No 3D scene is rendered
+yet, so the tier is currently only described in a caption. The other values
+choose the language and theme, and appear in captions; the time zone and local
+time are derived but not displayed.
 
 Nothing about the visitor is sent anywhere. The site makes no network requests
-for visitor data, sets no cookies, and runs no analytics.
+for visitor data, sets no cookies, uses no storage, and runs no analytics.
 
 ## Run it
 
