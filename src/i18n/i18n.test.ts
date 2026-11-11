@@ -35,11 +35,16 @@ describe('translate', () => {
     expect(translate('en', 'intro.greetingCompany', { company: '{host}' })).toContain('{host}')
   })
 
-  it('ignores inherited object properties as params', () => {
-    expect(translate('en', 'adapt.referrer', {})).toContain('{host}')
-    const dictionaries = { en: { 'adapt.referrer': 'From {constructor}.' } }
-    expect(translateWith(dictionaries, 'en', 'adapt.referrer')).toBe('From {constructor}.')
-  })
+  it.each(['constructor', 'toString', 'hasOwnProperty', '__proto__'])(
+    'leaves an inherited-name placeholder {%s} untouched when params are given',
+    (name) => {
+      const dictionaries = { en: { 'adapt.referrer': `From {${name}}.` } }
+      expect(translateWith(dictionaries, 'en', 'adapt.referrer', {})).toBe(`From {${name}}.`)
+      expect(translateWith(dictionaries, 'en', 'adapt.referrer', { host: 'example.org' })).toBe(
+        `From {${name}}.`,
+      )
+    },
+  )
 
   it('falls back to English when the key is missing in the locale', () => {
     const partialPt = { 'intro.privacy': 'privacy in pt' }
