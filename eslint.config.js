@@ -11,7 +11,18 @@ export default tseslint.config(
     files: ['src/**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },
     plugins: { 'react-hooks': reactHooks },
-    rules: reactHooks.configs.recommended.rules,
+    rules: {
+      ...reactHooks.configs.recommended.rules,
+      // eslint-plugin-react is not installed, so use a core rule to keep
+      // untrusted text out of raw HTML sinks.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message: 'dangerouslySetInnerHTML is forbidden; render text as React children.',
+        },
+      ],
+    },
   },
   {
     files: ['*.config.{js,ts}', 'scripts/**/*.mjs'],
