@@ -123,16 +123,78 @@ describe('measureDist', () => {
     expect(measureDist(dist).jsGzipBytes).toBe(js);
   });
 
-  it('throws when a referenced file is missing', () => {
+  it('throws the explicit message when a referenced file is missing', () => {
     writeIndex('<!doctype html><script type="module" src="/assets/missing.js"></script>');
 
-    expect(() => measureDist(dist)).toThrow(/missing\.js/);
+    expect(() => measureDist(dist)).toThrow(
+      'index.html references /assets/missing.js, but the file is missing from dist',
+    );
   });
 
-  it('rejects a reference that escapes dist', () => {
+  it('rejects an absolute reference that escapes dist', () => {
     writeFileSync(join(root, 'outside.js'), 'outside'.repeat(10));
     writeIndex('<!doctype html><script type="module" src="/../outside.js"></script>');
 
-    expect(() => measureDist(dist)).toThrow(/outside\.js|escape|outside/);
+    expect(() => measureDist(dist)).toThrow(
+      'index.html references /../outside.js, which escapes dist',
+    );
+  });
+
+  it('rejects a relative reference that escapes dist', () => {
+    writeFileSync(join(root, 'x.js'), 'outside'.repeat(10));
+    writeIndex('<!doctype html><script type="module" src="../x.js"></script>');
+
+    expect(() => measureDist(dist)).toThrow('index.html references ../x.js, which escapes dist');
+  });
+
+  it.each([
+    ['an https URL', 'https://cdn.example.org/a.js'],
+    ['an http URL', 'http://cdn.example.org/a.js'],
+    ['a protocol-relative URL', '//cdn.example.org/a.js'],
+  ])('rejects %s as external', (_label, url) => {
+    writeIndex(`<!doctype html><script type="module" src="${url}"></script>`);
+
+    expect(() => measureDist(dist)).toThrow(`index.html references ${url}, an external URL`);
+  });
+
+  it('throws when index.html itself is missing', () => {
+    expect(() => measureDist(dist)).toThrow(/index\.html is missing from .*dist; run npm run build first/);
+  });
+
+  it.each([
+    ['a query string', '/assets/a.js?v=1'],
+    ['a fragment', '/assets/a.js#x'],
+    ['a query string and a fragment', '/assets/a.js?v=1#x'],
+  ])('strips %s before resolving the file', (_label, url) => {
+    const js = writeAsset('assets/a.js', 'entry'.repeat(100));
+    writeIndex(`<!doctype html><script type="module" src="${url}"></script>`);
+
+    expect(measureDist(dist).jsGzipBytes).toBe(js);
+  });
+
+  it('reads a stylesheet link whose href comes before rel', () => {
+    const css = writeAsset('assets/a.css', 'body{color:red}'.repeat(50));
+    writeIndex('<!doctype html><link href="/assets/a.css" rel="stylesheet">');
+
+    expect(measureDist(dist)).toEqual({ jsGzipBytes: 0, cssGzipBytes: css });
+  });
+
+  it('ignores a commented-out script tag', () => {
+    const js = writeAsset('assets/a.js', 'entry'.repeat(100));
+    writeIndex(`<!doctype html>
+      <!-- <script type="module" src="/assets/commented.js"></script> -->
+      <script type="module" src="/assets/a.js"></script>`);
+
+    expect(measureDist(dist).jsGzipBytes).toBe(js);
+  });
+
+  it('counts a file referenced twice only once', () => {
+    const js = writeAsset('assets/a.js', 'entry'.repeat(100));
+    writeIndex(`<!doctype html>
+      <link rel="modulepreload" href="/assets/a.js">
+      <script type="module" src="/assets/a.js"></script>
+      <script type="module" src="/assets/a.js?v=2"></script>`);
+
+    expect(measureDist(dist).jsGzipBytes).toBe(js);
   });
 });

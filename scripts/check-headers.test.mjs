@@ -157,6 +157,64 @@ describe('checkHeaders: weakened values', () => {
   });
 });
 
+describe('checkHeaders: parsing edge cases', () => {
+  it('uses the first occurrence of a duplicated CSP directive, as browsers do', () => {
+    const csp = `${GOOD_DIRECTIVES.join('; ')}; script-src 'self' 'unsafe-eval'`;
+    expect(checkHeaders(headersFile({ 'Content-Security-Policy': csp }), EMPTY_HTML)).toEqual([]);
+
+    const first = GOOD_DIRECTIVES.join('; ').replace("script-src 'self'", "script-src 'self' https://a.example");
+    const violations = checkHeaders(
+      headersFile({ 'Content-Security-Policy': `${first}; script-src 'self'` }),
+      EMPTY_HTML,
+    );
+    expect(violations).toHaveLength(1);
+    expect(violations[0]).toContain('script-src must be exactly');
+  });
+
+  it('treats Content-Security-Policy-Report-Only as a missing CSP', () => {
+    const violations = checkHeaders(
+      headersFile({
+        'Content-Security-Policy': null,
+        'Content-Security-Policy-Report-Only': GOOD_DIRECTIVES.join('; '),
+      }),
+      EMPTY_HTML,
+    );
+    expect(violations).toEqual(['Content-Security-Policy is missing from the /* block']);
+  });
+
+  it('flags an uppercase <SCRIPT> without src as an inline script', () => {
+    const html = '<!doctype html><html><body><SCRIPT>alert(1)</SCRIPT></body></html>';
+    expect(checkHeaders(headersFile(), html)).toEqual([
+      'index.html: inline <script> without src is forbidden',
+    ]);
+  });
+
+  it("matches CSP keywords case-insensitively ('UNSAFE-INLINE')", () => {
+    const violations = checkHeaders(
+      headersFile({
+        'Content-Security-Policy': cspReplacing('script-src', "script-src 'self' 'UNSAFE-INLINE'"),
+      }),
+      EMPTY_HTML,
+    );
+    expect(violations).toContain("Content-Security-Policy: 'unsafe-inline' is forbidden (found in script-src)");
+  });
+
+  it('accepts CRLF line endings in the _headers file', () => {
+    const crlf = headersFile().replace(/\n/g, '\r\n');
+    expect(crlf).toContain('\r\n');
+    expect(checkHeaders(crlf, EMPTY_HTML)).toEqual([]);
+  });
+
+  it('flags HSTS without a max-age directive', () => {
+    const violations = checkHeaders(
+      headersFile({ 'Strict-Transport-Security': 'includeSubDomains' }),
+      EMPTY_HTML,
+    );
+    expect(violations).toHaveLength(1);
+    expect(violations[0]).toContain('Strict-Transport-Security: max-age must be at least');
+  });
+});
+
 describe('checkHeaders: header placement and matching', () => {
   it('flags every required header that appears only under another path block', () => {
     const violations = checkHeaders(headersFile({}, '/index.html'), EMPTY_HTML);

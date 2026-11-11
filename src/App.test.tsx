@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import html from '../index.html?raw'
 import { App } from './App'
 import * as collect from './signals/collectEnv'
+import { expectNoAxeViolations } from './test/axe'
 
 describe('App', () => {
   beforeEach(() => {
@@ -13,6 +14,7 @@ describe('App', () => {
 
   afterEach(() => {
     vi.restoreAllMocks()
+    window.history.pushState({}, '', '/')
   })
 
   it('renders a main landmark', () => {
@@ -49,6 +51,26 @@ describe('App', () => {
     })
     render(<App />)
     expect(screen.getByRole('heading', { level: 1, name: 'Andrey Lopes' })).toBeTruthy()
+    expect(document.documentElement.lang).toBe('en')
+    expect(document.documentElement.dataset.theme).toBe('light')
+  })
+
+  it('greets the company from the real ?for= parameter, taking the first value', () => {
+    window.history.pushState({}, '', '/?for=Acme%20Corp&for=x')
+    render(<App />)
+    expect(screen.getByText('Hello, Acme Corp. Thanks for stopping by.')).toBeTruthy()
+  })
+
+  it('shows the generic greeting and no markup for a hostile ?for= value', () => {
+    window.history.pushState({}, '', '/?for=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E')
+    const { container } = render(<App />)
+    expect(screen.getByText('Hello. Thanks for stopping by.')).toBeTruthy()
+    expect(container.querySelector('img')).toBeNull()
+  })
+
+  it('has no axe violations on the full page', async () => {
+    const { container } = render(<App />)
+    await expectNoAxeViolations(container)
   })
 
   it('replaces the static fallback markup inside the root when it mounts', () => {
