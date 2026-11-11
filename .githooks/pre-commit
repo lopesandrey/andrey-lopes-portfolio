@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+node scripts/check-forbidden-terms.mjs
+
+if command -v gitleaks >/dev/null 2>&1; then
+  if gitleaks git --help >/dev/null 2>&1; then
+    gitleaks git --pre-commit --staged
+  else
+    gitleaks protect --staged
+  fi
+else
+  echo "Note: gitleaks is not installed, skipping the staged secret scan."
+fi
