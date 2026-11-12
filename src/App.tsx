@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
+import { GraphDemo } from './components/GraphDemo'
 import { Intro } from './components/Intro'
-import type { Locale } from './i18n'
+import { Lenses } from './components/Lenses'
+import { RagDemo } from './components/RagDemo'
+import { makeTranslator, type Locale } from './i18n'
 import { collectEnv, SAFE_ENV } from './signals/collectEnv'
 import { deriveSignals } from './signals/deriveSignals'
 import type { VisitorSignals } from './signals/types'
@@ -30,6 +33,10 @@ export function App() {
   return (
     <main className="page">
       <Intro signals={signals} locale={locale} onLocaleChange={setLocale} />
+      <Lenses locale={locale} />
+      <RagDemo locale={locale} />
+      <GraphDemo locale={locale} />
+      <footer className="footer">{makeTranslator(locale)('footer.note')}</footer>
     </main>
   )
 }

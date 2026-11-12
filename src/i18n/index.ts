@@ -37,3 +37,7 @@ export function translate(
 ): string {
   return translateWith(dictionaries, locale, key, params)
 }
+
+export function makeTranslator(locale: Locale) {
+  return (key: MessageKey, params?: Record<string, string>): string => translate(locale, key, params)
+}

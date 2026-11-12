@@ -5,6 +5,8 @@ import type { VisitorSignals } from '../signals/types'
 
 const OWNER_NAME = 'Andrey Lopes'
 
+const CHIPS = ['React', 'TypeScript', 'RAG', 'GraphRAG', 'MCP', 'Fine-tuning'] as const
+
 const LOCALES: readonly { locale: Locale; labelKey: 'lang.en' | 'lang.pt' }[] = [
   { locale: 'en', labelKey: 'lang.en' },
   { locale: 'pt', labelKey: 'lang.pt' },
@@ -54,8 +56,16 @@ export function Intro({ signals, locale, onLocaleChange }: IntroProps) {
         {OWNER_NAME}
       </h1>
       <p className="intro-role">{t('intro.role')}</p>
+      <ul className="chips" aria-hidden="true">
+        {CHIPS.map((chip) => (
+          <li key={chip}>{chip}</li>
+        ))}
+      </ul>
       <p className="intro-greeting">{greeting}</p>
       <p className="intro-privacy">{t('intro.privacy')}</p>
+      <a className="cta" href="#demos">
+        {t('hero.cta')}
+      </a>
       <section className="captions" aria-labelledby={captionsId}>
         <h2 id={captionsId} className="captions-title">
           {t('intro.captionsTitle')}
