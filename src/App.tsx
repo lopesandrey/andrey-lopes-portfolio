@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react'
-import { FtDemo } from './components/FtDemo'
-import { GraphDemo } from './components/GraphDemo'
 import { Intro } from './components/Intro'
-import { Lenses } from './components/Lenses'
-import { McpDemo } from './components/McpDemo'
-import { RagDemo } from './components/RagDemo'
+import { Labs } from './components/Labs'
+import { Contact, Experience, Skills, Work } from './components/Profile'
 import { makeTranslator, type Locale } from './i18n'
 import { collectEnv, SAFE_ENV } from './signals/collectEnv'
 import { deriveSignals } from './signals/deriveSignals'
@@ -49,11 +46,11 @@ export function App() {
           </button>
         }
       />
-      <Lenses locale={locale} />
-      <RagDemo locale={locale} />
-      <GraphDemo locale={locale} />
-      <McpDemo locale={locale} />
-      <FtDemo locale={locale} />
+      <Work locale={locale} />
+      <Experience locale={locale} />
+      <Skills locale={locale} />
+      <Labs locale={locale} />
+      <Contact locale={locale} />
       <footer className="footer">{makeTranslator(locale)('footer.note')}</footer>
     </main>
   )

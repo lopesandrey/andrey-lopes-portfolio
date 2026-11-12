@@ -3,22 +3,30 @@ import { describe, expect, it } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe'
 import { GraphDemo } from './GraphDemo'
 import { FtDemo } from './FtDemo'
-import { Lenses } from './Lenses'
+import { Labs } from './Labs'
 import { McpDemo } from './McpDemo'
 import { RagDemo } from './RagDemo'
 
-describe('Lenses', () => {
-  it('lists four lenses and marks three as running', () => {
-    render(<Lenses locale="en" />)
-    expect(screen.getAllByRole('listitem')).toHaveLength(4)
-    expect(screen.getAllByText('Runs in your browser now')).toHaveLength(3)
+describe('Labs', () => {
+  it('offers four labs, shows one at a time and switches on click', () => {
+    render(<Labs locale="en" />)
+    expect(screen.getAllByRole('button', { pressed: false }).length).toBe(3)
+    expect(screen.getByRole('heading', { name: 'RAG: retrieve before you answer' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /MCP server/ }))
+    expect(screen.getByRole('heading', { name: 'MCP: let any assistant use the data' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'RAG: retrieve before you answer' })).toBeNull()
+  })
+
+  it('labels the fine-tuning lab as a preview with sample numbers', () => {
+    render(<Labs locale="en" />)
     expect(screen.getAllByText('Preview with sample numbers')).toHaveLength(1)
+    expect(screen.getAllByText('Runs in your browser now')).toHaveLength(3)
   })
 
   it('has no accessibility violations in either language', async () => {
-    const { container, rerender } = render(<Lenses locale="en" />)
+    const { container, rerender } = render(<Labs locale="en" />)
     await expectNoAxeViolations(container)
-    rerender(<Lenses locale="pt" />)
+    rerender(<Labs locale="pt" />)
     await expectNoAxeViolations(container)
   })
 })

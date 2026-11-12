@@ -17,10 +17,10 @@ export const en = {
   'adapt.motion': 'I turned the animation down because your browser asked for reduced motion.',
   'adapt.greeting': 'I greeted {company} by name because the link you followed included it.',
   'adapt.referrer': 'I noticed you arrived from {host}, the site your browser said linked here.',
-  'hero.cta': 'Explore the demos',
-  'lenses.title': 'One dataset, four lenses',
+  'hero.cta': 'See my work',
+  'lenses.title': 'Labs: AI engineering in practice',
   'lenses.intro':
-    'Every demo here works on the same public data, the React Router documentation, so you can compare how each technique sees it. Each card says what it is and whether it runs yet.',
+    'Things I built to learn and to show how these techniques work. All four use the same public data, the React Router documentation, so you can compare how each one sees it. Pick one.',
   'lens.rag.name': 'RAG',
   'lens.rag.desc':
     'Finds the passages most relevant to a question and hands them to a language model as context.',
@@ -101,6 +101,43 @@ export const en = {
   'ft.tuned': 'Tuned',
   'ft.honesty':
     'A small held-out set gives rough numbers, not proof. The real page will state the number of questions, the model, the training cost and the failures too.',
+  'hero.cta2': 'Try the labs',
+  'stat.years': 'years building web applications',
+  'stat.load': 'faster load after a routing rework',
+  'stat.tests': 'test files in the codebase I maintained',
+  'exp.title': 'Experience',
+  'exp.venturus.period': 'Mar 2020 to Nov 2026',
+  'exp.venturus.role': 'Development Analyst, Venturus',
+  'exp.venturus.summary':
+    'Built web applications for North American enterprise clients, in React, Node.js and TypeScript. Most recently the front and back end of a supplier and contract management platform for a large technology company.',
+  'exp.mb.period': 'Aug 2019 to Feb 2020',
+  'exp.mb.role': 'Front-end Web Developer, MB Labs',
+  'exp.mb.summary': 'First professional role: Angular and TypeScript front end on a .NET back end.',
+  'work.title': 'Selected work',
+  'work.intro': 'Client work is confidential, so projects are described without names. Numbers are from my own records.',
+  'work.1.title': 'Role-based access control, end to end',
+  'work.1.body':
+    'Designed and built access control across front and back end, with new admin profiles, plus a rebuilt purchase-order screen and account menu with accessibility in mind.',
+  'work.2.title': 'Routing and load time',
+  'work.2.body':
+    'Main front-end contributor on a budgeting system with approval flows. Reorganizing the routing cut load time by about 50%.',
+  'work.3.title': 'Tests and observability',
+  'work.3.body':
+    'Maintained a codebase with more than 130 test files, set up Sentry from scratch and reduced the complexity flagged by SonarQube.',
+  'work.4.title': 'Modernization',
+  'work.4.body':
+    'Moved projects to Vite and Vitest, upgraded Ant Design, and rewrote a legacy Java and JavaFX data-analysis system in React.',
+  'work.5.title': 'AI-assisted engineering',
+  'work.5.body':
+    'Built a personal workflow on Claude Code that takes a task to a pull request with human review at the end, and an MCP server that reviews code against a team standard.',
+  'skills.title': 'Skills',
+  'skills.frontend': 'Front end',
+  'skills.backend': 'Back end',
+  'skills.quality': 'Quality and operations',
+  'skills.ai': 'AI engineering',
+  'contact.title': 'Let us talk',
+  'contact.body':
+    'I am looking for a full-stack or front-end engineer role, ideally in a team that cares about quality and the practical use of AI in development.',
 } as const
 
 export type MessageKey = keyof typeof en

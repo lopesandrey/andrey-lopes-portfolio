@@ -22,10 +22,10 @@ export const pt: Record<MessageKey, string> = {
   'adapt.greeting': 'Cumprimentei {company} pelo nome porque o link que você seguiu incluía isso.',
   'adapt.referrer':
     'Percebi que você chegou de {host}, o site que o seu navegador disse ter apontado para cá.',
-  'hero.cta': 'Explorar as demos',
-  'lenses.title': 'Um conjunto de dados, quatro lentes',
+  'hero.cta': 'Ver meus trabalhos',
+  'lenses.title': 'Laboratório: engenharia de IA na prática',
   'lenses.intro':
-    'Todas as demos usam os mesmos dados públicos, a documentação do React Router, para você comparar como cada técnica enxerga o mesmo conteúdo. Cada cartão diz o que é e se já funciona.',
+    'Coisas que construí para aprender e para mostrar como essas técnicas funcionam. As quatro usam os mesmos dados públicos, a documentação do React Router, para você comparar como cada uma enxerga o conteúdo. Escolha uma.',
   'lens.rag.name': 'RAG',
   'lens.rag.desc':
     'Encontra os trechos mais relevantes para uma pergunta e entrega a um modelo de linguagem como contexto.',
@@ -106,4 +106,41 @@ export const pt: Record<MessageKey, string> = {
   'ft.tuned': 'Ajustado',
   'ft.honesty':
     'Um conjunto reservado pequeno dá números aproximados, não uma prova. A página real vai informar o número de perguntas, o modelo, o custo do treino e também as falhas.',
+  'hero.cta2': 'Testar o laboratório',
+  'stat.years': 'anos criando aplicações web',
+  'stat.load': 'mais rápido no carregamento após refazer o roteamento',
+  'stat.tests': 'arquivos de teste no código que mantive',
+  'exp.title': 'Experiência',
+  'exp.venturus.period': 'mar 2020 a nov 2026',
+  'exp.venturus.role': 'Analista de Desenvolvimento, Venturus',
+  'exp.venturus.summary':
+    'Criei aplicações web para clientes corporativos norte-americanos, com React, Node.js e TypeScript. Mais recentemente, o front-end e o back-end de uma plataforma de gestão de fornecedores e contratos para uma grande empresa de tecnologia.',
+  'exp.mb.period': 'ago 2019 a fev 2020',
+  'exp.mb.role': 'Desenvolvedor Web Front-end, MB Labs',
+  'exp.mb.summary': 'Primeiro trabalho na área: front-end em Angular e TypeScript sobre um back-end .NET.',
+  'work.title': 'Trabalhos selecionados',
+  'work.intro': 'Os projetos de clientes são confidenciais, então aparecem sem nomes. Os números são dos meus próprios registros.',
+  'work.1.title': 'Controle de acesso por perfis, de ponta a ponta',
+  'work.1.body':
+    'Projetei e construí o controle de acesso no front-end e no back-end, com novos perfis de administrador, além de refazer a tela de pedidos de compra e o menu da conta com foco em acessibilidade.',
+  'work.2.title': 'Roteamento e tempo de carregamento',
+  'work.2.body':
+    'Principal contribuidor de front-end em um sistema de orçamentos com fluxos de aprovação. Reorganizar o roteamento reduziu o tempo de carregamento em cerca de 50%.',
+  'work.3.title': 'Testes e observabilidade',
+  'work.3.body':
+    'Mantive um código com mais de 130 arquivos de teste, configurei o Sentry do zero e reduzi a complexidade apontada pelo SonarQube.',
+  'work.4.title': 'Modernização',
+  'work.4.body':
+    'Migrei projetos para Vite e Vitest, atualizei o Ant Design e reescrevi em React um sistema legado de análise de dados em Java e JavaFX.',
+  'work.5.title': 'Engenharia assistida por IA',
+  'work.5.body':
+    'Criei um fluxo pessoal com Claude Code que leva uma tarefa até o pull request com revisão humana no final, e um servidor MCP que revisa código seguindo o padrão do time.',
+  'skills.title': 'Habilidades',
+  'skills.frontend': 'Front-end',
+  'skills.backend': 'Back-end',
+  'skills.quality': 'Qualidade e operação',
+  'skills.ai': 'Engenharia de IA',
+  'contact.title': 'Vamos conversar',
+  'contact.body':
+    'Estou buscando uma vaga de engenheiro full-stack ou front-end, de preferência em um time que se importa com qualidade e com o uso prático de IA no desenvolvimento.',
 }

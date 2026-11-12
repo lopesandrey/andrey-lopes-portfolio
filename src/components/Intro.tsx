@@ -1,11 +1,12 @@
 import { useId, type ReactNode } from 'react'
 import { translate, type Locale } from '../i18n'
+import { Stats } from './Profile'
 import { describeAdaptations } from '../signals/deriveSignals'
 import type { VisitorSignals } from '../signals/types'
 
 const OWNER_NAME = 'Andrey Lopes'
 
-const CHIPS = ['React', 'TypeScript', 'RAG', 'GraphRAG', 'MCP', 'Fine-tuning'] as const
+const CHIPS = ['React', 'TypeScript', 'Node.js', 'Claude Code', 'MCP', 'RAG'] as const
 
 const LOCALES: readonly { locale: Locale; labelKey: 'lang.en' | 'lang.pt' }[] = [
   { locale: 'en', labelKey: 'lang.en' },
@@ -68,9 +69,15 @@ export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps)
       </ul>
       <p className="intro-greeting">{greeting}</p>
       <p className="intro-privacy">{t('intro.privacy')}</p>
-      <a className="cta" href="#demos">
-        {t('hero.cta')}
-      </a>
+      <div className="hero-actions">
+        <a className="cta" href="#work">
+          {t('hero.cta')}
+        </a>
+        <a className="cta cta-outline" href="#labs">
+          {t('hero.cta2')}
+        </a>
+      </div>
+      <Stats locale={locale} />
       <section className="captions" aria-labelledby={captionsId}>
         <h2 id={captionsId} className="captions-title">
           {t('intro.captionsTitle')}
