@@ -11,7 +11,7 @@ interface Lens {
 const LENSES: readonly Lens[] = [
   { id: 'rag', name: 'lens.rag.name', desc: 'lens.rag.desc', live: true, href: '#rag' },
   { id: 'graph', name: 'lens.graph.name', desc: 'lens.graph.desc', live: true, href: '#graph' },
-  { id: 'mcp', name: 'lens.mcp.name', desc: 'lens.mcp.desc', live: false, href: null },
+  { id: 'mcp', name: 'lens.mcp.name', desc: 'lens.mcp.desc', live: true, href: '#mcp' },
   { id: 'ft', name: 'lens.ft.name', desc: 'lens.ft.desc', live: false, href: null },
 ]
 

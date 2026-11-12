@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type ReactNode } from 'react'
 import { translate, type Locale } from '../i18n'
 import { describeAdaptations } from '../signals/deriveSignals'
 import type { VisitorSignals } from '../signals/types'
@@ -16,12 +16,14 @@ interface IntroProps {
   signals: VisitorSignals
   locale: Locale
   onLocaleChange: (locale: Locale) => void
+  /** Extra controls rendered next to the language toggle (for example the theme toggle). */
+  controls?: ReactNode
 }
 
 // Every value that comes from the visitor's environment (company, referrer
 // host) is passed to translate() and rendered as a React text node, so it can
 // never be interpreted as markup.
-export function Intro({ signals, locale, onLocaleChange }: IntroProps) {
+export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps) {
   const titleId = useId()
   const captionsId = useId()
   const t = (key: Parameters<typeof translate>[1], params?: Record<string, string>) =>
@@ -38,6 +40,8 @@ export function Intro({ signals, locale, onLocaleChange }: IntroProps) {
 
   return (
     <section className={fadeIn} aria-labelledby={titleId}>
+      <div className="toolbar">
+      {controls}
       <div className="lang-toggle" role="group" aria-label={t('lang.toggleLabel')}>
         {LOCALES.map((option) => (
           <button
@@ -51,6 +55,7 @@ export function Intro({ signals, locale, onLocaleChange }: IntroProps) {
             {t(option.labelKey)}
           </button>
         ))}
+      </div>
       </div>
       <h1 id={titleId} className="intro-name">
         {OWNER_NAME}

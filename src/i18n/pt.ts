@@ -15,7 +15,7 @@ export const pt: Record<MessageKey, string> = {
   'adapt.locale':
     'Escolhi o idioma a partir da lista de idiomas do seu navegador, com inglês como padrão.',
   'adapt.theme':
-    'Defini o tema {theme} a partir da preferência de esquema de cores do seu navegador, claro, a menos que ele peça escuro.',
+    'Defini o tema {theme} a partir da preferência de esquema de cores do seu navegador, claro, a menos que ele peça escuro. O botão acima sobrescreve essa escolha.',
   'adapt.tier':
     'Classifiquei o seu dispositivo como {tier} pelo tamanho da tela, pelo tipo de entrada e por pistas do dispositivo; uma cena 3D, planejada para a próxima etapa, usará isso para decidir quanto desenhar.',
   'adapt.motion': 'Reduzi as animações porque o seu navegador pediu menos movimento.',
@@ -75,5 +75,14 @@ export const pt: Record<MessageKey, string> = {
   'rel.navigatesTo': 'navega para',
   'rel.tracks': 'acompanha',
   'footer.note':
-    'Construído em público, uma demo de cada vez. O servidor MCP ao vivo, a avaliação de fine-tuning e uma estação com Claude estão planejados para a próxima etapa.',
+    'Construído em público, uma demo de cada vez. Planejado para a próxima etapa: o handler MCP como servidor remoto público, uma avaliação de fine-tuning e uma estação com Claude.',
+  'theme.dark': 'Modo escuro',
+  'mcp.title': 'MCP: deixe qualquer assistente usar os dados',
+  'mcp.explain':
+    'MCP (Model Context Protocol) é um padrão para um assistente de IA chamar ferramentas. Este é um handler MCP de verdade, somente leitura, com três ferramentas sobre as mesmas notas e o mesmo grafo. Escolha uma requisição, edite se quiser e envie: você vê o JSON exato que um assistente enviaria e receberia. Por enquanto roda no seu navegador; o plano é servir o mesmo handler como um servidor remoto público, com limite de uso.',
+  'mcp.templates': 'Exemplos de requisição',
+  'mcp.request': 'Requisição (JSON-RPC)',
+  'mcp.send': 'Enviar requisição',
+  'mcp.response': 'Resposta',
+  'mcp.waiting': 'Clique em "Enviar requisição" para ver a resposta.',
 }

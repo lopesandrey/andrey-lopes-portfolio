@@ -66,11 +66,17 @@ body {
   padding: 1.5rem 1.25rem 4rem;
 }
 
-.lang-toggle {
+.toolbar {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   justify-content: flex-end;
   margin-bottom: 2rem;
+}
+
+.lang-toggle {
+  display: flex;
+  gap: 0.5rem;
 }
 
 .lang-button {
@@ -508,4 +514,46 @@ a {
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.mcp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 52rem) {
+  .mcp-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.code,
+.code-out {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.code {
+  resize: vertical;
+}
+
+.code-out {
+  min-height: 15rem;
+  margin: 0;
+  padding: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cta-small {
+  margin: 0.75rem 0 0;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }

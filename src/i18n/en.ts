@@ -11,7 +11,7 @@ export const en = {
   'lang.pt': 'Português',
   'adapt.locale': "I picked the language from your browser's language list, defaulting to English.",
   'adapt.theme':
-    "I set the {theme} theme from your browser's color-scheme preference, light unless it asks for dark.",
+    "I set the {theme} theme from your browser's color-scheme preference, light unless it asks for dark. The button above overrides it.",
   'adapt.tier':
     'I rated your device {tier} from its screen size, input type and device hints; a 3D scene, planned next, will use that to decide how much to draw.',
   'adapt.motion': 'I turned the animation down because your browser asked for reduced motion.',
@@ -70,7 +70,16 @@ export const en = {
   'rel.navigatesTo': 'navigates to',
   'rel.tracks': 'tracks',
   'footer.note':
-    'Built in the open, one demo at a time. The live MCP server, the fine-tuning evaluation and a Claude-powered station are planned next.',
+    'Built in the open, one demo at a time. Planned next: the MCP handler as a public remote server, a fine-tuning evaluation and a Claude-powered station.',
+  'theme.dark': 'Dark mode',
+  'mcp.title': 'MCP: let any assistant use the data',
+  'mcp.explain':
+    'MCP (Model Context Protocol) is a standard way for an AI assistant to call tools. This is a real, read-only MCP handler with three tools over the same notes and graph. Pick a request, edit it if you like, and send it: you see the exact JSON an assistant would send and receive. For now it runs in your browser; the same handler is planned to be served as a public remote server, with rate limits.',
+  'mcp.templates': 'Request examples',
+  'mcp.request': 'Request (JSON-RPC)',
+  'mcp.send': 'Send request',
+  'mcp.response': 'Response',
+  'mcp.waiting': 'Press "Send request" to see the response.',
 } as const
 
 export type MessageKey = keyof typeof en

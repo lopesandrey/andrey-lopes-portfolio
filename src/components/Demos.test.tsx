@@ -3,14 +3,15 @@ import { describe, expect, it } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe'
 import { GraphDemo } from './GraphDemo'
 import { Lenses } from './Lenses'
+import { McpDemo } from './McpDemo'
 import { RagDemo } from './RagDemo'
 
 describe('Lenses', () => {
-  it('lists four lenses and marks only two as running', () => {
+  it('lists four lenses and marks three as running', () => {
     render(<Lenses locale="en" />)
     expect(screen.getAllByRole('listitem')).toHaveLength(4)
-    expect(screen.getAllByText('Runs in your browser now')).toHaveLength(2)
-    expect(screen.getAllByText('Planned next')).toHaveLength(2)
+    expect(screen.getAllByText('Runs in your browser now')).toHaveLength(3)
+    expect(screen.getAllByText('Planned next')).toHaveLength(1)
   })
 
   it('has no accessibility violations in either language', async () => {
@@ -66,6 +67,28 @@ describe('GraphDemo', () => {
   it('has no accessibility violations with a concept selected', async () => {
     const { container } = render(<GraphDemo locale="en" />)
     fireEvent.click(screen.getByRole('button', { name: 'Route' }))
+    await expectNoAxeViolations(container)
+  })
+})
+
+describe('McpDemo', () => {
+  it('sends a request and shows the JSON-RPC response', () => {
+    render(<McpDemo locale="en" />)
+    fireEvent.click(screen.getByRole('button', { name: 'search_notes' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Send request' }))
+    expect(screen.getByText(/\\"id\\": \\"error\\"/)).toBeTruthy()
+  })
+
+  it('reports a parse error for invalid JSON instead of throwing', () => {
+    render(<McpDemo locale="en" />)
+    fireEvent.change(screen.getByLabelText('Request (JSON-RPC)'), { target: { value: '{nope' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send request' }))
+    expect(screen.getByText(/Parse error/)).toBeTruthy()
+  })
+
+  it('has no accessibility violations after a response', async () => {
+    const { container } = render(<McpDemo locale="pt" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar requisição' }))
     await expectNoAxeViolations(container)
   })
 })
