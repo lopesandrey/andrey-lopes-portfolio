@@ -48,6 +48,7 @@ export function Experience({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
     <section className="block" id="experience" aria-labelledby="experience-title">
+      <p className="eyebrow">02 / {t('nav.experience')}</p>
       <h2 id="experience-title" className="block-title">
         {t('exp.title')}
       </h2>
@@ -71,6 +72,7 @@ export function Work({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
     <section className="block" id="work" aria-labelledby="work-title">
+      <p className="eyebrow">01 / {t('nav.work')}</p>
       <h2 id="work-title" className="block-title">
         {t('work.title')}
       </h2>
@@ -91,6 +93,7 @@ export function Skills({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
     <section className="block" id="skills" aria-labelledby="skills-title">
+      <p className="eyebrow">03 / {t('skills.title')}</p>
       <h2 id="skills-title" className="block-title">
         {t('skills.title')}
       </h2>
@@ -114,6 +117,7 @@ export function Contact({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
     <section className="block contact" id="contact" aria-labelledby="contact-title">
+      <p className="eyebrow">05 / {t('nav.contact')}</p>
       <h2 id="contact-title" className="block-title">
         {t('contact.title')}
       </h2>

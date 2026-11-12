@@ -143,4 +143,10 @@ export const pt: Record<MessageKey, string> = {
   'contact.title': 'Vamos conversar',
   'contact.body':
     'Estou buscando uma vaga de engenheiro full-stack ou front-end, de preferência em um time que se importa com qualidade e com o uso prático de IA no desenvolvimento.',
+  'nav.label': 'Seções',
+  'nav.work': 'Trabalhos',
+  'nav.experience': 'Experiência',
+  'nav.labs': 'Laboratório',
+  'nav.contact': 'Contato',
+  'intro.greetingEyebrow': 'Engenharia de software',
 }

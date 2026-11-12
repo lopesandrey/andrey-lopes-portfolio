@@ -21,6 +21,7 @@ export function Labs({ locale }: { locale: Locale }) {
 
   return (
     <section className="block" id="labs" aria-labelledby="labs-title">
+      <p className="eyebrow">04 / {t('nav.labs')}</p>
       <h2 id="labs-title" className="block-title">
         {t('lenses.title')}
       </h2>

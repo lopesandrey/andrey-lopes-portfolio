@@ -107,3 +107,7 @@ This project is independent. It uses only public data and is not endorsed by any
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Third-party assets
+
+- Inter (variable) via `@fontsource-variable/inter`, self-hosted, licensed under the SIL Open Font License 1.1.

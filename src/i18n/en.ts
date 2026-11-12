@@ -138,6 +138,12 @@ export const en = {
   'contact.title': 'Let us talk',
   'contact.body':
     'I am looking for a full-stack or front-end engineer role, ideally in a team that cares about quality and the practical use of AI in development.',
+  'nav.label': 'Sections',
+  'nav.work': 'Work',
+  'nav.experience': 'Experience',
+  'nav.labs': 'Labs',
+  'nav.contact': 'Contact',
+  'intro.greetingEyebrow': 'Software engineer',
 } as const
 
 export type MessageKey = keyof typeof en
