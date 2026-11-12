@@ -75,7 +75,7 @@ export const pt: Record<MessageKey, string> = {
   'rel.navigatesTo': 'navega para',
   'rel.tracks': 'acompanha',
   'footer.note':
-    'Construído em público, uma demo de cada vez. Planejado para a próxima etapa: o handler MCP como servidor remoto público, uma avaliação de fine-tuning e uma estação com Claude.',
+    'Construído em público, uma demo de cada vez. Planejado para a próxima etapa: o handler MCP como servidor remoto público, o treino real de fine-tuning e uma estação com Claude.',
   'theme.dark': 'Modo escuro',
   'mcp.title': 'MCP: deixe qualquer assistente usar os dados',
   'mcp.explain':
@@ -85,4 +85,25 @@ export const pt: Record<MessageKey, string> = {
   'mcp.send': 'Enviar requisição',
   'mcp.response': 'Resposta',
   'mcp.waiting': 'Clique em "Enviar requisição" para ver a resposta.',
+  'status.preview': 'Prévia com números de exemplo',
+  'ft.title': 'Fine-tuning: medir antes de afirmar',
+  'ft.explain':
+    'Fine-tuning ensina novos hábitos a um modelo aberto pequeno treinando-o com os seus dados. O que importa é a avaliação: fazer ao modelo perguntas que ele nunca viu no treino, antes e depois, e comparar. Aqui as perguntas são sobre o React Router, e se mede com que frequência a resposta está certa e com que frequência o modelo inventa uma API que não existe.',
+  'ft.step1.title': '1. Separar os dados',
+  'ft.step1.body': 'Pares de pergunta e resposta feitos a partir das notas; uma parte fica reservada e nunca é usada no treino.',
+  'ft.step2.title': '2. Treinar com LoRA',
+  'ft.step2.body': 'Um adaptador pequeno é treinado sobre um modelo aberto pequeno, o que é barato e não altera o modelo base.',
+  'ft.step3.title': '3. Comparar nas perguntas reservadas',
+  'ft.step3.body': 'O modelo base e o modelo ajustado respondem às mesmas perguntas inéditas e são pontuados do mesmo jeito.',
+  'ft.illustrative':
+    'Apenas layout ilustrativo. Estes números são provisórios, não um resultado medido: nenhum modelo foi treinado ainda. A execução real está planejada e vai substituí-los.',
+  'ft.resultsTitle': 'Modelo base vs modelo ajustado',
+  'ft.metric.correct': 'Respondeu corretamente',
+  'ft.metric.invented': 'Inventou uma API inexistente',
+  'ft.higherBetter': 'maior é melhor',
+  'ft.lowerBetter': 'menor é melhor',
+  'ft.base': 'Base',
+  'ft.tuned': 'Ajustado',
+  'ft.honesty':
+    'Um conjunto reservado pequeno dá números aproximados, não uma prova. A página real vai informar o número de perguntas, o modelo, o custo do treino e também as falhas.',
 }

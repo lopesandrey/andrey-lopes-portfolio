@@ -6,13 +6,14 @@ interface Lens {
   desc: MessageKey
   live: boolean
   href: string | null
+  statusKey?: MessageKey
 }
 
 const LENSES: readonly Lens[] = [
   { id: 'rag', name: 'lens.rag.name', desc: 'lens.rag.desc', live: true, href: '#rag' },
   { id: 'graph', name: 'lens.graph.name', desc: 'lens.graph.desc', live: true, href: '#graph' },
   { id: 'mcp', name: 'lens.mcp.name', desc: 'lens.mcp.desc', live: true, href: '#mcp' },
-  { id: 'ft', name: 'lens.ft.name', desc: 'lens.ft.desc', live: false, href: null },
+  { id: 'ft', name: 'lens.ft.name', desc: 'lens.ft.desc', live: false, href: '#ft', statusKey: 'status.preview' },
 ]
 
 export function Lenses({ locale }: { locale: Locale }) {
@@ -31,7 +32,7 @@ export function Lenses({ locale }: { locale: Locale }) {
             </h3>
             <p className="lens-desc">{t(lens.desc)}</p>
             <span className={lens.live ? 'badge badge-live' : 'badge'}>
-              {lens.live ? t('status.live') : t('status.next')}
+              {t(lens.statusKey ?? (lens.live ? 'status.live' : 'status.next'))}
             </span>
           </li>
         ))}

@@ -70,7 +70,7 @@ export const en = {
   'rel.navigatesTo': 'navigates to',
   'rel.tracks': 'tracks',
   'footer.note':
-    'Built in the open, one demo at a time. Planned next: the MCP handler as a public remote server, a fine-tuning evaluation and a Claude-powered station.',
+    'Built in the open, one demo at a time. Planned next: the MCP handler as a public remote server, the real fine-tuning run and a Claude-powered station.',
   'theme.dark': 'Dark mode',
   'mcp.title': 'MCP: let any assistant use the data',
   'mcp.explain':
@@ -80,6 +80,27 @@ export const en = {
   'mcp.send': 'Send request',
   'mcp.response': 'Response',
   'mcp.waiting': 'Press "Send request" to see the response.',
+  'status.preview': 'Preview with sample numbers',
+  'ft.title': 'Fine-tuning: measure before you claim',
+  'ft.explain':
+    'Fine-tuning teaches a small open model new habits by training it on your own data. The part that matters is the evaluation: ask the model questions it never saw in training, before and after, and compare. Here the questions are about React Router, and the two things measured are how often the answer is correct and how often the model invents an API that does not exist.',
+  'ft.step1.title': '1. Split the data',
+  'ft.step1.body': 'Question-and-answer pairs from the notes; a part is held out and never used for training.',
+  'ft.step2.title': '2. Train with LoRA',
+  'ft.step2.body': 'A small adapter is trained on a small open model, which is cheap and leaves the base model untouched.',
+  'ft.step3.title': '3. Compare on held-out questions',
+  'ft.step3.body': 'The base model and the tuned model answer the same unseen questions and are scored the same way.',
+  'ft.illustrative':
+    'Illustrative layout only. These numbers are placeholders, not a measured result: no model has been trained yet. The real run is planned and will replace them.',
+  'ft.resultsTitle': 'Base model vs tuned model',
+  'ft.metric.correct': 'Answered correctly',
+  'ft.metric.invented': 'Invented a non-existent API',
+  'ft.higherBetter': 'higher is better',
+  'ft.lowerBetter': 'lower is better',
+  'ft.base': 'Base',
+  'ft.tuned': 'Tuned',
+  'ft.honesty':
+    'A small held-out set gives rough numbers, not proof. The real page will state the number of questions, the model, the training cost and the failures too.',
 } as const
 
 export type MessageKey = keyof typeof en

@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe'
 import { GraphDemo } from './GraphDemo'
+import { FtDemo } from './FtDemo'
 import { Lenses } from './Lenses'
 import { McpDemo } from './McpDemo'
 import { RagDemo } from './RagDemo'
@@ -11,7 +12,7 @@ describe('Lenses', () => {
     render(<Lenses locale="en" />)
     expect(screen.getAllByRole('listitem')).toHaveLength(4)
     expect(screen.getAllByText('Runs in your browser now')).toHaveLength(3)
-    expect(screen.getAllByText('Planned next')).toHaveLength(1)
+    expect(screen.getAllByText('Preview with sample numbers')).toHaveLength(1)
   })
 
   it('has no accessibility violations in either language', async () => {
@@ -89,6 +90,31 @@ describe('McpDemo', () => {
   it('has no accessibility violations after a response', async () => {
     const { container } = render(<McpDemo locale="pt" />)
     fireEvent.click(screen.getByRole('button', { name: 'Enviar requisição' }))
+    await expectNoAxeViolations(container)
+  })
+})
+
+describe('FtDemo', () => {
+  it('says plainly that the numbers are illustrative while the status is illustrative', () => {
+    render(<FtDemo locale="en" />)
+    expect(screen.getByRole('note').textContent).toContain('not a measured result')
+  })
+
+  it('drops the warning only for a measured result', () => {
+    render(
+      <FtDemo
+        locale="en"
+        result={{ status: 'measured', metrics: [{ id: 'correct', base: 0.2, tuned: 0.5, lowerIsBetter: false }] }}
+      />,
+    )
+    expect(screen.queryByRole('note')).toBeNull()
+    expect(screen.getByText('50%')).toBeTruthy()
+  })
+
+  it('has no accessibility violations in either language', async () => {
+    const { container, rerender } = render(<FtDemo locale="en" />)
+    await expectNoAxeViolations(container)
+    rerender(<FtDemo locale="pt" />)
     await expectNoAxeViolations(container)
   })
 })

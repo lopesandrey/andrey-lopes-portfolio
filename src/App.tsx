@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { FtDemo } from './components/FtDemo'
 import { GraphDemo } from './components/GraphDemo'
 import { Intro } from './components/Intro'
 import { Lenses } from './components/Lenses'
@@ -52,6 +53,7 @@ export function App() {
       <RagDemo locale={locale} />
       <GraphDemo locale={locale} />
       <McpDemo locale={locale} />
+      <FtDemo locale={locale} />
       <footer className="footer">{makeTranslator(locale)('footer.note')}</footer>
     </main>
   )
