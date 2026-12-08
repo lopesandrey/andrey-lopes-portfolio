@@ -229,7 +229,7 @@ summary:focus-visible {
 
 .eyebrow {
   margin: 0 0 0.75rem;
-  color: var(--accent);
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 0.8rem;
   font-weight: 600;
@@ -317,62 +317,200 @@ summary:focus-visible {
   padding: 0.55rem 1.2rem;
 }
 
-/* ---------- "what your browser told me" terminal ---------- */
-.captions {
-  padding: 0 0 1.1rem;
+/* ---------- at a glance panel ---------- */
+.glance {
+  padding: 1.5rem 1.6rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--term-bg);
-  color: var(--term-fg);
-  box-shadow: 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.5);
-  overflow: hidden;
+  background: var(--surface);
 }
 
-.terminal-bar {
-  display: flex;
-  gap: 0.4rem;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+.glance-title {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.terminal-bar span {
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: rgba(148, 163, 184, 0.35);
+.glance-list {
+  margin: 0;
+}
+
+.glance-list div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.glance-list dt {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.glance-list dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ---------- how the page adapted (collapsed by default) ---------- */
+.adapt {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.adapt summary {
+  width: fit-content;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.adapt summary:hover {
+  color: var(--fg);
+}
+
+.captions {
+  max-width: 46rem;
+  margin-top: 0.75rem;
 }
 
 .captions-title {
-  margin: 1rem 1.25rem 0.5rem;
-  color: var(--term-accent);
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  font-weight: 600;
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
 }
 
 .captions-list {
   margin: 0;
-  padding: 0 1.25rem;
-  list-style: none;
-  font-family: var(--mono);
-  font-size: 0.82rem;
+  padding-left: 1.1rem;
+  color: var(--muted);
   line-height: 1.6;
 }
 
-.captions-list li {
-  position: relative;
-  padding-left: 1.2rem;
-}
-
-.captions-list li::before {
-  content: '>';
-  position: absolute;
-  left: 0;
-  color: var(--term-accent);
-}
-
 .captions-list li + li {
-  margin-top: 0.55rem;
+  margin-top: 0.3rem;
+}
+
+.captions .intro-privacy {
+  margin: 0.75rem 0 0;
+}
+
+/* ---------- career gantt chart ---------- */
+.career {
+  margin: 2rem 0 2.5rem;
+  padding: 1.25rem 1.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.career-caption {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.career-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career-row,
+.career-axis {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.career-row {
+  padding: 0.45rem 0;
+}
+
+.career-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.career-project .career-label {
+  padding-left: 1rem;
+  font-weight: 500;
+}
+
+.career-period {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.career-track {
+  position: relative;
+  height: 0.9rem;
+  /* one vertical gridline per year: eight columns from 2019 to 2027 */
+  background: repeating-linear-gradient(
+    to right,
+    var(--border) 0 1px,
+    transparent 1px calc(100% / 8)
+  );
+}
+
+.career-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--bar-left);
+  width: var(--bar-width);
+  min-width: 4px;
+  border-radius: 999px;
+  background: var(--fg);
+  opacity: 0.85;
+}
+
+.career-project .career-bar {
+  top: 0.15rem;
+  bottom: 0.15rem;
+  background: var(--accent);
+  opacity: 1;
+}
+
+.career-axis {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.career-axis-years {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+@media (max-width: 40rem) {
+  .career {
+    padding: 1rem;
+  }
+  .career-row,
+  .career-axis {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+  .career-axis-spacer {
+    display: none;
+  }
+  .career-axis-years span:nth-child(even) {
+    visibility: hidden;
+  }
 }
 
 /* ---------- sections ---------- */
@@ -454,7 +592,7 @@ summary:focus-visible {
 
 .chapter-period {
   margin-left: 0.35rem;
-  color: var(--accent);
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 0.78rem;
   font-weight: 500;
@@ -470,7 +608,7 @@ summary:focus-visible {
 .featured {
   margin-top: 1rem;
   padding: clamp(1.25rem, 3vw, 2.25rem);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   background:
     radial-gradient(30rem 14rem at 100% 0%, var(--accent-soft), transparent 70%),
@@ -559,7 +697,7 @@ summary:focus-visible {
 
 .timeline-period {
   margin: 0;
-  color: var(--accent);
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 0.85rem;
 }
@@ -576,15 +714,33 @@ summary:focus-visible {
 }
 
 /* ---------- skills ---------- */
-.skill-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1.5rem 2rem;
-  margin-top: 2rem;
+.skill-rows {
+  max-width: 52rem;
+  margin: 1.5rem 0 0;
 }
 
-.skill-groups .chips {
+.skill-rows div {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.skill-rows dt {
+  font-weight: 600;
+}
+
+.skill-rows dd {
   margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 40rem) {
+  .skill-rows div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
 }
 
 .explain-title {

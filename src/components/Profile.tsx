@@ -1,3 +1,4 @@
+import { CareerChart } from './CareerChart'
 import { makeTranslator, type Locale, type MessageKey } from '../i18n'
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/lopes-andrey/'
@@ -37,10 +38,11 @@ export function About({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
     <section className="block about" id="about" aria-labelledby="about-title">
-      <p className="eyebrow">01 / {t('nav.about')}</p>
+      <p className="eyebrow">{t('nav.about')}</p>
       <h2 id="about-title" className="block-title">
         {t('about.title')}
       </h2>
+      <CareerChart locale={locale} />
       <div className="about-grid">
         <div className="about-prose">
           <p>{t('about.p1')}</p>
@@ -78,7 +80,7 @@ export function Featured({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
     <section className="block" id="project" aria-labelledby="project-title">
-      <p className="eyebrow">02 / {t('nav.project')}</p>
+      <p className="eyebrow">{t('nav.project')}</p>
       <article className="featured">
         <h2 id="project-title" className="block-title">
           {t('featured.title')}
@@ -124,22 +126,17 @@ export function Skills({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
     <section className="block" id="skills" aria-labelledby="skills-title">
-      <p className="eyebrow">03 / {t('skills.title')}</p>
       <h2 id="skills-title" className="block-title">
         {t('skills.title')}
       </h2>
-      <div className="skill-groups">
+      <dl className="skill-rows">
         {SKILLS.map((group) => (
           <div key={group.label}>
-            <h3 className="explain-title">{t(group.label)}</h3>
-            <ul className="chips">
-              {group.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <dt>{t(group.label)}</dt>
+            <dd>{group.items.join(' · ')}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   )
 }
@@ -148,7 +145,7 @@ export function Contact({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
     <section className="block contact" id="contact" aria-labelledby="contact-title">
-      <p className="eyebrow">05 / {t('nav.contact')}</p>
+      <p className="eyebrow">{t('nav.contact')}</p>
       <h2 id="contact-title" className="block-title">
         {t('contact.title')}
       </h2>

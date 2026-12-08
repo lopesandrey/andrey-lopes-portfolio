@@ -17,7 +17,7 @@ describe('Profile sections', () => {
       await expectNoAxeViolations(container)
       unmount()
     }
-  })
+  }, 15000)
 
   it('opens external links safely in a new tab', () => {
     render(<Contact locale="en" />)

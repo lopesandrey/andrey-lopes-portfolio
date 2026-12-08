@@ -187,7 +187,7 @@ export const pt: Record<MessageKey, string> = {
   'nav.about':
     'Sobre',
   'nav.project':
-    'Projeto',
+    'Projeto em destaque',
   'featured.moreTitle':
     'Também no GitHub',
   'more.brsetups':
@@ -202,4 +202,40 @@ export const pt: Record<MessageKey, string> = {
     'Reescrita de legado',
   'about.ch5.body':
     'Reescrevi em React um sistema desktop feito em Java e JavaFX.',
+  'chart.title':
+    'Linha do tempo da carreira, 2019 a 2026',
+  'chart.mb':
+    'MB Labs',
+  'chart.venturus':
+    'Venturus',
+  'chart.planning':
+    'Planejamento orçamentário',
+  'chart.budgeting':
+    'Sistema de orçamento',
+  'chart.supplier':
+    'Plataforma de fornecedores e contratos',
+  'glance.title':
+    'Em resumo',
+  'glance.role':
+    'Cargo',
+  'glance.roleValue':
+    'Engenheiro front-end, React e TypeScript',
+  'glance.exp':
+    'Experiência',
+  'glance.expValue':
+    '7 anos, clientes corporativos da América do Norte',
+  'glance.focus':
+    'Foco',
+  'glance.focusValue':
+    'Interfaces com regra de negócio complexa, telas com muitos dados, arquitetura',
+  'glance.location':
+    'Local',
+  'glance.locationValue':
+    'Brasil, remoto',
+  'glance.status':
+    'Situação',
+  'glance.statusValue':
+    'Aberto a vagas sênior de front-end e full-stack',
+  'intro.adaptSummary':
+    'Como esta página se adaptou ao seu navegador',
 }

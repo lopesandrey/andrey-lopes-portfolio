@@ -182,7 +182,7 @@ export const en = {
   'nav.about':
     'About',
   'nav.project':
-    'Project',
+    'Featured project',
   'featured.moreTitle':
     'Also on GitHub',
   'more.brsetups':
@@ -197,6 +197,42 @@ export const en = {
     'Legacy rewrite',
   'about.ch5.body':
     'Rewrote a Java and JavaFX desktop system in React.',
+  'chart.title':
+    'Career timeline, 2019 to 2026',
+  'chart.mb':
+    'MB Labs',
+  'chart.venturus':
+    'Venturus',
+  'chart.planning':
+    'Budget planning',
+  'chart.budgeting':
+    'Budgeting system',
+  'chart.supplier':
+    'Supplier and contract platform',
+  'glance.title':
+    'At a glance',
+  'glance.role':
+    'Role',
+  'glance.roleValue':
+    'Front-end engineer, React and TypeScript',
+  'glance.exp':
+    'Experience',
+  'glance.expValue':
+    '7 years, North American enterprise clients',
+  'glance.focus':
+    'Focus',
+  'glance.focusValue':
+    'Complex business UIs, data-dense screens, architecture',
+  'glance.location':
+    'Location',
+  'glance.locationValue':
+    'Brazil, remote',
+  'glance.status':
+    'Status',
+  'glance.statusValue':
+    'Open to senior front-end and full-stack roles',
+  'intro.adaptSummary':
+    'How this page adapted to your browser',
 } as const
 
 export type MessageKey = keyof typeof en

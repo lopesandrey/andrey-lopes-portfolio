@@ -12,6 +12,14 @@ const LOCALES: readonly { locale: Locale; labelKey: 'lang.en' | 'lang.pt' }[] = 
   { locale: 'pt', labelKey: 'lang.pt' },
 ]
 
+const GLANCE: readonly { label: MessageKey; value: MessageKey }[] = [
+  { label: 'glance.role', value: 'glance.roleValue' },
+  { label: 'glance.exp', value: 'glance.expValue' },
+  { label: 'glance.focus', value: 'glance.focusValue' },
+  { label: 'glance.location', value: 'glance.locationValue' },
+  { label: 'glance.status', value: 'glance.statusValue' },
+]
+
 const NAV: readonly { href: string; label: MessageKey }[] = [
   { href: '#about', label: 'nav.about' },
   { href: '#project', label: 'nav.project' },
@@ -33,6 +41,7 @@ interface IntroProps {
 export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps) {
   const titleId = useId()
   const captionsId = useId()
+  const glanceId = useId()
   const t = (key: Parameters<typeof translate>[1], params?: Record<string, string>) =>
     translate(locale, key, params)
 
@@ -100,12 +109,23 @@ export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps)
               </a>
             </div>
           </div>
+          <aside className="glance" aria-labelledby={glanceId}>
+            <h2 id={glanceId} className="glance-title">
+              {t('glance.title')}
+            </h2>
+            <dl className="glance-list">
+              {GLANCE.map((item) => (
+                <div key={item.label}>
+                  <dt>{t(item.label)}</dt>
+                  <dd>{t(item.value)}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </div>
+        <details className="adapt">
+          <summary>{t('intro.adaptSummary')}</summary>
           <section className="captions" aria-labelledby={captionsId}>
-            <div className="terminal-bar" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
             <h2 id={captionsId} className="captions-title">
               {t('intro.captionsTitle')}
             </h2>
@@ -116,7 +136,7 @@ export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps)
             </ul>
             <p className="intro-privacy">{t('intro.privacy')}</p>
           </section>
-        </div>
+        </details>
       </section>
     </>
   )
