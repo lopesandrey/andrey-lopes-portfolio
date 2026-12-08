@@ -3,17 +3,12 @@ import { makeTranslator, type Locale, type MessageKey } from '../i18n'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/lopes-andrey/'
 const GITHUB_URL = 'https://github.com/lopesandrey'
 
-const STATS: readonly { value: string; label: MessageKey }[] = [
-  { value: '7+', label: 'stat.years' },
-  { value: '~50%', label: 'stat.load' },
-  { value: '130+', label: 'stat.tests' },
-]
-
 const CHAPTERS: readonly { title: MessageKey; period: MessageKey; body: MessageKey }[] = [
   { title: 'about.ch1.title', period: 'about.ch1.period', body: 'about.ch1.body' },
   { title: 'about.ch2.title', period: 'about.ch2.period', body: 'about.ch2.body' },
   { title: 'about.ch3.title', period: 'about.ch3.period', body: 'about.ch3.body' },
   { title: 'about.ch4.title', period: 'about.ch4.period', body: 'about.ch4.body' },
+  { title: 'about.ch5.title', period: 'about.ch5.period', body: 'about.ch5.body' },
 ]
 
 const FEATURED_URL = 'https://github.com/lopesandrey/stock-analysis'
@@ -28,29 +23,15 @@ const MORE: readonly { name: string; url: string; body: MessageKey }[] = [
 const SKILLS: readonly { label: MessageKey; items: readonly string[] }[] = [
   {
     label: 'skills.frontend',
-    items: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'Zustand', 'Tailwind CSS', 'Ant Design'],
+    items: ['React', 'TypeScript', 'Next.js', 'Vite', 'TanStack Query', 'Zustand', 'Tailwind CSS', 'Ant Design'],
   },
   { label: 'skills.backend', items: ['Node.js', 'Express', 'OpenAPI', 'Domain-Driven Design'] },
   {
     label: 'skills.quality',
     items: ['Vitest', 'React Testing Library', 'Playwright', 'Sentry', 'SonarQube'],
   },
-  { label: 'skills.ai', items: ['Claude Code', 'MCP', 'AI agents', 'RAG', 'GraphRAG'] },
+  { label: 'skills.ai', items: ['Claude Code', 'MCP', 'AI agents'] },
 ]
-
-export function Stats({ locale }: { locale: Locale }) {
-  const t = makeTranslator(locale)
-  return (
-    <ul className="stats">
-      {STATS.map((stat) => (
-        <li key={stat.label}>
-          <span className="stat-value">{stat.value}</span>
-          <span className="stat-label">{t(stat.label)}</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
 
 export function About({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)

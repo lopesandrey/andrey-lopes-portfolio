@@ -1,9 +1,9 @@
 // English is the source of truth: every other dictionary must provide the same keys.
 export const en = {
-  'intro.greetingCompany': 'Hello, {company}. Thanks for stopping by.',
-  'intro.greetingGeneric': 'Hello. Thanks for stopping by.',
+  'intro.greetingCompany':
+    'Hello, {company}.',
   'intro.role':
-    'Front-end-led full-stack engineer working with React and TypeScript, learning AI engineering in public.',
+    'Front-end engineer with 7 years of experience building React and TypeScript applications for North American enterprise clients.',
   'intro.privacy': "This page's code sends nothing about you anywhere.",
   'intro.captionsTitle': 'What your browser told me',
   'lang.toggleLabel': 'Language',
@@ -13,14 +13,15 @@ export const en = {
   'adapt.theme':
     "I set the {theme} theme from your browser's color-scheme preference, light unless it asks for dark. The button above overrides it.",
   'adapt.tier':
-    'I rated your device {tier} from its screen size, input type and device hints; a 3D scene, planned next, will use that to decide how much to draw.',
+    'I rated your device {tier} from its screen size, input type and device hints.',
   'adapt.motion': 'I turned the animation down because your browser asked for reduced motion.',
   'adapt.greeting': 'I greeted {company} by name because the link you followed included it.',
   'adapt.referrer': 'I noticed you arrived from {host}, the site your browser said linked here.',
   'hero.cta': 'See my work',
-  'lenses.title': 'Labs: AI engineering in practice',
+  'lenses.title':
+    'Labs',
   'lenses.intro':
-    'Things I built to learn and to show how these techniques work. All four use the same public data, the React Router documentation, so you can compare how each one sees it. Pick one.',
+    'Small demos of AI techniques over 14 notes from the React Router documentation. They run in your browser.',
   'lens.rag.name': 'RAG',
   'lens.rag.desc':
     'Finds the passages most relevant to a question and hands them to a language model as context.',
@@ -29,7 +30,7 @@ export const en = {
     'Turns the data into entities and relations, so answers can follow connections, not just similar words.',
   'lens.mcp.name': 'MCP server',
   'lens.mcp.desc':
-    'Exposes the same data as tools that any MCP-capable assistant can call, through a read-only, rate-limited server.',
+    'Exposes the same data as tools that an MCP-capable assistant can call. Read-only; runs in the browser for now.',
   'lens.ft.name': 'Fine-tuning',
   'lens.ft.desc':
     'Trains a small open model on the data and shows an honest before-and-after evaluation.',
@@ -70,7 +71,7 @@ export const en = {
   'rel.navigatesTo': 'navigates to',
   'rel.tracks': 'tracks',
   'footer.note':
-    'Built in the open, one demo at a time. Planned next: the MCP handler as a public remote server, the real fine-tuning run and a Claude-powered station.',
+    'Andrey Lopes, 2026.',
   'theme.dark': 'Dark mode',
   'mcp.title': 'MCP: let any assistant use the data',
   'mcp.explain':
@@ -102,31 +103,30 @@ export const en = {
   'ft.honesty':
     'A small held-out set gives rough numbers, not proof. The real page will state the number of questions, the model, the training cost and the failures too.',
   'hero.cta2': 'Try the labs',
-  'stat.years': 'years building web applications',
-  'stat.load': 'faster load after a routing rework',
-  'stat.tests': 'test files in the codebase I maintained',
   'skills.title': 'Skills',
   'skills.frontend': 'Front end',
   'skills.backend': 'Back end',
   'skills.quality': 'Quality and operations',
   'skills.ai': 'AI engineering',
-  'contact.title': 'Let us talk',
+  'contact.title':
+    'Let\'s talk',
   'contact.body':
-    'I am looking for a full-stack or front-end engineer role, ideally in a team that cares about quality and the practical use of AI in development.',
+    'I am looking for a senior front-end or full-stack role. Based in Poços de Caldas, Brazil, working remotely.',
   'nav.label': 'Sections',
   'nav.labs': 'Labs',
   'nav.contact': 'Contact',
-  'intro.greetingEyebrow': 'Software engineer',
+  'intro.greetingEyebrow':
+    'Front-end engineer',
   'about.title':
-    'Seven years of React, most of them deciding how things are built',
+    'Front-end engineer for complex business applications',
   'about.p1':
-    'I am a front-end engineer from Brazil. Since 2019 I have built web applications for North American enterprise clients, always in TypeScript, mostly React, with Node.js when the feature needed both ends.',
+    'Front-end engineer with 7 years of experience, mostly on enterprise applications for North American clients, using React and TypeScript, with Node.js on the back end in my most recent project.',
   'about.p2':
-    'Over time my job moved from building screens to deciding structure. On three projects I chose the architecture, folder structure and libraries, two of them together with the tech lead and one on my own. I care about code the next person can change safely, so tests, modular routes and clear role boundaries come up in most of my work.',
+    'The systems I work on carry heavy business rules: approval flows, role-based permissions and screens that present a large amount of data at once. My focus is on components that handle that complexity and stay maintainable. This includes data visualization; when no charting library supported the required behavior, I built a Gantt chart from scratch.',
   'about.p3':
-    'Lately I use AI coding agents every day and help teams wire them into how they deliver. The labs further down are how I learn the parts I have not used at work yet.',
+    'On three projects I defined the architecture, structure and libraries, two of them with the tech lead and one independently. I use AI coding agents daily and have helped integrate them into a team\'s delivery process.',
   'about.note':
-    'Client work is confidential, so projects are described without names. Numbers are from my own records.',
+    'Client work is confidential, so projects are described without names.',
   'about.venturus.period':
     'Mar 2020 to Nov 2026',
   'about.venturus.role':
@@ -134,9 +134,9 @@ export const en = {
   'about.ch1.title':
     'Supplier and contract platform, large tech company',
   'about.ch1.period':
-    '2025 to 2026',
+    'Dec 2025 to Nov 2026',
   'about.ch1.body':
-    'Built role-based access across front and back end, rebuilt the purchase-order screen with accessibility in mind, and set up Sentry from scratch. I also helped the team build an AI pipeline from task analysis to review and build; the team delivered about 7 times more than the year before, and my part was Claude Code skills and workflows.',
+    'Built role-based access control across front end and back end, including new admin profiles. Rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests, in a codebase with more than 130 test files. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build, and delivered about 700% more than the previous year; my part was the Claude Code skills and workflows.',
   'about.ch2.title':
     'Budgeting system with approval flows',
   'about.ch2.period':
@@ -144,31 +144,31 @@ export const en = {
   'about.ch2.body':
     'Main front-end contributor; chose the architecture with the tech lead. The routes lived in huge files with no modules, no role separation and needless loops. I split them up, and load time dropped by about 50%.',
   'about.ch3.title':
-    'Stock-market web application',
+    'Stock-market web application (client project)',
   'about.ch3.period':
     'Non-confidential',
   'about.ch3.body':
     'Built the whole front end alone, from an empty repository: architecture, structure and libraries (React, Zustand, React Query, React Hook Form, Yup, Chakra UI, React Router).',
   'about.ch4.title':
-    'Budget planning and a legacy rewrite',
+    'Budget planning',
   'about.ch4.period':
-    '2023 and earlier',
+    '2023',
   'about.ch4.body':
-    'Moved a project to Vite and Vitest, upgraded Ant Design and delivered Tableau dashboards. Earlier, rewrote a Java and JavaFX acoustic-data system in React.',
+    'Defined the architecture with the tech lead, moved the project to Vite and Vitest, upgraded Ant Design and delivered Tableau dashboards for budget analysis.',
   'about.mb.period':
     'Aug 2019 to Feb 2020',
   'about.mb.role':
     'Front-end Web Developer, MB Labs',
   'about.mb.body':
-    'First professional role: Angular and TypeScript front end on a .NET back end.',
+    'First professional role: Angular 8 and TypeScript front end on a .NET back end.',
   'featured.title':
     'B3 Stock Analysis',
   'featured.lead':
-    'A side project I built end to end and published: analysis of Brazilian stocks, with Claude explaining each signal in plain language.',
+    'Personal project, built end to end and published: analysis of Brazilian stocks, with Claude explaining each signal in plain language.',
   'featured.problemTitle':
     'The problem',
   'featured.problem':
-    'Retail investors in Brazil get charts and numbers but little reasoning. I wanted a tool that scores a stock, shows why, and checks its own past calls against real prices.',
+    'I wanted a tool that scores a stock, shows the reasoning and checks its own past recommendations against real prices.',
   'featured.builtTitle':
     'What I built',
   'featured.built':
@@ -176,7 +176,7 @@ export const en = {
   'featured.stackTitle':
     'Stack',
   'featured.size':
-    'About 24 thousand lines of Python and 16 thousand of TypeScript. The interface is in Portuguese.',
+    'Next.js 16 and React 19 front end, Flask API, Claude API for the explanations. The interface is in Portuguese.',
   'featured.link':
     'See the code on GitHub',
   'nav.about':
@@ -191,6 +191,12 @@ export const en = {
     'Telegram bot that reminds me to invoice, builds the PDF and emails it after I approve. Node.js, Docker.',
   'more.story':
     'CLI that writes Storybook stories for React components with a local LLM (Ollama).',
+  'about.ch5.title':
+    'Acoustic data analysis',
+  'about.ch5.period':
+    'Legacy rewrite',
+  'about.ch5.body':
+    'Rewrote a Java and JavaFX desktop system in React.',
 } as const
 
 export type MessageKey = keyof typeof en

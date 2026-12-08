@@ -58,13 +58,13 @@ describe('App', () => {
   it('greets the company from the real ?for= parameter, taking the first value', () => {
     window.history.pushState({}, '', '/?for=Acme%20Corp&for=x')
     render(<App />)
-    expect(screen.getByText('Hello, Acme Corp. Thanks for stopping by.')).toBeTruthy()
+    expect(screen.getByText('Hello, Acme Corp.')).toBeTruthy()
   })
 
-  it('shows the generic greeting and no markup for a hostile ?for= value', () => {
+  it('shows no greeting and no markup for a hostile ?for= value', () => {
     window.history.pushState({}, '', '/?for=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E')
     const { container } = render(<App />)
-    expect(screen.getByText('Hello. Thanks for stopping by.')).toBeTruthy()
+    expect(container.querySelector('.intro-greeting')).toBeNull()
     expect(container.querySelector('img')).toBeNull()
   })
 

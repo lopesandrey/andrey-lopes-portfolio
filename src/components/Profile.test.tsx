@@ -1,14 +1,13 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe'
-import { About, Contact, Featured, Skills, Stats } from './Profile'
+import { About, Contact, Featured, Skills } from './Profile'
 
 describe('Profile sections', () => {
   it('renders every section in both languages without accessibility violations', async () => {
     for (const locale of ['en', 'pt'] as const) {
       const { container, unmount } = render(
         <main>
-          <Stats locale={locale} />
           <About locale={locale} />
           <Featured locale={locale} />
           <Skills locale={locale} />

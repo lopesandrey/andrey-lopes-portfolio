@@ -8,18 +8,19 @@ import { McpDemo } from './McpDemo'
 import { RagDemo } from './RagDemo'
 
 describe('Labs', () => {
-  it('offers four labs, shows one at a time and switches on click', () => {
+  it('offers three labs, shows one at a time and switches on click', () => {
     render(<Labs locale="en" />)
-    expect(screen.getAllByRole('button', { pressed: false }).length).toBe(3)
+    expect(screen.getAllByRole('button', { pressed: false }).length).toBe(2)
     expect(screen.getByRole('heading', { name: 'RAG: retrieve before you answer' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /MCP server/ }))
     expect(screen.getByRole('heading', { name: 'MCP: let any assistant use the data' })).toBeTruthy()
     expect(screen.queryByRole('heading', { name: 'RAG: retrieve before you answer' })).toBeNull()
   })
 
-  it('labels the fine-tuning lab as a preview with sample numbers', () => {
+  it('keeps the fine-tuning preview with placeholder numbers off the page', () => {
     render(<Labs locale="en" />)
-    expect(screen.getAllByText('Preview with sample numbers')).toHaveLength(1)
+    expect(screen.queryByText('Preview with sample numbers')).toBeNull()
+    expect(screen.queryByRole('button', { name: /Fine-tuning/ })).toBeNull()
     expect(screen.getAllByText('Runs in your browser now')).toHaveLength(3)
   })
 

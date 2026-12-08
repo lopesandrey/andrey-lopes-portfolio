@@ -24,12 +24,12 @@ function makeSignals(overrides: Partial<VisitorSignals> = {}): VisitorSignals {
 describe('Intro', () => {
   it('greets the company by name as text', () => {
     render(<Intro signals={makeSignals({ forCompany: 'Acme' })} locale="en" onLocaleChange={vi.fn()} />)
-    expect(screen.getByText('Hello, Acme. Thanks for stopping by.')).toBeTruthy()
+    expect(screen.getByText('Hello, Acme.')).toBeTruthy()
   })
 
-  it('uses the generic greeting without a company', () => {
-    render(<Intro signals={makeSignals()} locale="en" onLocaleChange={vi.fn()} />)
-    expect(screen.getByText('Hello. Thanks for stopping by.')).toBeTruthy()
+  it('shows no greeting without a company', () => {
+    const { container } = render(<Intro signals={makeSignals()} locale="en" onLocaleChange={vi.fn()} />)
+    expect(container.querySelector('.intro-greeting')).toBeNull()
   })
 
   it('renders a hostile company value as literal text, not markup', () => {
@@ -53,7 +53,7 @@ describe('Intro', () => {
   it('shows the name, the role and the privacy line', () => {
     render(<Intro signals={makeSignals()} locale="en" onLocaleChange={vi.fn()} />)
     expect(screen.getByRole('heading', { level: 1, name: 'Andrey Lopes' })).toBeTruthy()
-    expect(screen.getByText(/Front-end-led full-stack engineer/)).toBeTruthy()
+    expect(screen.getByText(/Front-end engineer with 7 years/)).toBeTruthy()
     expect(screen.getByText("This page's code sends nothing about you anywhere.")).toBeTruthy()
   })
 

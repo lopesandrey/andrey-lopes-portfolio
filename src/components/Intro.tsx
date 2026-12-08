@@ -2,11 +2,10 @@ import { useId, type ReactNode } from 'react'
 import { translate, type Locale, type MessageKey } from '../i18n'
 import { describeAdaptations } from '../signals/deriveSignals'
 import type { VisitorSignals } from '../signals/types'
-import { Stats } from './Profile'
 
 const OWNER_NAME = 'Andrey Lopes'
 
-const CHIPS = ['React', 'TypeScript', 'Node.js', 'Claude Code', 'MCP', 'RAG'] as const
+const CHIPS = ['React', 'TypeScript', 'Node.js', 'Claude Code', 'MCP'] as const
 
 const LOCALES: readonly { locale: Locale; labelKey: 'lang.en' | 'lang.pt' }[] = [
   { locale: 'en', labelKey: 'lang.en' },
@@ -38,9 +37,7 @@ export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps)
     translate(locale, key, params)
 
   const greeting =
-    signals.forCompany === null
-      ? t('intro.greetingGeneric')
-      : t('intro.greetingCompany', { company: signals.forCompany })
+    signals.forCompany === null ? null : t('intro.greetingCompany', { company: signals.forCompany })
 
   // Elements that animate carry a `motion-` class; none is rendered when the
   // visitor asked for reduced motion.
@@ -93,8 +90,7 @@ export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps)
                 <li key={chip}>{chip}</li>
               ))}
             </ul>
-            <p className="intro-greeting">{greeting}</p>
-            <p className="intro-privacy">{t('intro.privacy')}</p>
+            {greeting === null ? null : <p className="intro-greeting">{greeting}</p>}
             <div className="hero-actions">
               <a className="cta" href="#about">
                 {t('hero.cta')}
@@ -118,9 +114,9 @@ export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps)
                 <li key={adaptation.id}>{t(`adapt.${adaptation.id}`, adaptation.params)}</li>
               ))}
             </ul>
+            <p className="intro-privacy">{t('intro.privacy')}</p>
           </section>
         </div>
-        <Stats locale={locale} />
       </section>
     </>
   )

@@ -3,10 +3,10 @@ import type { MessageKey } from './en'
 // The only file where Portuguese prose is allowed (plus the `Português` autonym
 // in en.ts), and only in the string values below.
 export const pt: Record<MessageKey, string> = {
-  'intro.greetingCompany': 'Olá, {company}. Obrigado pela visita.',
-  'intro.greetingGeneric': 'Olá. Obrigado pela visita.',
+  'intro.greetingCompany':
+    'Olá, {company}.',
   'intro.role':
-    'Engenheiro full-stack com foco em front-end, trabalhando com React e TypeScript e aprendendo engenharia de IA em público.',
+    'Engenheiro front-end com 7 anos de experiência em aplicações React e TypeScript para clientes corporativos da América do Norte.',
   'intro.privacy': 'O código desta página não envia nada sobre você para lugar nenhum.',
   'intro.captionsTitle': 'O que o seu navegador me contou',
   'lang.toggleLabel': 'Idioma',
@@ -17,15 +17,16 @@ export const pt: Record<MessageKey, string> = {
   'adapt.theme':
     'Defini o tema {theme} a partir da preferência de esquema de cores do seu navegador, claro, a menos que ele peça escuro. O botão acima sobrescreve essa escolha.',
   'adapt.tier':
-    'Classifiquei o seu dispositivo como {tier} pelo tamanho da tela, pelo tipo de entrada e por pistas do dispositivo; uma cena 3D, planejada para a próxima etapa, usará isso para decidir quanto desenhar.',
+    'Classifiquei seu dispositivo como {tier} pelo tamanho da tela, tipo de entrada e dicas do aparelho.',
   'adapt.motion': 'Reduzi as animações porque o seu navegador pediu menos movimento.',
   'adapt.greeting': 'Cumprimentei {company} pelo nome porque o link que você seguiu incluía isso.',
   'adapt.referrer':
     'Percebi que você chegou de {host}, o site que o seu navegador disse ter apontado para cá.',
   'hero.cta': 'Ver meus trabalhos',
-  'lenses.title': 'Laboratório: engenharia de IA na prática',
+  'lenses.title':
+    'Laboratório',
   'lenses.intro':
-    'Coisas que construí para aprender e para mostrar como essas técnicas funcionam. As quatro usam os mesmos dados públicos, a documentação do React Router, para você comparar como cada uma enxerga o conteúdo. Escolha uma.',
+    'Demos pequenas de técnicas de IA sobre 14 notas da documentação do React Router. Rodam no seu navegador.',
   'lens.rag.name': 'RAG',
   'lens.rag.desc':
     'Encontra os trechos mais relevantes para uma pergunta e entrega a um modelo de linguagem como contexto.',
@@ -34,7 +35,7 @@ export const pt: Record<MessageKey, string> = {
     'Transforma os dados em entidades e relações, para que as respostas sigam conexões e não só palavras parecidas.',
   'lens.mcp.name': 'Servidor MCP',
   'lens.mcp.desc':
-    'Expõe os mesmos dados como ferramentas que qualquer assistente com suporte a MCP pode chamar, em um servidor somente leitura e com limite de uso.',
+    'Expõe os mesmos dados como ferramentas que um assistente com suporte a MCP pode chamar. Somente leitura; por enquanto roda no navegador.',
   'lens.ft.name': 'Fine-tuning',
   'lens.ft.desc':
     'Treina um modelo aberto pequeno com os dados e mostra uma avaliação honesta de antes e depois.',
@@ -75,7 +76,7 @@ export const pt: Record<MessageKey, string> = {
   'rel.navigatesTo': 'navega para',
   'rel.tracks': 'acompanha',
   'footer.note':
-    'Construído em público, uma demo de cada vez. Planejado para a próxima etapa: o handler MCP como servidor remoto público, o treino real de fine-tuning e uma estação com Claude.',
+    'Andrey Lopes, 2026.',
   'theme.dark': 'Modo escuro',
   'mcp.title': 'MCP: deixe qualquer assistente usar os dados',
   'mcp.explain':
@@ -107,31 +108,30 @@ export const pt: Record<MessageKey, string> = {
   'ft.honesty':
     'Um conjunto reservado pequeno dá números aproximados, não uma prova. A página real vai informar o número de perguntas, o modelo, o custo do treino e também as falhas.',
   'hero.cta2': 'Testar o laboratório',
-  'stat.years': 'anos criando aplicações web',
-  'stat.load': 'mais rápido no carregamento após refazer o roteamento',
-  'stat.tests': 'arquivos de teste no código que mantive',
   'skills.title': 'Habilidades',
   'skills.frontend': 'Front-end',
   'skills.backend': 'Back-end',
   'skills.quality': 'Qualidade e operação',
   'skills.ai': 'Engenharia de IA',
-  'contact.title': 'Vamos conversar',
+  'contact.title':
+    'Vamos conversar',
   'contact.body':
-    'Estou buscando uma vaga de engenheiro full-stack ou front-end, de preferência em um time que se importa com qualidade e com o uso prático de IA no desenvolvimento.',
+    'Estou buscando uma vaga de engenheiro front-end ou full-stack sênior. Moro em Poços de Caldas, MG, e trabalho remoto.',
   'nav.label': 'Seções',
   'nav.labs': 'Laboratório',
   'nav.contact': 'Contato',
-  'intro.greetingEyebrow': 'Engenharia de software',
+  'intro.greetingEyebrow':
+    'Engenheiro front-end',
   'about.title':
-    'Sete anos de React, a maior parte decidindo como as coisas são construídas',
+    'Engenheiro front-end para aplicações corporativas complexas',
   'about.p1':
-    'Sou engenheiro front-end, do Brasil. Desde 2019 construo aplicações web para clientes corporativos da América do Norte, sempre em TypeScript, quase sempre com React, e com Node.js quando a funcionalidade pedia as duas pontas.',
+    'Engenheiro front-end com 7 anos de experiência, principalmente em aplicações corporativas para clientes da América do Norte, com React e TypeScript, e com Node.js no back-end no projeto mais recente.',
   'about.p2':
-    'Com o tempo, meu trabalho passou de construir telas para decidir a estrutura. Em três projetos escolhi arquitetura, organização de pastas e bibliotecas, em dois junto com o líder técnico e em um sozinho. Gosto de código que a próxima pessoa consiga mudar sem medo, por isso testes, rotas modulares e separação clara por perfil aparecem em quase tudo que faço.',
+    'Os sistemas em que trabalho têm muita regra de negócio: fluxos de aprovação, permissões por perfil e telas que apresentam um grande volume de dados ao mesmo tempo. Meu foco são componentes que dão conta dessa complexidade e continuam fáceis de manter. Isso inclui visualização de dados: quando nenhuma biblioteca de gráficos atendia ao comportamento exigido, construí um gráfico de Gantt do zero.',
   'about.p3':
-    'Hoje uso agentes de IA para programar todos os dias e ajudo times a encaixá-los no jeito de entregar. Os laboratórios mais abaixo são como eu aprendo o que ainda não usei no trabalho.',
+    'Em três projetos defini arquitetura, estrutura e bibliotecas, em dois deles com o líder técnico e em um de forma independente. Uso agentes de IA para programar no dia a dia e ajudei a integrá-los ao processo de entrega de um time.',
   'about.note':
-    'Os projetos de clientes são confidenciais, então aparecem sem nomes. Os números são dos meus próprios registros.',
+    'Os projetos de clientes são confidenciais, então aparecem sem nomes.',
   'about.venturus.period':
     'mar 2020 a nov 2026',
   'about.venturus.role':
@@ -139,9 +139,9 @@ export const pt: Record<MessageKey, string> = {
   'about.ch1.title':
     'Plataforma de fornecedores e contratos, empresa de tecnologia de grande porte',
   'about.ch1.period':
-    '2025 a 2026',
+    'dez 2025 a nov 2026',
   'about.ch1.body':
-    'Construí o controle de acesso por perfil no front-end e no back-end, refiz a tela de ordens de compra com foco em acessibilidade e configurei o Sentry do zero. Também ajudei o time a montar um pipeline com IA da análise da tarefa até a revisão e o build; o time entregou cerca de 7 vezes mais que no ano anterior, e minha parte foram skills e fluxos do Claude Code.',
+    'Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador. Refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração, em uma base com mais de 130 arquivos de teste. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build, e entregou cerca de 700% mais que no ano anterior; minha parte foram as skills e os fluxos do Claude Code.',
   'about.ch2.title':
     'Sistema de orçamento com fluxos de aprovação',
   'about.ch2.period':
@@ -149,31 +149,31 @@ export const pt: Record<MessageKey, string> = {
   'about.ch2.body':
     'Fui quem mais contribuiu no front-end e escolhi a arquitetura com o líder técnico. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários. Separei tudo, e o tempo de carregamento caiu cerca de 50%.',
   'about.ch3.title':
-    'Aplicação web sobre o mercado de ações',
+    'Aplicação web sobre o mercado de ações (projeto de cliente)',
   'about.ch3.period':
     'Não confidencial',
   'about.ch3.body':
     'Construí o front-end inteiro sozinho, a partir de um repositório vazio: arquitetura, estrutura e bibliotecas (React, Zustand, React Query, React Hook Form, Yup, Chakra UI, React Router).',
   'about.ch4.title':
-    'Planejamento orçamentário e reescrita de legado',
+    'Planejamento orçamentário',
   'about.ch4.period':
-    '2023 e antes',
+    '2023',
   'about.ch4.body':
-    'Migrei um projeto para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau. Antes disso, reescrevi em React um sistema de dados acústicos feito em Java e JavaFX.',
+    'Defini a arquitetura com o líder técnico, migrei o projeto para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau para análise de orçamento.',
   'about.mb.period':
     'ago 2019 a fev 2020',
   'about.mb.role':
     'Desenvolvedor Web Front-end, MB Labs',
   'about.mb.body':
-    'Primeiro trabalho na área: front-end em Angular e TypeScript sobre um back-end .NET.',
+    'Primeiro trabalho na área: front-end em Angular 8 e TypeScript sobre um back-end .NET.',
   'featured.title':
     'B3 Stock Analysis',
   'featured.lead':
-    'Um projeto pessoal que construí de ponta a ponta e publiquei: análise de ações brasileiras, com o Claude explicando cada sinal em linguagem simples.',
+    'Projeto pessoal, feito de ponta a ponta e publicado: análise de ações brasileiras, com o Claude explicando cada sinal em linguagem simples.',
   'featured.problemTitle':
     'O problema',
   'featured.problem':
-    'O investidor pessoa física recebe gráficos e números, mas pouca explicação. Eu queria uma ferramenta que desse nota a uma ação, mostrasse o porquê e conferisse as próprias recomendações antigas contra os preços reais.',
+    'Eu queria uma ferramenta que desse nota a uma ação, mostrasse o raciocínio e conferisse as próprias recomendações antigas contra os preços reais.',
   'featured.builtTitle':
     'O que construí',
   'featured.built':
@@ -181,7 +181,7 @@ export const pt: Record<MessageKey, string> = {
   'featured.stackTitle':
     'Stack',
   'featured.size':
-    'Cerca de 24 mil linhas de Python e 16 mil de TypeScript. A interface é em português.',
+    'Front-end em Next.js 16 e React 19, API em Flask, Claude API para as explicações. A interface é em português.',
   'featured.link':
     'Ver o código no GitHub',
   'nav.about':
@@ -196,4 +196,10 @@ export const pt: Record<MessageKey, string> = {
     'Bot de Telegram que me lembra de emitir a nota, gera o PDF e envia por e-mail depois que eu aprovo. Node.js, Docker.',
   'more.story':
     'CLI que escreve stories do Storybook para componentes React com um LLM local (Ollama).',
+  'about.ch5.title':
+    'Análise de dados acústicos',
+  'about.ch5.period':
+    'Reescrita de legado',
+  'about.ch5.body':
+    'Reescrevi em React um sistema desktop feito em Java e JavaFX.',
 }
