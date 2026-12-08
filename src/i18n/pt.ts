@@ -141,25 +141,25 @@ export const pt: Record<MessageKey, string> = {
   'about.ch1.period':
     'dez 2025 a nov 2026',
   'about.ch1.body':
-    'Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador. Refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração, em uma base com mais de 130 arquivos de teste. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build, e entregou cerca de 700% mais que no ano anterior; minha parte foram as skills e os fluxos do Claude Code.',
+    'Trabalhei na gestão de usuários, no controle de tempo de trabalho e na área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador, e refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração, numa base com mais de 130 arquivos de teste. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build, e entregou cerca de 700% mais que no ano anterior; minha parte foram as skills e os fluxos do Claude Code.',
   'about.ch2.title':
-    'Sistema de orçamento de estações de fábrica',
+    'Gestão de estações de fábrica',
   'about.ch2.period':
-    '2023 a 2024',
+    '2025',
   'about.ch2.body':
-    'Fui quem mais contribuiu no front-end, escolhi a arquitetura com o líder técnico e construí os fluxos de aprovação. Construí um gráfico de Gantt do zero, porque nenhuma biblioteca de gráficos atendia à visão de planejamento que o sistema exigia. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários; separei tudo, e o tempo de carregamento caiu cerca de 50%.',
+    'Front-end para gerenciar estações de fábrica: o que cada estação precisa para montar um produto, com as listas de materiais (BOM) e seus itens.',
   'about.ch3.title':
-    'Aplicação web sobre o mercado de ações (projeto de cliente)',
+    'Aplicação de pesquisa de ações e opções',
   'about.ch3.period':
-    'Não confidencial',
+    '2025, alguns meses',
   'about.ch3.body':
-    'Construí o front-end inteiro sozinho, a partir de um repositório vazio: arquitetura, estrutura e bibliotecas (React, Zustand, React Query, React Hook Form, Yup, Chakra UI, React Router).',
+    'Construí o front-end inteiro sozinho, a partir de um repositório vazio, e escolhi arquitetura, estrutura e bibliotecas: React, Zustand, React Query, React Hook Form, Yup, Chakra UI e React Router.',
   'about.ch4.title':
-    'Planejamento orçamentário',
+    'Sistema de orçamento com fluxos de aprovação',
   'about.ch4.period':
-    '2023',
+    '2022 a 2024',
   'about.ch4.body':
-    'Defini a arquitetura com o líder técnico, migrei o projeto para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau para análise de orçamento.',
+    'Fui quem mais contribuiu no front-end, escolhi a arquitetura com o líder técnico e construí os fluxos de aprovação. Construí um gráfico de Gantt do zero, porque nenhuma biblioteca de gráficos atendia à visão de planejamento que o sistema exigia. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários. Separei tudo, e o tempo de carregamento caiu cerca de 50%.',
   'about.mb.period':
     'ago 2019 a fev 2020',
   'about.mb.role':
@@ -171,11 +171,11 @@ export const pt: Record<MessageKey, string> = {
   'nav.project':
     'Projetos',
   'about.ch5.title':
-    'Análise de dados acústicos',
+    'Planejamento orçamentário',
   'about.ch5.period':
-    'Reescrita de legado',
+    '2023',
   'about.ch5.body':
-    'Reescrevi em React um sistema desktop feito em Java e JavaFX.',
+    'Defini a arquitetura com o líder técnico, migrei o projeto para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau para análise de orçamento.',
   'chart.title':
     'Linha do tempo da carreira, 2019 a 2026',
   'chart.mb':
@@ -226,4 +226,18 @@ export const pt: Record<MessageKey, string> = {
     'Bot de Telegram que me lembra de emitir a nota, gera o PDF e envia por e-mail depois que eu aprovo uma prévia.',
   'project.story':
     'CLI que escreve stories do Storybook para componentes React usando um LLM local.',
+  'intro.photoAlt':
+    'Foto de Andrey Lopes',
+  'about.ch6.title':
+    'Análise de dados acústicos',
+  'about.ch6.period':
+    '2020 a 2022',
+  'about.ch6.body':
+    'Reescrevi em React um sistema desktop feito em Java e JavaFX.',
+  'chart.stations':
+    'Gestão de estações de fábrica',
+  'chart.research':
+    'Pesquisa de ações e opções',
+  'chart.acoustic':
+    'Análise de dados acústicos',
 }

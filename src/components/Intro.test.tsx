@@ -37,7 +37,7 @@ describe('Intro', () => {
     const { container } = render(
       <Intro signals={makeSignals({ forCompany: hostile })} locale="en" onLocaleChange={vi.fn()} />,
     )
-    expect(container.querySelector('img')).toBeNull()
+    expect(container.querySelector('img[src="x"], [onerror]')).toBeNull()
     expect(container.textContent).toContain(hostile)
   })
 
@@ -46,7 +46,7 @@ describe('Intro', () => {
     const { container } = render(
       <Intro signals={makeSignals({ referrerHost: hostile })} locale="en" onLocaleChange={vi.fn()} />,
     )
-    expect(container.querySelector('img')).toBeNull()
+    expect(container.querySelector('img[src="x"], [onerror]')).toBeNull()
     expect(container.textContent).toContain(hostile)
   })
 

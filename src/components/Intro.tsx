@@ -89,10 +89,22 @@ export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps)
       <section id="top" className={fadeIn} aria-labelledby={titleId}>
         <div className="hero-grid">
           <div>
-            <p className="eyebrow">{t('intro.greetingEyebrow')}</p>
-            <h1 id={titleId} className="intro-name">
-              {OWNER_NAME}
-            </h1>
+            <div className="intro-identity">
+              <img
+                className="intro-photo"
+                src="/andrey-lopes.webp"
+                alt={t('intro.photoAlt')}
+                width={480}
+                height={480}
+                decoding="async"
+              />
+              <div>
+                <p className="eyebrow">{t('intro.greetingEyebrow')}</p>
+                <h1 id={titleId} className="intro-name">
+                  {OWNER_NAME}
+                </h1>
+              </div>
+            </div>
             <p className="intro-role">{t('intro.role')}</p>
             <ul className="chips" aria-hidden="true">
               {CHIPS.map((chip) => (

@@ -237,6 +237,28 @@ summary:focus-visible {
   text-transform: uppercase;
 }
 
+.intro-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.intro-identity .intro-name {
+  margin-bottom: 0;
+}
+
+.intro-photo {
+  flex: none;
+  width: clamp(6rem, 10vw, 7.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  object-fit: cover;
+}
+
 .intro-name {
   margin: 0 0 1rem;
   font-size: clamp(2.8rem, 8vw, 5.25rem);

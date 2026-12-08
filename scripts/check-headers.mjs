@@ -181,6 +181,35 @@ export function checkHeaders(headersText, indexHtml) {
   return violations;
 }
 
+/**
+ * Checks that vercel.json sends exactly the same global headers as the Cloudflare `_headers` file,
+ * so the policy is identical on either host.
+ * @returns {string[]} violations
+ */
+export function checkVercelMatches(headersText, vercelText) {
+  const violations = [];
+  let config;
+  try {
+    config = JSON.parse(vercelText);
+  } catch {
+    return ['vercel.json is not valid JSON'];
+  }
+  const rule = (config.headers ?? []).find((entry) => entry.source === '/(.*)');
+  if (rule === undefined) return ['vercel.json has no headers rule for "/(.*)"'];
+  const fromVercel = new Map(rule.headers.map((h) => [h.key.toLowerCase(), h.value]));
+  const fromCloudflare = parseHeaderBlocks(headersText).get(GLOBAL_BLOCK) ?? [];
+  for (const { name, value } of fromCloudflare) {
+    if (fromVercel.get(name) !== value) {
+      violations.push(`vercel.json: ${name} differs from public/_headers`);
+    }
+    fromVercel.delete(name);
+  }
+  for (const name of fromVercel.keys()) {
+    violations.push(`vercel.json: ${name} is not in public/_headers`);
+  }
+  return violations;
+}
+
 function isMainModule() {
   if (process.argv[1] === undefined) return false;
   try {
@@ -192,7 +221,7 @@ function isMainModule() {
 
 function runCli() {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-  const inputs = { headers: 'public/_headers', html: 'dist/index.html' };
+  const inputs = { headers: 'public/_headers', html: 'dist/index.html', vercel: 'vercel.json' };
   const texts = {};
   const problems = [];
 
@@ -206,6 +235,7 @@ function runCli() {
 
   if (problems.length === 0) {
     problems.push(...checkHeaders(texts.headers, texts.html));
+    problems.push(...checkVercelMatches(texts.headers, texts.vercel));
   }
 
   if (problems.length > 0) {
@@ -213,7 +243,7 @@ function runCli() {
     process.exitCode = 1;
     return;
   }
-  console.log('check-headers: OK (public/_headers and dist/index.html)');
+  console.log('check-headers: OK (public/_headers, vercel.json and dist/index.html)');
 }
 
 if (isMainModule()) {

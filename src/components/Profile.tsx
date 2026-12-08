@@ -11,6 +11,7 @@ const CHAPTERS: readonly { title: MessageKey; period: MessageKey; body: MessageK
   { title: 'about.ch3.title', period: 'about.ch3.period', body: 'about.ch3.body' },
   { title: 'about.ch4.title', period: 'about.ch4.period', body: 'about.ch4.body' },
   { title: 'about.ch5.title', period: 'about.ch5.period', body: 'about.ch5.body' },
+  { title: 'about.ch6.title', period: 'about.ch6.period', body: 'about.ch6.body' },
 ]
 
 const PROJECTS: readonly { name: string; repo: string; body: MessageKey; stack: string }[] = [

@@ -65,7 +65,7 @@ describe('App', () => {
     window.history.pushState({}, '', '/?for=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E')
     const { container } = render(<App />)
     expect(container.querySelector('.intro-greeting')).toBeNull()
-    expect(container.querySelector('img')).toBeNull()
+    expect(container.querySelector('img[src="x"], [onerror]')).toBeNull()
   })
 
   it('has no axe violations on the full page', async () => {
@@ -86,7 +86,7 @@ describe('App', () => {
     })
     expect(container.querySelectorAll('h1')).toHaveLength(1)
     expect(container.textContent).not.toContain(
-      'Front-end-led full-stack engineer working with React and TypeScript.',
+      'Front-end engineer with 7 years of experience building React and TypeScript applications.',
     )
     expect(container.querySelector('main')).not.toBeNull()
     act(() => {

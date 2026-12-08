@@ -14,9 +14,21 @@ describe('CareerChart', () => {
 
   it('keeps every row inside the axis with a positive length', () => {
     for (const row of CAREER_ROWS) {
-      expect(row.end).toBeGreaterThan(row.start)
-      expect(toPercent(row.start)).toBeGreaterThanOrEqual(0)
-      expect(toPercent(row.end)).toBeLessThanOrEqual(100)
+      for (const segment of row.segments) {
+        expect(segment.end).toBeGreaterThan(segment.start)
+        expect(toPercent(segment.start)).toBeGreaterThanOrEqual(0)
+        expect(toPercent(segment.end)).toBeLessThanOrEqual(100)
+      }
+    }
+  })
+
+  it('leaves no month of the Venturus period without a project bar', () => {
+    const venturus = CAREER_ROWS.find((row) => row.label === 'chart.venturus')?.segments[0]
+    if (venturus === undefined) throw new Error('Venturus row is missing')
+    const projects = CAREER_ROWS.filter((row) => row.kind === 'project').flatMap((row) => row.segments)
+    for (let month = venturus.start; month < venturus.end - 1e-9; month += 1 / 12) {
+      const mid = month + 1 / 24
+      expect(projects.some((s) => s.start <= mid && mid < s.end), `gap at ${mid.toFixed(2)}`).toBe(true)
     }
   })
 

@@ -135,26 +135,24 @@ export const en = {
     'Supplier and contract platform, large tech company',
   'about.ch1.period':
     'Dec 2025 to Nov 2026',
-  'about.ch1.body':
-    'Built role-based access control across front end and back end, including new admin profiles. Rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests, in a codebase with more than 130 test files. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build, and delivered about 700% more than the previous year; my part was the Claude Code skills and workflows.',
   'about.ch2.title':
-    'Budgeting system for factory stations',
+    'Factory station management',
   'about.ch2.period':
-    '2023 to 2024',
+    '2025',
   'about.ch2.body':
-    'Main front-end contributor; chose the architecture with the tech lead and built the approval flows. Built a Gantt chart from scratch because no charting library supported the planning view the system needed. The routes lived in huge files with no modules, no role separation and needless loops; I split them up, and load time dropped by about 50%.',
+    'Front end for managing factory stations: what each station needs to build a product, with its bills of materials (BOM) and their items.',
   'about.ch3.title':
-    'Stock-market web application (client project)',
+    'Stock and options research application',
   'about.ch3.period':
-    'Non-confidential',
+    '2025, a few months',
   'about.ch3.body':
-    'Built the whole front end alone, from an empty repository: architecture, structure and libraries (React, Zustand, React Query, React Hook Form, Yup, Chakra UI, React Router).',
+    'Built the whole front end alone, from an empty repository, and chose the architecture, structure and libraries: React, Zustand, React Query, React Hook Form, Yup, Chakra UI and React Router.',
   'about.ch4.title':
-    'Budget planning',
+    'Budgeting system with approval flows',
   'about.ch4.period':
-    '2023',
+    '2022 to 2024',
   'about.ch4.body':
-    'Defined the architecture with the tech lead, moved the project to Vite and Vitest, upgraded Ant Design and delivered Tableau dashboards for budget analysis.',
+    'Main front-end contributor; chose the architecture with the tech lead and built the approval flows. Built a Gantt chart from scratch because no charting library supported the planning view the system needed. The routes lived in huge files with no modules, no role separation and needless loops. I split them up, and load time dropped by about 50%.',
   'about.mb.period':
     'Aug 2019 to Feb 2020',
   'about.mb.role':
@@ -166,11 +164,11 @@ export const en = {
   'nav.project':
     'Projects',
   'about.ch5.title':
-    'Acoustic data analysis',
+    'Budget planning',
   'about.ch5.period':
-    'Legacy rewrite',
+    '2023',
   'about.ch5.body':
-    'Rewrote a Java and JavaFX desktop system in React.',
+    'Defined the architecture with the tech lead, moved the project to Vite and Vitest, upgraded Ant Design and delivered Tableau dashboards for budget analysis.',
   'chart.title':
     'Career timeline, 2019 to 2026',
   'chart.mb':
@@ -221,6 +219,22 @@ export const en = {
     'Telegram bot that reminds me to invoice, builds the PDF and emails it after I approve a preview.',
   'project.story':
     'CLI that writes Storybook stories for React components using a local LLM.',
+  'intro.photoAlt':
+    'Portrait of Andrey Lopes',
+  'about.ch1.body':
+    'Worked on user management, work-time tracking and the admin area. Built role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests, in a codebase with more than 130 test files. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build, and delivered about 700% more than the previous year; my part was the Claude Code skills and workflows.',
+  'about.ch6.title':
+    'Acoustic data analysis',
+  'about.ch6.period':
+    '2020 to 2022',
+  'about.ch6.body':
+    'Rewrote a Java and JavaFX desktop system in React.',
+  'chart.stations':
+    'Factory station management',
+  'chart.research':
+    'Stock and options research',
+  'chart.acoustic':
+    'Acoustic data analysis',
 } as const
 
 export type MessageKey = keyof typeof en
