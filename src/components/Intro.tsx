@@ -22,7 +22,7 @@ const GLANCE: readonly { label: MessageKey; value: MessageKey }[] = [
 
 const NAV: readonly { href: string; label: MessageKey }[] = [
   { href: '#about', label: 'nav.about' },
-  { href: '#project', label: 'nav.project' },
+  { href: '#projects', label: 'nav.project' },
   { href: '#labs', label: 'nav.labs' },
   { href: '#contact', label: 'nav.contact' },
 ]

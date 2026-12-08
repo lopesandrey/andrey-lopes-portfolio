@@ -161,36 +161,10 @@ export const en = {
     'Front-end Web Developer, MB Labs',
   'about.mb.body':
     'First professional role: Angular 8 and TypeScript front end on a .NET back end.',
-  'featured.title':
-    'B3 Stock Analysis',
-  'featured.lead':
-    'Personal project, built end to end and published: analysis of Brazilian stocks, with Claude explaining each signal in plain language.',
-  'featured.problemTitle':
-    'The problem',
-  'featured.problem':
-    'I wanted a tool that scores a stock, shows the reasoning and checks its own past recommendations against real prices.',
-  'featured.builtTitle':
-    'What I built',
-  'featured.built':
-    'An analysis engine (scoring, candlestick patterns, market structure, multi-timeframe signals), a scanner over the IBOV index, backtesting of past recommendations, a paper-trading simulator and magic-link sign-in.',
-  'featured.stackTitle':
-    'Stack',
-  'featured.size':
-    'Next.js 16 and React 19 front end, Flask API, Claude API for the explanations. The interface is in Portuguese.',
-  'featured.link':
-    'See the code on GitHub',
   'nav.about':
     'About',
   'nav.project':
-    'Featured project',
-  'featured.moreTitle':
-    'Also on GitHub',
-  'more.brsetups':
-    'Sim-racing setup sharing platform. Next.js 16, Supabase, Cloudflare R2.',
-  'more.invoice':
-    'Telegram bot that reminds me to invoice, builds the PDF and emails it after I approve. Node.js, Docker.',
-  'more.story':
-    'CLI that writes Storybook stories for React components with a local LLM (Ollama).',
+    'Projects',
   'about.ch5.title':
     'Acoustic data analysis',
   'about.ch5.period':
@@ -233,6 +207,20 @@ export const en = {
     'Open to senior front-end and full-stack roles',
   'intro.adaptSummary':
     'How this page adapted to your browser',
+  'projects.title':
+    'Personal projects',
+  'projects.lead':
+    'Built on my own time. The code is public.',
+  'projects.link':
+    'View on GitHub',
+  'project.b3':
+    'Analysis of Brazilian stocks: scoring, candlestick patterns, an IBOV scanner and backtesting of past recommendations, with Claude explaining each signal.',
+  'project.brsetups':
+    'Platform for sharing sim-racing car setups, with accounts and file storage.',
+  'project.invoice':
+    'Telegram bot that reminds me to invoice, builds the PDF and emails it after I approve a preview.',
+  'project.story':
+    'CLI that writes Storybook stories for React components using a local LLM.',
 } as const
 
 export type MessageKey = keyof typeof en

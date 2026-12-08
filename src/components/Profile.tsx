@@ -12,13 +12,11 @@ const CHAPTERS: readonly { title: MessageKey; period: MessageKey; body: MessageK
   { title: 'about.ch5.title', period: 'about.ch5.period', body: 'about.ch5.body' },
 ]
 
-const FEATURED_URL = 'https://github.com/lopesandrey/stock-analysis'
-const FEATURED_STACK = ['Next.js 16', 'React 19', 'TypeScript', 'TanStack Query', 'Tailwind CSS', 'Python', 'Flask', 'Claude API', 'Docker']
-
-const MORE: readonly { name: string; url: string; body: MessageKey }[] = [
-  { name: 'br-setups', url: 'https://github.com/lopesandrey/br-setups', body: 'more.brsetups' },
-  { name: 'invoice-bot', url: 'https://github.com/lopesandrey/invoice-bot', body: 'more.invoice' },
-  { name: 'generate-story', url: 'https://github.com/lopesandrey/generate-story', body: 'more.story' },
+const PROJECTS: readonly { name: string; repo: string; body: MessageKey; stack: string }[] = [
+  { name: 'B3 Stock Analysis', repo: 'stock-analysis', body: 'project.b3', stack: 'Next.js · React 19 · Flask · Claude API' },
+  { name: 'BR Setups', repo: 'br-setups', body: 'project.brsetups', stack: 'Next.js · Supabase · Cloudflare R2' },
+  { name: 'invoice-bot', repo: 'invoice-bot', body: 'project.invoice', stack: 'Node.js · Telegram Bot API · Docker' },
+  { name: 'generate-story', repo: 'generate-story', body: 'project.story', stack: 'TypeScript · Ollama · Storybook' },
 ]
 
 const SKILLS: readonly { label: MessageKey; items: readonly string[] }[] = [
@@ -76,45 +74,29 @@ export function About({ locale }: { locale: Locale }) {
   )
 }
 
-export function Featured({ locale }: { locale: Locale }) {
+export function Projects({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
-    <section className="block" id="project" aria-labelledby="project-title">
-      <p className="eyebrow">{t('nav.project')}</p>
-      <article className="featured">
-        <h2 id="project-title" className="block-title">
-          {t('featured.title')}
-        </h2>
-        <p className="block-lead">{t('featured.lead')}</p>
-        <div className="featured-cols">
-          <div>
-            <h3 className="explain-title">{t('featured.problemTitle')}</h3>
-            <p>{t('featured.problem')}</p>
-          </div>
-          <div>
-            <h3 className="explain-title">{t('featured.builtTitle')}</h3>
-            <p>{t('featured.built')}</p>
-          </div>
-        </div>
-        <h3 className="explain-title">{t('featured.stackTitle')}</h3>
-        <ul className="chips">
-          {FEATURED_STACK.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <p className="featured-size">{t('featured.size')}</p>
-        <a className="cta" href={FEATURED_URL} target="_blank" rel="noopener noreferrer">
-          {t('featured.link')}
-        </a>
-      </article>
-      <h3 className="explain-title more-title">{t('featured.moreTitle')}</h3>
-      <ul className="more-list">
-        {MORE.map((item) => (
-          <li key={item.name}>
-            <a href={item.url} target="_blank" rel="noopener noreferrer">
-              {item.name}
+    <section className="block" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" className="block-title">
+        {t('projects.title')}
+      </h2>
+      <p className="block-lead">{t('projects.lead')}</p>
+      <ul className="project-grid">
+        {PROJECTS.map((project) => (
+          <li key={project.repo} className="project-card">
+            <h3 className="project-name">{project.name}</h3>
+            <p>{t(project.body)}</p>
+            <p className="project-stack">{project.stack}</p>
+            <a
+              className="project-link"
+              href={`https://github.com/lopesandrey/${project.repo}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('projects.link')}
+              <span className="visually-hidden">: {project.name}</span>
             </a>
-            <span>{t(item.body)}</span>
           </li>
         ))}
       </ul>

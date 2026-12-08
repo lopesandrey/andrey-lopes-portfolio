@@ -166,36 +166,10 @@ export const pt: Record<MessageKey, string> = {
     'Desenvolvedor Web Front-end, MB Labs',
   'about.mb.body':
     'Primeiro trabalho na área: front-end em Angular 8 e TypeScript sobre um back-end .NET.',
-  'featured.title':
-    'B3 Stock Analysis',
-  'featured.lead':
-    'Projeto pessoal, feito de ponta a ponta e publicado: análise de ações brasileiras, com o Claude explicando cada sinal em linguagem simples.',
-  'featured.problemTitle':
-    'O problema',
-  'featured.problem':
-    'Eu queria uma ferramenta que desse nota a uma ação, mostrasse o raciocínio e conferisse as próprias recomendações antigas contra os preços reais.',
-  'featured.builtTitle':
-    'O que construí',
-  'featured.built':
-    'Um motor de análise (pontuação, padrões de candle, estrutura de mercado, sinais em vários tempos gráficos), um scanner sobre o IBOV, backtesting das recomendações passadas, um simulador de operações e login por link mágico.',
-  'featured.stackTitle':
-    'Stack',
-  'featured.size':
-    'Front-end em Next.js 16 e React 19, API em Flask, Claude API para as explicações. A interface é em português.',
-  'featured.link':
-    'Ver o código no GitHub',
   'nav.about':
     'Sobre',
   'nav.project':
-    'Projeto em destaque',
-  'featured.moreTitle':
-    'Também no GitHub',
-  'more.brsetups':
-    'Plataforma para compartilhar setups de automobilismo virtual. Next.js 16, Supabase, Cloudflare R2.',
-  'more.invoice':
-    'Bot de Telegram que me lembra de emitir a nota, gera o PDF e envia por e-mail depois que eu aprovo. Node.js, Docker.',
-  'more.story':
-    'CLI que escreve stories do Storybook para componentes React com um LLM local (Ollama).',
+    'Projetos',
   'about.ch5.title':
     'Análise de dados acústicos',
   'about.ch5.period':
@@ -238,4 +212,18 @@ export const pt: Record<MessageKey, string> = {
     'Aberto a vagas sênior de front-end e full-stack',
   'intro.adaptSummary':
     'Como esta página se adaptou ao seu navegador',
+  'projects.title':
+    'Projetos pessoais',
+  'projects.lead':
+    'Feitos no meu tempo livre. O código é público.',
+  'projects.link':
+    'Ver no GitHub',
+  'project.b3':
+    'Análise de ações brasileiras: pontuação, padrões de candle, scanner do IBOV e backtesting das recomendações passadas, com o Claude explicando cada sinal.',
+  'project.brsetups':
+    'Plataforma para compartilhar setups de automobilismo virtual, com contas de usuário e armazenamento de arquivos.',
+  'project.invoice':
+    'Bot de Telegram que me lembra de emitir a nota, gera o PDF e envia por e-mail depois que eu aprovo uma prévia.',
+  'project.story':
+    'CLI que escreve stories do Storybook para componentes React usando um LLM local.',
 }
