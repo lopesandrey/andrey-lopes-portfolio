@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Intro } from './components/Intro'
 import { Labs } from './components/Labs'
-import { Contact, Experience, Skills, Work } from './components/Profile'
+import { About, Contact, Featured, Skills } from './components/Profile'
 import { makeTranslator, type Locale } from './i18n'
 import { collectEnv, SAFE_ENV } from './signals/collectEnv'
 import { deriveSignals } from './signals/deriveSignals'
@@ -46,8 +46,8 @@ export function App() {
           </button>
         }
       />
-      <Work locale={locale} />
-      <Experience locale={locale} />
+      <About locale={locale} />
+      <Featured locale={locale} />
       <Skills locale={locale} />
       <Labs locale={locale} />
       <Contact locale={locale} />

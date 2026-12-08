@@ -14,8 +14,8 @@ const LOCALES: readonly { locale: Locale; labelKey: 'lang.en' | 'lang.pt' }[] = 
 ]
 
 const NAV: readonly { href: string; label: MessageKey }[] = [
-  { href: '#work', label: 'nav.work' },
-  { href: '#experience', label: 'nav.experience' },
+  { href: '#about', label: 'nav.about' },
+  { href: '#project', label: 'nav.project' },
   { href: '#labs', label: 'nav.labs' },
   { href: '#contact', label: 'nav.contact' },
 ]
@@ -96,7 +96,7 @@ export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps)
             <p className="intro-greeting">{greeting}</p>
             <p className="intro-privacy">{t('intro.privacy')}</p>
             <div className="hero-actions">
-              <a className="cta" href="#work">
+              <a className="cta" href="#about">
                 {t('hero.cta')}
               </a>
               <a className="cta cta-outline" href="#labs">

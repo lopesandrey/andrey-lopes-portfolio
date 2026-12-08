@@ -110,31 +110,6 @@ export const pt: Record<MessageKey, string> = {
   'stat.years': 'anos criando aplicações web',
   'stat.load': 'mais rápido no carregamento após refazer o roteamento',
   'stat.tests': 'arquivos de teste no código que mantive',
-  'exp.title': 'Experiência',
-  'exp.venturus.period': 'mar 2020 a nov 2026',
-  'exp.venturus.role': 'Analista de Desenvolvimento, Venturus',
-  'exp.venturus.summary':
-    'Criei aplicações web para clientes corporativos norte-americanos, com React, Node.js e TypeScript. Mais recentemente, o front-end e o back-end de uma plataforma de gestão de fornecedores e contratos para uma grande empresa de tecnologia.',
-  'exp.mb.period': 'ago 2019 a fev 2020',
-  'exp.mb.role': 'Desenvolvedor Web Front-end, MB Labs',
-  'exp.mb.summary': 'Primeiro trabalho na área: front-end em Angular e TypeScript sobre um back-end .NET.',
-  'work.title': 'Trabalhos selecionados',
-  'work.intro': 'Os projetos de clientes são confidenciais, então aparecem sem nomes. Os números são dos meus próprios registros.',
-  'work.1.title': 'Controle de acesso por perfis, de ponta a ponta',
-  'work.1.body':
-    'Projetei e construí o controle de acesso no front-end e no back-end, com novos perfis de administrador, além de refazer a tela de pedidos de compra e o menu da conta com foco em acessibilidade.',
-  'work.2.title': 'Roteamento e tempo de carregamento',
-  'work.2.body':
-    'Principal contribuidor de front-end em um sistema de orçamentos com fluxos de aprovação. Reorganizar o roteamento reduziu o tempo de carregamento em cerca de 50%.',
-  'work.3.title': 'Testes e observabilidade',
-  'work.3.body':
-    'Mantive um código com mais de 130 arquivos de teste, configurei o Sentry do zero e reduzi a complexidade apontada pelo SonarQube.',
-  'work.4.title': 'Modernização',
-  'work.4.body':
-    'Migrei projetos para Vite e Vitest, atualizei o Ant Design e reescrevi em React um sistema legado de análise de dados em Java e JavaFX.',
-  'work.5.title': 'Engenharia assistida por IA',
-  'work.5.body':
-    'Criei um fluxo pessoal com Claude Code que leva uma tarefa até o pull request com revisão humana no final, e um servidor MCP que revisa código seguindo o padrão do time.',
   'skills.title': 'Habilidades',
   'skills.frontend': 'Front-end',
   'skills.backend': 'Back-end',
@@ -144,9 +119,81 @@ export const pt: Record<MessageKey, string> = {
   'contact.body':
     'Estou buscando uma vaga de engenheiro full-stack ou front-end, de preferência em um time que se importa com qualidade e com o uso prático de IA no desenvolvimento.',
   'nav.label': 'Seções',
-  'nav.work': 'Trabalhos',
-  'nav.experience': 'Experiência',
   'nav.labs': 'Laboratório',
   'nav.contact': 'Contato',
   'intro.greetingEyebrow': 'Engenharia de software',
+  'about.title':
+    'Sete anos de React, a maior parte decidindo como as coisas são construídas',
+  'about.p1':
+    'Sou engenheiro front-end, do Brasil. Desde 2019 construo aplicações web para clientes corporativos da América do Norte, sempre em TypeScript, quase sempre com React, e com Node.js quando a funcionalidade pedia as duas pontas.',
+  'about.p2':
+    'Com o tempo, meu trabalho passou de construir telas para decidir a estrutura. Em três projetos escolhi arquitetura, organização de pastas e bibliotecas, em dois junto com o líder técnico e em um sozinho. Gosto de código que a próxima pessoa consiga mudar sem medo, por isso testes, rotas modulares e separação clara por perfil aparecem em quase tudo que faço.',
+  'about.p3':
+    'Hoje uso agentes de IA para programar todos os dias e ajudo times a encaixá-los no jeito de entregar. Os laboratórios mais abaixo são como eu aprendo o que ainda não usei no trabalho.',
+  'about.note':
+    'Os projetos de clientes são confidenciais, então aparecem sem nomes. Os números são dos meus próprios registros.',
+  'about.venturus.period':
+    'mar 2020 a nov 2026',
+  'about.venturus.role':
+    'Analista de Desenvolvimento, Venturus',
+  'about.ch1.title':
+    'Plataforma de fornecedores e contratos, empresa de tecnologia de grande porte',
+  'about.ch1.period':
+    '2025 a 2026',
+  'about.ch1.body':
+    'Construí o controle de acesso por perfil no front-end e no back-end, refiz a tela de ordens de compra com foco em acessibilidade e configurei o Sentry do zero. Também ajudei o time a montar um pipeline com IA da análise da tarefa até a revisão e o build; o time entregou cerca de 7 vezes mais que no ano anterior, e minha parte foram skills e fluxos do Claude Code.',
+  'about.ch2.title':
+    'Sistema de orçamento com fluxos de aprovação',
+  'about.ch2.period':
+    '2023 a 2024',
+  'about.ch2.body':
+    'Fui quem mais contribuiu no front-end e escolhi a arquitetura com o líder técnico. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários. Separei tudo, e o tempo de carregamento caiu cerca de 50%.',
+  'about.ch3.title':
+    'Aplicação web sobre o mercado de ações',
+  'about.ch3.period':
+    'Não confidencial',
+  'about.ch3.body':
+    'Construí o front-end inteiro sozinho, a partir de um repositório vazio: arquitetura, estrutura e bibliotecas (React, Zustand, React Query, React Hook Form, Yup, Chakra UI, React Router).',
+  'about.ch4.title':
+    'Planejamento orçamentário e reescrita de legado',
+  'about.ch4.period':
+    '2023 e antes',
+  'about.ch4.body':
+    'Migrei um projeto para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau. Antes disso, reescrevi em React um sistema de dados acústicos feito em Java e JavaFX.',
+  'about.mb.period':
+    'ago 2019 a fev 2020',
+  'about.mb.role':
+    'Desenvolvedor Web Front-end, MB Labs',
+  'about.mb.body':
+    'Primeiro trabalho na área: front-end em Angular e TypeScript sobre um back-end .NET.',
+  'featured.title':
+    'B3 Stock Analysis',
+  'featured.lead':
+    'Um projeto pessoal que construí de ponta a ponta e publiquei: análise de ações brasileiras, com o Claude explicando cada sinal em linguagem simples.',
+  'featured.problemTitle':
+    'O problema',
+  'featured.problem':
+    'O investidor pessoa física recebe gráficos e números, mas pouca explicação. Eu queria uma ferramenta que desse nota a uma ação, mostrasse o porquê e conferisse as próprias recomendações antigas contra os preços reais.',
+  'featured.builtTitle':
+    'O que construí',
+  'featured.built':
+    'Um motor de análise (pontuação, padrões de candle, estrutura de mercado, sinais em vários tempos gráficos), um scanner sobre o IBOV, backtesting das recomendações passadas, um simulador de operações e login por link mágico.',
+  'featured.stackTitle':
+    'Stack',
+  'featured.size':
+    'Cerca de 24 mil linhas de Python e 16 mil de TypeScript. A interface é em português.',
+  'featured.link':
+    'Ver o código no GitHub',
+  'nav.about':
+    'Sobre',
+  'nav.project':
+    'Projeto',
+  'featured.moreTitle':
+    'Também no GitHub',
+  'more.brsetups':
+    'Plataforma para compartilhar setups de automobilismo virtual. Next.js 16, Supabase, Cloudflare R2.',
+  'more.invoice':
+    'Bot de Telegram que me lembra de emitir a nota, gera o PDF e envia por e-mail depois que eu aprovo. Node.js, Docker.',
+  'more.story':
+    'CLI que escreve stories do Storybook para componentes React com um LLM local (Ollama).',
 }

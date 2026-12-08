@@ -428,82 +428,140 @@ summary:focus-visible {
   font-size: 1.08rem;
 }
 
-/* ---------- selected work: bento grid ---------- */
-.work-grid {
+/* ---------- about: prose beside the timeline ---------- */
+.about-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 2rem 0 0;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem;
+  margin-top: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 60rem) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+.about-prose p {
+  margin: 0 0 1rem;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.about-prose .about-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.about .timeline {
+  margin-top: 0;
+}
+
+.chapters {
+  margin: 1rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.work-card {
-  grid-column: span 2;
-  padding: 1.5rem;
+.timeline .chapters li {
+  margin-bottom: 1.1rem;
+  padding: 1rem 1.15rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
-  transition: border-color 200ms, transform 200ms;
+  padding-bottom: 1rem;
 }
 
-.work-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-3px);
+.timeline .chapters li::before {
+  content: none;
 }
 
-.work-card:nth-child(1) {
-  grid-column: span 4;
-  background:
-    radial-gradient(24rem 12rem at 100% 0%, var(--accent-soft), transparent 70%),
-    var(--surface);
+.chapter-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.02rem;
+  line-height: 1.3;
 }
 
-.work-card:nth-child(1) .work-title {
-  font-size: 1.5rem;
+.chapter-period {
+  margin-left: 0.35rem;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.work-card:nth-child(4) {
-  grid-column: span 4;
-}
-
-.work-card:nth-child(5) {
-  grid-column: span 6;
-  border-color: var(--accent);
-  background:
-    radial-gradient(30rem 10rem at 0% 100%, var(--accent-soft), transparent 70%),
-    var(--surface);
-}
-
-@media (max-width: 60rem) {
-  .work-card,
-  .work-card:nth-child(1),
-  .work-card:nth-child(4) {
-    grid-column: span 3;
-  }
-  .work-card:nth-child(5) {
-    grid-column: span 6;
-  }
-}
-
-@media (max-width: 40rem) {
-  .work-card,
-  .work-card:nth-child(1),
-  .work-card:nth-child(4),
-  .work-card:nth-child(5) {
-    grid-column: span 6;
-  }
-}
-
-.work-title {
-  margin: 0 0 0.6rem;
-  font-size: 1.2rem;
-  line-height: 1.25;
-}
-
-.work-card p {
+.timeline .chapters p {
   margin: 0;
   color: var(--muted);
+}
+
+/* ---------- featured project ---------- */
+.featured {
+  margin-top: 1rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(30rem 14rem at 100% 0%, var(--accent-soft), transparent 70%),
+    var(--surface);
+}
+
+.featured-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.featured-cols p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.featured-size {
+  margin: 1rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.more-title {
+  margin-top: 2rem;
+}
+
+.more-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.more-list a {
+  color: var(--fg);
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.more-list a:hover {
+  color: var(--accent);
+}
+
+.more-list span {
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 /* ---------- experience timeline ---------- */

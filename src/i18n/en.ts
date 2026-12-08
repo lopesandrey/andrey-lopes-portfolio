@@ -105,31 +105,6 @@ export const en = {
   'stat.years': 'years building web applications',
   'stat.load': 'faster load after a routing rework',
   'stat.tests': 'test files in the codebase I maintained',
-  'exp.title': 'Experience',
-  'exp.venturus.period': 'Mar 2020 to Nov 2026',
-  'exp.venturus.role': 'Development Analyst, Venturus',
-  'exp.venturus.summary':
-    'Built web applications for North American enterprise clients, in React, Node.js and TypeScript. Most recently the front and back end of a supplier and contract management platform for a large technology company.',
-  'exp.mb.period': 'Aug 2019 to Feb 2020',
-  'exp.mb.role': 'Front-end Web Developer, MB Labs',
-  'exp.mb.summary': 'First professional role: Angular and TypeScript front end on a .NET back end.',
-  'work.title': 'Selected work',
-  'work.intro': 'Client work is confidential, so projects are described without names. Numbers are from my own records.',
-  'work.1.title': 'Role-based access control, end to end',
-  'work.1.body':
-    'Designed and built access control across front and back end, with new admin profiles, plus a rebuilt purchase-order screen and account menu with accessibility in mind.',
-  'work.2.title': 'Routing and load time',
-  'work.2.body':
-    'Main front-end contributor on a budgeting system with approval flows. Reorganizing the routing cut load time by about 50%.',
-  'work.3.title': 'Tests and observability',
-  'work.3.body':
-    'Maintained a codebase with more than 130 test files, set up Sentry from scratch and reduced the complexity flagged by SonarQube.',
-  'work.4.title': 'Modernization',
-  'work.4.body':
-    'Moved projects to Vite and Vitest, upgraded Ant Design, and rewrote a legacy Java and JavaFX data-analysis system in React.',
-  'work.5.title': 'AI-assisted engineering',
-  'work.5.body':
-    'Built a personal workflow on Claude Code that takes a task to a pull request with human review at the end, and an MCP server that reviews code against a team standard.',
   'skills.title': 'Skills',
   'skills.frontend': 'Front end',
   'skills.backend': 'Back end',
@@ -139,11 +114,83 @@ export const en = {
   'contact.body':
     'I am looking for a full-stack or front-end engineer role, ideally in a team that cares about quality and the practical use of AI in development.',
   'nav.label': 'Sections',
-  'nav.work': 'Work',
-  'nav.experience': 'Experience',
   'nav.labs': 'Labs',
   'nav.contact': 'Contact',
   'intro.greetingEyebrow': 'Software engineer',
+  'about.title':
+    'Seven years of React, most of them deciding how things are built',
+  'about.p1':
+    'I am a front-end engineer from Brazil. Since 2019 I have built web applications for North American enterprise clients, always in TypeScript, mostly React, with Node.js when the feature needed both ends.',
+  'about.p2':
+    'Over time my job moved from building screens to deciding structure. On three projects I chose the architecture, folder structure and libraries, two of them together with the tech lead and one on my own. I care about code the next person can change safely, so tests, modular routes and clear role boundaries come up in most of my work.',
+  'about.p3':
+    'Lately I use AI coding agents every day and help teams wire them into how they deliver. The labs further down are how I learn the parts I have not used at work yet.',
+  'about.note':
+    'Client work is confidential, so projects are described without names. Numbers are from my own records.',
+  'about.venturus.period':
+    'Mar 2020 to Nov 2026',
+  'about.venturus.role':
+    'Development Analyst, Venturus',
+  'about.ch1.title':
+    'Supplier and contract platform, large tech company',
+  'about.ch1.period':
+    '2025 to 2026',
+  'about.ch1.body':
+    'Built role-based access across front and back end, rebuilt the purchase-order screen with accessibility in mind, and set up Sentry from scratch. I also helped the team build an AI pipeline from task analysis to review and build; the team delivered about 7 times more than the year before, and my part was Claude Code skills and workflows.',
+  'about.ch2.title':
+    'Budgeting system with approval flows',
+  'about.ch2.period':
+    '2023 to 2024',
+  'about.ch2.body':
+    'Main front-end contributor; chose the architecture with the tech lead. The routes lived in huge files with no modules, no role separation and needless loops. I split them up, and load time dropped by about 50%.',
+  'about.ch3.title':
+    'Stock-market web application',
+  'about.ch3.period':
+    'Non-confidential',
+  'about.ch3.body':
+    'Built the whole front end alone, from an empty repository: architecture, structure and libraries (React, Zustand, React Query, React Hook Form, Yup, Chakra UI, React Router).',
+  'about.ch4.title':
+    'Budget planning and a legacy rewrite',
+  'about.ch4.period':
+    '2023 and earlier',
+  'about.ch4.body':
+    'Moved a project to Vite and Vitest, upgraded Ant Design and delivered Tableau dashboards. Earlier, rewrote a Java and JavaFX acoustic-data system in React.',
+  'about.mb.period':
+    'Aug 2019 to Feb 2020',
+  'about.mb.role':
+    'Front-end Web Developer, MB Labs',
+  'about.mb.body':
+    'First professional role: Angular and TypeScript front end on a .NET back end.',
+  'featured.title':
+    'B3 Stock Analysis',
+  'featured.lead':
+    'A side project I built end to end and published: analysis of Brazilian stocks, with Claude explaining each signal in plain language.',
+  'featured.problemTitle':
+    'The problem',
+  'featured.problem':
+    'Retail investors in Brazil get charts and numbers but little reasoning. I wanted a tool that scores a stock, shows why, and checks its own past calls against real prices.',
+  'featured.builtTitle':
+    'What I built',
+  'featured.built':
+    'An analysis engine (scoring, candlestick patterns, market structure, multi-timeframe signals), a scanner over the IBOV index, backtesting of past recommendations, a paper-trading simulator and magic-link sign-in.',
+  'featured.stackTitle':
+    'Stack',
+  'featured.size':
+    'About 24 thousand lines of Python and 16 thousand of TypeScript. The interface is in Portuguese.',
+  'featured.link':
+    'See the code on GitHub',
+  'nav.about':
+    'About',
+  'nav.project':
+    'Project',
+  'featured.moreTitle':
+    'Also on GitHub',
+  'more.brsetups':
+    'Sim-racing setup sharing platform. Next.js 16, Supabase, Cloudflare R2.',
+  'more.invoice':
+    'Telegram bot that reminds me to invoice, builds the PDF and emails it after I approve. Node.js, Docker.',
+  'more.story':
+    'CLI that writes Storybook stories for React components with a local LLM (Ollama).',
 } as const
 
 export type MessageKey = keyof typeof en

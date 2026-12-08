@@ -9,12 +9,20 @@ const STATS: readonly { value: string; label: MessageKey }[] = [
   { value: '130+', label: 'stat.tests' },
 ]
 
-const WORK: readonly { title: MessageKey; body: MessageKey }[] = [
-  { title: 'work.1.title', body: 'work.1.body' },
-  { title: 'work.2.title', body: 'work.2.body' },
-  { title: 'work.3.title', body: 'work.3.body' },
-  { title: 'work.4.title', body: 'work.4.body' },
-  { title: 'work.5.title', body: 'work.5.body' },
+const CHAPTERS: readonly { title: MessageKey; period: MessageKey; body: MessageKey }[] = [
+  { title: 'about.ch1.title', period: 'about.ch1.period', body: 'about.ch1.body' },
+  { title: 'about.ch2.title', period: 'about.ch2.period', body: 'about.ch2.body' },
+  { title: 'about.ch3.title', period: 'about.ch3.period', body: 'about.ch3.body' },
+  { title: 'about.ch4.title', period: 'about.ch4.period', body: 'about.ch4.body' },
+]
+
+const FEATURED_URL = 'https://github.com/lopesandrey/stock-analysis'
+const FEATURED_STACK = ['Next.js 16', 'React 19', 'TypeScript', 'TanStack Query', 'Tailwind CSS', 'Python', 'Flask', 'Claude API', 'Docker']
+
+const MORE: readonly { name: string; url: string; body: MessageKey }[] = [
+  { name: 'br-setups', url: 'https://github.com/lopesandrey/br-setups', body: 'more.brsetups' },
+  { name: 'invoice-bot', url: 'https://github.com/lopesandrey/invoice-bot', body: 'more.invoice' },
+  { name: 'generate-story', url: 'https://github.com/lopesandrey/generate-story', body: 'more.story' },
 ]
 
 const SKILLS: readonly { label: MessageKey; items: readonly string[] }[] = [
@@ -44,44 +52,86 @@ export function Stats({ locale }: { locale: Locale }) {
   )
 }
 
-export function Experience({ locale }: { locale: Locale }) {
+export function About({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
-    <section className="block" id="experience" aria-labelledby="experience-title">
-      <p className="eyebrow">02 / {t('nav.experience')}</p>
-      <h2 id="experience-title" className="block-title">
-        {t('exp.title')}
+    <section className="block about" id="about" aria-labelledby="about-title">
+      <p className="eyebrow">01 / {t('nav.about')}</p>
+      <h2 id="about-title" className="block-title">
+        {t('about.title')}
       </h2>
-      <ol className="timeline">
-        <li>
-          <p className="timeline-period">{t('exp.venturus.period')}</p>
-          <h3 className="timeline-role">{t('exp.venturus.role')}</h3>
-          <p>{t('exp.venturus.summary')}</p>
-        </li>
-        <li>
-          <p className="timeline-period">{t('exp.mb.period')}</p>
-          <h3 className="timeline-role">{t('exp.mb.role')}</h3>
-          <p>{t('exp.mb.summary')}</p>
-        </li>
-      </ol>
+      <div className="about-grid">
+        <div className="about-prose">
+          <p>{t('about.p1')}</p>
+          <p>{t('about.p2')}</p>
+          <p>{t('about.p3')}</p>
+          <p className="about-note">{t('about.note')}</p>
+        </div>
+        <ol className="timeline">
+          <li>
+            <p className="timeline-period">{t('about.venturus.period')}</p>
+            <h3 className="timeline-role">{t('about.venturus.role')}</h3>
+            <ul className="chapters">
+              {CHAPTERS.map((chapter) => (
+                <li key={chapter.title}>
+                  <h4 className="chapter-title">
+                    {t(chapter.title)} <span className="chapter-period">{t(chapter.period)}</span>
+                  </h4>
+                  <p>{t(chapter.body)}</p>
+                </li>
+              ))}
+            </ul>
+          </li>
+          <li>
+            <p className="timeline-period">{t('about.mb.period')}</p>
+            <h3 className="timeline-role">{t('about.mb.role')}</h3>
+            <p>{t('about.mb.body')}</p>
+          </li>
+        </ol>
+      </div>
     </section>
   )
 }
 
-export function Work({ locale }: { locale: Locale }) {
+export function Featured({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
   return (
-    <section className="block" id="work" aria-labelledby="work-title">
-      <p className="eyebrow">01 / {t('nav.work')}</p>
-      <h2 id="work-title" className="block-title">
-        {t('work.title')}
-      </h2>
-      <p className="block-lead">{t('work.intro')}</p>
-      <ul className="work-grid">
-        {WORK.map((item) => (
-          <li key={item.title} className="work-card">
-            <h3 className="work-title">{t(item.title)}</h3>
-            <p>{t(item.body)}</p>
+    <section className="block" id="project" aria-labelledby="project-title">
+      <p className="eyebrow">02 / {t('nav.project')}</p>
+      <article className="featured">
+        <h2 id="project-title" className="block-title">
+          {t('featured.title')}
+        </h2>
+        <p className="block-lead">{t('featured.lead')}</p>
+        <div className="featured-cols">
+          <div>
+            <h3 className="explain-title">{t('featured.problemTitle')}</h3>
+            <p>{t('featured.problem')}</p>
+          </div>
+          <div>
+            <h3 className="explain-title">{t('featured.builtTitle')}</h3>
+            <p>{t('featured.built')}</p>
+          </div>
+        </div>
+        <h3 className="explain-title">{t('featured.stackTitle')}</h3>
+        <ul className="chips">
+          {FEATURED_STACK.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p className="featured-size">{t('featured.size')}</p>
+        <a className="cta" href={FEATURED_URL} target="_blank" rel="noopener noreferrer">
+          {t('featured.link')}
+        </a>
+      </article>
+      <h3 className="explain-title more-title">{t('featured.moreTitle')}</h3>
+      <ul className="more-list">
+        {MORE.map((item) => (
+          <li key={item.name}>
+            <a href={item.url} target="_blank" rel="noopener noreferrer">
+              {item.name}
+            </a>
+            <span>{t(item.body)}</span>
           </li>
         ))}
       </ul>
