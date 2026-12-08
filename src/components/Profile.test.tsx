@@ -19,6 +19,12 @@ describe('Profile sections', () => {
     }
   }, 15000)
 
+  it('offers a mailto link with the contact email', () => {
+    render(<Contact locale="en" />)
+    const link = screen.getByRole('link', { name: 'lopesandrey199@gmail.com' })
+    expect(link.getAttribute('href')).toBe('mailto:lopesandrey199@gmail.com')
+  })
+
   it('opens external links safely in a new tab', () => {
     render(<Contact locale="en" />)
     for (const name of ['LinkedIn', 'GitHub']) {

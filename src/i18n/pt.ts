@@ -143,11 +143,11 @@ export const pt: Record<MessageKey, string> = {
   'about.ch1.body':
     'Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador. Refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração, em uma base com mais de 130 arquivos de teste. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build, e entregou cerca de 700% mais que no ano anterior; minha parte foram as skills e os fluxos do Claude Code.',
   'about.ch2.title':
-    'Sistema de orçamento com fluxos de aprovação',
+    'Sistema de orçamento de estações de fábrica',
   'about.ch2.period':
     '2023 a 2024',
   'about.ch2.body':
-    'Fui quem mais contribuiu no front-end e escolhi a arquitetura com o líder técnico. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários. Separei tudo, e o tempo de carregamento caiu cerca de 50%.',
+    'Fui quem mais contribuiu no front-end, escolhi a arquitetura com o líder técnico e construí os fluxos de aprovação. Construí um gráfico de Gantt do zero, porque nenhuma biblioteca de gráficos atendia à visão de planejamento que o sistema exigia. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários; separei tudo, e o tempo de carregamento caiu cerca de 50%.',
   'about.ch3.title':
     'Aplicação web sobre o mercado de ações (projeto de cliente)',
   'about.ch3.period':

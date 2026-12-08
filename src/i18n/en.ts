@@ -138,11 +138,11 @@ export const en = {
   'about.ch1.body':
     'Built role-based access control across front end and back end, including new admin profiles. Rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests, in a codebase with more than 130 test files. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build, and delivered about 700% more than the previous year; my part was the Claude Code skills and workflows.',
   'about.ch2.title':
-    'Budgeting system with approval flows',
+    'Budgeting system for factory stations',
   'about.ch2.period':
     '2023 to 2024',
   'about.ch2.body':
-    'Main front-end contributor; chose the architecture with the tech lead. The routes lived in huge files with no modules, no role separation and needless loops. I split them up, and load time dropped by about 50%.',
+    'Main front-end contributor; chose the architecture with the tech lead and built the approval flows. Built a Gantt chart from scratch because no charting library supported the planning view the system needed. The routes lived in huge files with no modules, no role separation and needless loops; I split them up, and load time dropped by about 50%.',
   'about.ch3.title':
     'Stock-market web application (client project)',
   'about.ch3.period':

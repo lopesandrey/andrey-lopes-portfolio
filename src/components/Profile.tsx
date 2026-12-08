@@ -1,6 +1,7 @@
 import { CareerChart } from './CareerChart'
 import { makeTranslator, type Locale, type MessageKey } from '../i18n'
 
+const EMAIL = 'lopesandrey199@gmail.com'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/lopes-andrey/'
 const GITHUB_URL = 'https://github.com/lopesandrey'
 
@@ -133,7 +134,10 @@ export function Contact({ locale }: { locale: Locale }) {
       </h2>
       <p className="block-lead">{t('contact.body')}</p>
       <div className="contact-links">
-        <a className="cta" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+        <a className="cta" href={`mailto:${EMAIL}`}>
+          {EMAIL}
+        </a>
+        <a className="cta cta-outline" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>
         <a className="cta cta-outline" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
