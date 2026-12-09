@@ -3,7 +3,7 @@ export const en = {
   'intro.greetingCompany':
     'Hello, {company}.',
   'intro.role':
-    'Front-end engineer with 7 years of experience in React and TypeScript, building complex interfaces.',
+    'Front-end engineer with 7 years of experience in React and TypeScript, working on enterprise applications with approval flows, role-based access and data-dense screens.',
   'lang.toggleLabel': 'Language',
   'lang.en': 'English',
   'lang.pt': 'Português',
@@ -79,7 +79,7 @@ export const en = {
   'about.p2':
     'The systems I work on carry heavy business rules: approval flows, role-based permissions and screens that present a large amount of data at once. My focus is on components that handle that complexity and stay maintainable. This includes data visualization; when no charting library supported the required behavior, I built a Gantt chart from scratch.',
   'about.p3':
-    'On three projects I defined the architecture, structure and libraries, two of them with the tech lead and one independently. I use AI coding agents daily and have helped integrate them into a team\'s delivery process.',
+    'On three projects I defined the architecture, structure and libraries, two of them with the tech lead and one independently. I use AI coding agents daily. On my last team I wrote the Claude Code skills and workflows for its AI delivery pipeline and built an MCP server for code review.',
   'about.note':
     'Client work is confidential, so projects are described without names.',
   'about.venturus.period':
@@ -95,11 +95,11 @@ export const en = {
   'about.ch2.period':
     '2025',
   'about.ch2.body':
-    'Front end for managing factory stations: what each station needs to build a product, with its bills of materials (BOM) and their items. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form and Zod.',
+    'Built the front end for managing factory stations: what each station needs to build a product, with its bills of materials (BOM) and their items. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form and Zod.',
   'about.ch3.title':
     'Stock and options research application',
   'about.ch3.period':
-    '2025, a few months',
+    '2025',
   'about.ch3.body':
     'Built the whole front end alone, from an empty repository, and chose the architecture, structure and libraries: React, Zustand, React Query, React Hook Form, Yup, Chakra UI and React Router.',
   'about.ch4.title':
@@ -123,7 +123,7 @@ export const en = {
   'about.ch5.period':
     '2023',
   'about.ch5.body':
-    'Defined the architecture with the tech lead, moved the project to Vite and Vitest, upgraded Ant Design and delivered Tableau dashboards for budget analysis. Stack: React, styled-components and RTK Query.',
+    'Defined the architecture with the tech lead, moved the build to Vite and the tests to Vitest, upgraded Ant Design and delivered Tableau dashboards for budget analysis. Stack: React, styled-components and RTK Query.',
   'glance.title':
     'At a glance',
   'glance.role':
@@ -145,7 +145,7 @@ export const en = {
   'glance.status':
     'Status',
   'glance.statusValue':
-    'Open to senior front-end and full-stack roles',
+    'Available now for senior front-end and full-stack roles',
   'projects.title':
     'Personal projects',
   'projects.lead':
@@ -163,7 +163,7 @@ export const en = {
   'intro.photoAlt':
     'Portrait of Andrey Lopes',
   'about.ch1.body':
-    'Worked on user management, work-time tracking and the admin area. Built role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build; my part was the Claude Code skills and workflows. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod and Zustand.',
+    'Worked on user management, work-time tracking and the admin area. Built role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added Node.js and Express endpoints, documented with OpenAPI and covered by integration tests. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build; my part was the Claude Code skills and workflows. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod, Zustand, Node.js and Express.',
   'about.ch6.title':
     'Acoustic data analysis',
   'about.ch6.period':

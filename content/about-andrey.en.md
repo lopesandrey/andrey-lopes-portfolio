@@ -19,8 +19,7 @@ applications, most of them for North American enterprise clients.
 
 ## What he is looking for {#looking}
 
-He is looking for a senior front-end or full-stack role, remote, on a team that cares about
-technical quality. He left Venturus in November 2026 and is available now. Contact:
+He is looking for a senior front-end or full-stack role, remote. He left Venturus in November 2026 and is available now. Contact:
 lopesandrey199@gmail.com, linkedin.com/in/lopes-andrey, github.com/lopesandrey.
 
 ## What he is good at {#strengths}
@@ -33,7 +32,7 @@ projects.
 ## How he works {#howhework}
 
 He likes to understand the business rule before writing the component, keep code safe to change
-with tests, and leave a codebase simpler than he found it: splitting oversized route files,
+with tests, and make code simpler to change: splitting oversized route files,
 cutting complexity flagged by SonarQube, moving builds to faster tooling. He uses AI agents to
 move faster, with a human review step before anything ships.
 
@@ -50,11 +49,6 @@ stock and options research app, built from an empty repository).
 His first job was at MB Labs Aplicativos, from August 2019 to February 2020, as a front-end web
 developer. He built the Angular 8 and TypeScript front end of a web application with a .NET
 (Entity Framework) back end.
-
-## How he joined Venturus {#hiring}
-
-He joined Venturus in March 2020. The hiring process included a technical test, which he built
-as Venturus Sports in Angular 9. The code and a live demo are public on his GitHub.
 
 ## Venturus, 2020 to 2026 {#venturus}
 
@@ -78,7 +72,7 @@ React, styled-components and RTK Query.
 ## A Gantt chart built from scratch {#gantt}
 
 The budgeting system needed a planning view that no charting library supported, so he built the
-Gantt chart from scratch. Charts and data visualization are a recurring part of his work.
+Gantt chart from scratch.
 
 ## Splitting the budgeting routes {#performance}
 
@@ -93,7 +87,7 @@ dashboards. Stack: React, styled-components, RTK Query, Ant Design and Vite.
 
 ## Stock and options research app, 2025 {#research}
 
-For a few months in 2025 he built the whole front end of a stock and options research app alone,
+In 2025 he built the whole front end of a stock and options research app alone,
 from an empty repository. He chose the architecture and the libraries: React, Zustand, React
 Query, React Hook Form, Yup, Chakra UI and React Router.
 
@@ -124,7 +118,7 @@ SQLite, and he uses Docker.
 
 ## Testing and code quality {#quality}
 
-He writes tests with Vitest, React Testing Library and Playwright. On the supplier platform he set up Sentry from scratch there and reduced the complexity that
+He writes tests with Vitest, React Testing Library and Playwright. On the supplier platform he set up Sentry from scratch and reduced the complexity that
 SonarQube flagged.
 
 ## AI in his daily work {#ai}
@@ -204,12 +198,6 @@ He has a technologist degree in Systems Analysis and Development from UNINTER (2
 a technical course in Information Technology from Etec Arnaldo Pereira Cheregatti (2017 to
 2018). Courses: React, The Complete Guide (2020), Tailwind CSS (2024) and Vue 3 (2024).
 
-## How he learned {#learning}
-
-His early GitHub projects are practice work in Angular and Ionic: an e-commerce front end, a chat
-app, a to-do app in Ionic 5 and a course project (JS Expert Week) that pre-processed videos in
-the browser before upload.
-
 # Outside work
 
 ## Sim racing {#simracing}
@@ -240,8 +228,7 @@ rather than rush the main story.
 
 He likes movies, especially Marvel and Christopher Nolan. From Marvel his picks are Iron Man and
 Avengers: Endgame, and he follows the films as one long story told across many releases. From
-Nolan: Interstellar, Inception, The Dark Knight and Oppenheimer. Interstellar is his kind of
-science fiction: real physics, time as a cost, and a father trying to get home.
+Nolan: Interstellar, Inception, The Dark Knight and Oppenheimer.
 
 ## Series {#series}
 
@@ -249,6 +236,5 @@ He watches comedy series: The Office, Modern Family and Brooklyn Nine-Nine.
 
 ## Where work and hobbies meet {#hobbieswork}
 
-His hobbies and his work keep meeting. Sim racing led to BR Setups and the race manager, an
-interest in the stock market led to B3 Stock Analysis, and a monthly chore led to invoice-bot.
-When something in his routine is slow or scattered, he tends to write the tool that fixes it.
+Sim racing led to BR Setups and the race manager, an interest in the stock market led to B3
+Stock Analysis, and the monthly invoice led to invoice-bot.

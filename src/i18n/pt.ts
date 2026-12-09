@@ -7,7 +7,7 @@ export const pt: Record<MessageKey, string> = {
   'intro.greetingCompany':
     'Olá, {company}.',
   'intro.role':
-    'Engenheiro front-end com 7 anos de experiência em React e TypeScript, construindo interfaces complexas.',
+    'Engenheiro front-end com 7 anos de experiência em React e TypeScript, em aplicações corporativas com fluxos de aprovação, controle de acesso por perfil e telas com muitos dados.',
   'lang.toggleLabel': 'Idioma',
   'lang.en': 'English',
   'lang.pt': 'Português',
@@ -83,7 +83,7 @@ export const pt: Record<MessageKey, string> = {
   'about.p2':
     'Os sistemas em que trabalho têm muita regra de negócio: fluxos de aprovação, permissões por perfil e telas que apresentam um grande volume de dados ao mesmo tempo. Meu foco são componentes que dão conta dessa complexidade e continuam fáceis de manter. Isso inclui visualização de dados: quando nenhuma biblioteca de gráficos atendia ao comportamento exigido, construí um gráfico de Gantt do zero.',
   'about.p3':
-    'Em três projetos defini arquitetura, estrutura e bibliotecas, em dois deles com o líder técnico e em um de forma independente. Uso agentes de IA para programar no dia a dia e ajudei a integrá-los ao processo de entrega de um time.',
+    'Em três projetos defini arquitetura, estrutura e bibliotecas, em dois deles com o líder técnico e em um de forma independente. Uso agentes de IA para programar todos os dias. No último time, escrevi as skills e os fluxos do Claude Code do pipeline de entrega com IA e construí um servidor MCP para revisão de código.',
   'about.note':
     'Os projetos de clientes são confidenciais, então aparecem sem nomes.',
   'about.venturus.period':
@@ -95,17 +95,17 @@ export const pt: Record<MessageKey, string> = {
   'about.ch1.period':
     'dez 2025 a nov 2026',
   'about.ch1.body':
-    'Trabalhei na gestão de usuários, no controle de tempo de trabalho e na área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador, e refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build; minha parte foram as skills e os fluxos do Claude Code. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod e Zustand.',
+    'Trabalhei na gestão de usuários, no controle de horas trabalhadas e na área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador, e refiz a tela de pedidos de compra e o menu da conta com foco em acessibilidade. Criei endpoints em Node.js e Express, documentados com OpenAPI e cobertos por testes de integração. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build; minha parte foram as skills e os fluxos do Claude Code. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod, Zustand, Node.js e Express.',
   'about.ch2.title':
     'Gestão de estações de fábrica',
   'about.ch2.period':
     '2025',
   'about.ch2.body':
-    'Front-end para gerenciar estações de fábrica: o que cada estação precisa para montar um produto, com as listas de materiais (BOM) e seus itens. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form e Zod.',
+    'Construí o front-end de gestão de estações de fábrica: o que cada estação precisa para montar um produto, com as listas de materiais (BOM) e seus itens. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form e Zod.',
   'about.ch3.title':
     'Aplicação de pesquisa de ações e opções',
   'about.ch3.period':
-    '2025, alguns meses',
+    '2025',
   'about.ch3.body':
     'Construí o front-end inteiro sozinho, a partir de um repositório vazio, e escolhi arquitetura, estrutura e bibliotecas: React, Zustand, React Query, React Hook Form, Yup, Chakra UI e React Router.',
   'about.ch4.title':
@@ -113,7 +113,7 @@ export const pt: Record<MessageKey, string> = {
   'about.ch4.period':
     '2022 a 2024',
   'about.ch4.body':
-    'Fui quem mais contribuiu no front-end, escolhi a arquitetura com o líder técnico e construí os fluxos de aprovação. Construí um gráfico de Gantt do zero, porque nenhuma biblioteca de gráficos atendia à visão de planejamento que o sistema exigia. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários. Separei tudo, e o tempo de carregamento caiu cerca de 50%. Stack: React, styled-components e RTK Query.',
+    'Fui o principal desenvolvedor front-end: escolhi a arquitetura com o líder técnico e construí os fluxos de aprovação. Construí um gráfico de Gantt do zero, porque nenhuma biblioteca de gráficos atendia à visão de planejamento que o sistema exigia. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários. Separei tudo, e o tempo de carregamento caiu cerca de 50%. Stack: React, styled-components e RTK Query.',
   'about.mb.period':
     'ago 2019 a fev 2020',
   'about.mb.role':
@@ -129,7 +129,7 @@ export const pt: Record<MessageKey, string> = {
   'about.ch5.period':
     '2023',
   'about.ch5.body':
-    'Defini a arquitetura com o líder técnico, migrei o projeto para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau para análise de orçamento. Stack: React, styled-components e RTK Query.',
+    'Defini a arquitetura com o líder técnico, migrei o build para o Vite e os testes para o Vitest, atualizei o Ant Design e entreguei painéis em Tableau para análise de orçamento. Stack: React, styled-components e RTK Query.',
   'glance.title':
     'Em resumo',
   'glance.role':
@@ -151,7 +151,7 @@ export const pt: Record<MessageKey, string> = {
   'glance.status':
     'Situação',
   'glance.statusValue':
-    'Aberto a vagas sênior de front-end e full-stack',
+    'Disponível agora para vagas sênior de front-end e full-stack',
   'projects.title':
     'Projetos pessoais',
   'projects.lead':

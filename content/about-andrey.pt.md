@@ -14,8 +14,7 @@ React e TypeScript, a maior parte para clientes corporativos da América do Nort
 
 ## O que ele procura {#looking}
 
-Ele procura uma vaga sênior de front-end ou full-stack, remota, em um time que valorize
-qualidade técnica. Saiu da Venturus em novembro de 2026 e está disponível. Contato:
+Ele procura uma vaga sênior de front-end ou full-stack, remota. Saiu da Venturus em novembro de 2026 e está disponível. Contato:
 lopesandrey199@gmail.com, linkedin.com/in/lopes-andrey, github.com/lopesandrey.
 
 ## No que ele é bom {#strengths}
@@ -28,7 +27,7 @@ Gantt. Definiu a arquitetura em três projetos.
 ## Como ele trabalha {#howhework}
 
 Ele gosta de entender a regra de negócio antes de escrever o componente, manter o código seguro
-para mudar com testes e deixar a base mais simples do que encontrou: quebrar arquivos de rotas
+para mudar com testes e deixar o código mais simples de mudar: quebrar arquivos de rotas
 enormes, reduzir a complexidade apontada pelo SonarQube, migrar o build para ferramentas mais
 rápidas. Usa agentes de IA para ganhar velocidade, com revisão humana antes de qualquer entrega.
 
@@ -45,11 +44,6 @@ um sozinho (um app de pesquisa de ações e opções, criado a partir de um repo
 O primeiro emprego foi na MB Labs Aplicativos, de agosto de 2019 a fevereiro de 2020, como
 desenvolvedor front-end web. Ele construiu o front-end em Angular 8 e TypeScript de uma
 aplicação web com back-end em .NET (Entity Framework).
-
-## Como ele entrou na Venturus {#hiring}
-
-Ele entrou na Venturus em março de 2020. O processo seletivo incluiu um teste técnico, que ele
-fez como o Venturus Sports, em Angular 9. O código e uma demo estão públicos no GitHub dele.
 
 ## Venturus, 2020 a 2026 {#venturus}
 
@@ -72,8 +66,7 @@ arquitetura, estrutura e tecnologias com o tech lead e construiu os fluxos de ap
 ## Um gráfico de Gantt feito do zero {#gantt}
 
 O sistema de orçamento precisava de uma visão de planejamento que nenhuma biblioteca de gráficos
-suportava, então ele construiu o gráfico de Gantt do zero. Gráficos e visualização de dados
-aparecem com frequência no trabalho dele.
+suportava, então ele construiu o gráfico de Gantt do zero.
 
 ## Reorganização das rotas do sistema de orçamento {#performance}
 
@@ -84,12 +77,12 @@ páginas caiu cerca de 50%.
 ## Planejamento orçamentário, 2023 {#planning}
 
 Em 2023 ele trabalhou em uma ferramenta de planejamento orçamentário. Definiu a arquitetura com o
-tech lead, migrou o build para Vite e os testes para Vitest, atualizou o Ant Design e entregou
+tech lead, migrou o build para o Vite e os testes para o Vitest, atualizou o Ant Design e entregou
 dashboards em Tableau. Stack: React, styled-components, RTK Query, Ant Design e Vite.
 
 ## App de pesquisa de ações e opções, 2025 {#research}
 
-Por alguns meses em 2025 ele construiu sozinho todo o front-end de um app de pesquisa de ações e
+Em 2025 ele construiu sozinho todo o front-end de um app de pesquisa de ações e
 opções, a partir de um repositório vazio. Escolheu a arquitetura e as bibliotecas: React,
 Zustand, React Query, React Hook Form, Yup, Chakra UI e React Router.
 
@@ -204,12 +197,6 @@ Ele é tecnólogo em Análise e Desenvolvimento de Sistemas pela UNINTER (2018 a
 técnico em Informática na Etec Arnaldo Pereira Cheregatti (2017 a 2018). Cursos: React, The
 Complete Guide (2020), Tailwind CSS (2024) e Vue 3 (2024).
 
-## Como ele aprendeu {#learning}
-
-Os primeiros projetos dele no GitHub são exercícios em Angular e Ionic: um front-end de
-e-commerce, um app de chat, um app de tarefas em Ionic 5 e um projeto de curso (JS Expert Week)
-que pré-processava vídeos no navegador antes do upload.
-
 # Fora do trabalho
 
 ## Sim racing {#simracing}
@@ -242,8 +229,7 @@ próprio ritmo em vez de correr para terminar a história principal.
 Ele gosta de filmes, principalmente os da Marvel e do Christopher Nolan. Da Marvel, os preferidos
 são Homem de Ferro e Vingadores: Ultimato, e ele acompanha os filmes como uma história longa
 contada em vários lançamentos. Do Nolan: Interestelar, A Origem, O Cavaleiro das Trevas e
-Oppenheimer. Interestelar é o tipo de ficção científica de que ele gosta: física de verdade, o
-tempo como preço e um pai tentando voltar para casa.
+Oppenheimer.
 
 ## Séries {#series}
 
@@ -251,7 +237,5 @@ Ele assiste a séries de comédia: The Office, Modern Family e Brooklyn Nine-Nin
 
 ## Onde trabalho e hobbies se encontram {#hobbieswork}
 
-Os hobbies e o trabalho vivem se cruzando. O sim racing levou ao BR Setups e ao gerenciador de
-corridas, o interesse pela bolsa levou ao B3 Stock Analysis, e uma tarefa mensal chata levou ao
-invoice-bot. Quando algo na rotina dele é lento ou espalhado, ele costuma escrever a ferramenta
-que resolve.
+O sim racing levou ao BR Setups e ao gerenciador de corridas, o interesse pela bolsa levou ao B3
+Stock Analysis, e a nota fiscal mensal levou ao invoice-bot.
