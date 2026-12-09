@@ -223,18 +223,28 @@ que o BR Setups resolve: um lugar só para encontrar um setup por simulador, car
 avaliações de quem já andou com ele. Ele fez a plataforma para a comunidade com quem corre, em
 português.
 
+## Simuladores de corrida {#simulators}
+
+Ele corre no Assetto Corsa, no iRacing e no Le Mans Ultimate. O BR Setups filtra setups por
+simulador, carro e pista, então o simulador importa tanto quanto o carro.
+
 ## Video games {#games}
 
-Ele joga video game no tempo livre e gosta de mundos abertos grandes. GTA 6 é o jogo que ele
-esperava: uma cidade viva, cheia de detalhes, do tipo que ele gosta de explorar no próprio ritmo
-em vez de correr para terminar a história principal.
+Ele joga video game no tempo livre e gosta de mundos abertos grandes, principalmente os da
+Rockstar: Red Dead Redemption 2, GTA V e GTA 6, o jogo que ele esperava. Prefere explorar no
+próprio ritmo em vez de correr para terminar a história principal.
 
 ## Filmes {#movies}
 
-Ele gosta de filmes, principalmente os da Marvel e Interestelar. Acompanha os filmes da Marvel
-como uma história longa contada em vários lançamentos, e Interestelar é o tipo de ficção
-científica de que ele gosta: física de verdade, o tempo como preço e um pai tentando voltar para
-casa.
+Ele gosta de filmes, principalmente os da Marvel e do Christopher Nolan. Da Marvel, os preferidos
+são Homem de Ferro e Vingadores: Ultimato, e ele acompanha os filmes como uma história longa
+contada em vários lançamentos. Do Nolan: Interestelar, A Origem, O Cavaleiro das Trevas e
+Oppenheimer. Interestelar é o tipo de ficção científica de que ele gosta: física de verdade, o
+tempo como preço e um pai tentando voltar para casa.
+
+## Séries {#series}
+
+Ele assiste a séries de comédia: The Office, Modern Family e Brooklyn Nine-Nine.
 
 ## Onde trabalho e hobbies se encontram {#hobbieswork}
 

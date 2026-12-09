@@ -181,14 +181,24 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
       "text": "Setups are traded in forums and chat groups, scattered and hard to search, which is the problem BR Setups solves: one place to find a setup by simulator, car and track, with ratings from the people who drove it. He built it for the community he races with, in Portuguese."
     },
     {
+      "id": "simulators",
+      "title": "Racing simulators",
+      "text": "He races in Assetto Corsa, iRacing and Le Mans Ultimate. BR Setups filters setups by simulator, car and track, so the simulator matters as much as the car."
+    },
+    {
       "id": "games",
       "title": "Video games",
-      "text": "He plays video games in his free time and enjoys big open worlds. GTA 6 is the one he waited for: a living city with details everywhere, the kind of world he likes to explore at his own pace rather than rush through the main story."
+      "text": "He plays video games in his free time and likes big open worlds, especially Rockstar's: Red Dead Redemption 2, GTA V and GTA 6, the one he waited for. He prefers to explore at his own pace rather than rush the main story."
     },
     {
       "id": "movies",
       "title": "Movies",
-      "text": "He likes movies, especially the Marvel films and Interstellar. He follows the Marvel films as one long story told across many releases, and Interstellar is his kind of science fiction: real physics, time as a cost, and a father trying to get home."
+      "text": "He likes movies, especially Marvel and Christopher Nolan. From Marvel his picks are Iron Man and Avengers: Endgame, and he follows the films as one long story told across many releases. From Nolan: Interstellar, Inception, The Dark Knight and Oppenheimer. Interstellar is his kind of science fiction: real physics, time as a cost, and a father trying to get home."
+    },
+    {
+      "id": "series",
+      "title": "Series",
+      "text": "He watches comedy series: The Office, Modern Family and Brooklyn Nine-Nine."
     },
     {
       "id": "hobbieswork",
@@ -368,14 +378,24 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
       "text": "Setups circulam em fóruns e grupos de conversa, espalhados e difíceis de achar. É esse o problema que o BR Setups resolve: um lugar só para encontrar um setup por simulador, carro e pista, com avaliações de quem já andou com ele. Ele fez a plataforma para a comunidade com quem corre, em português."
     },
     {
+      "id": "simulators",
+      "title": "Simuladores de corrida",
+      "text": "Ele corre no Assetto Corsa, no iRacing e no Le Mans Ultimate. O BR Setups filtra setups por simulador, carro e pista, então o simulador importa tanto quanto o carro."
+    },
+    {
       "id": "games",
       "title": "Video games",
-      "text": "Ele joga video game no tempo livre e gosta de mundos abertos grandes. GTA 6 é o jogo que ele esperava: uma cidade viva, cheia de detalhes, do tipo que ele gosta de explorar no próprio ritmo em vez de correr para terminar a história principal."
+      "text": "Ele joga video game no tempo livre e gosta de mundos abertos grandes, principalmente os da Rockstar: Red Dead Redemption 2, GTA V e GTA 6, o jogo que ele esperava. Prefere explorar no próprio ritmo em vez de correr para terminar a história principal."
     },
     {
       "id": "movies",
       "title": "Filmes",
-      "text": "Ele gosta de filmes, principalmente os da Marvel e Interestelar. Acompanha os filmes da Marvel como uma história longa contada em vários lançamentos, e Interestelar é o tipo de ficção científica de que ele gosta: física de verdade, o tempo como preço e um pai tentando voltar para casa."
+      "text": "Ele gosta de filmes, principalmente os da Marvel e do Christopher Nolan. Da Marvel, os preferidos são Homem de Ferro e Vingadores: Ultimato, e ele acompanha os filmes como uma história longa contada em vários lançamentos. Do Nolan: Interestelar, A Origem, O Cavaleiro das Trevas e Oppenheimer. Interestelar é o tipo de ficção científica de que ele gosta: física de verdade, o tempo como preço e um pai tentando voltar para casa."
+    },
+    {
+      "id": "series",
+      "title": "Séries",
+      "text": "Ele assiste a séries de comédia: The Office, Modern Family e Brooklyn Nine-Nine."
     },
     {
       "id": "hobbieswork",

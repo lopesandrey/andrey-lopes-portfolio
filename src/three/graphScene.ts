@@ -264,7 +264,10 @@ export function createGraphScene({ canvas, themeRoot, locale: initialLocale, onS
   paintLabels()
   // Labels drawn before the web font loads would use the fallback face.
   void document.fonts?.ready.then(() => {
-    if (!disposed) paintLabels()
+    if (!disposed) {
+      paintLabels()
+      resize()
+    }
   })
 
   // ---------- edges ----------
@@ -395,9 +398,11 @@ export function createGraphScene({ canvas, themeRoot, locale: initialLocale, onS
   let disposed = false
 
   // Fit the camera so the whole graph, labels included, fills the frame.
-  const extentY = Math.max(...nodes.map((view) => Math.abs(view.position.y))) + 1.1
-  const extentXZ = Math.max(...nodes.map((view) => Math.abs(view.position.x))) + 1.6
   const resize = () => {
+    const extentY = Math.max(...nodes.map((view) => Math.abs(view.position.y))) + 1.1
+    // Labels are wider than their shapes, so the horizontal fit counts half of each label.
+    const extentXZ =
+      Math.max(...nodes.map((view) => Math.abs(view.position.x) + Math.max(view.label.scale.x / 2, 0.8))) + 0.5
     const width = canvas.clientWidth
     const height = canvas.clientHeight
     if (width === 0 || height === 0) return
@@ -498,6 +503,7 @@ export function createGraphScene({ canvas, themeRoot, locale: initialLocale, onS
       if (nextLocale === locale) return
       locale = nextLocale
       paintLabels()
+      resize()
     },
     dispose() {
       disposed = true

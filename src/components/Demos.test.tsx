@@ -138,7 +138,7 @@ describe('Labs', () => {
   it('explains how the assistant works and shows the graph', () => {
     render(<Labs locale="en" highlighted={new Set()} />)
     expect(screen.getByRole('heading', { name: 'How the assistant works' })).toBeTruthy()
-    expect(screen.getByText(/Claude searches 37 notes/)).toBeTruthy()
+    expect(screen.getByText(/Claude searches 39 notes/)).toBeTruthy()
     expect(screen.getByRole('group', { name: 'Pick a concept' })).toBeTruthy()
   })
 

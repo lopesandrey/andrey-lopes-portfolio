@@ -62,6 +62,32 @@ export const NODES: readonly GraphNode[] = [
   { id: 'andrey', kind: 'person', label: 'Andrey', notes: ['profile', 'looking', 'strengths', 'howhework'] },
   { id: 'movies', kind: 'hobby', label: 'Movies', labelPt: 'Filmes', notes: ['movies'] },
   { id: 'typescript', kind: 'tech', label: 'TypeScript', notes: ['profile', 'skills-front'] },
+  { id: 'rockstar', kind: 'hobby', label: 'Rockstar', notes: ['games'] },
+  { id: 'rdr2', kind: 'hobby', label: 'Red Dead Redemption 2', notes: ['games'] },
+  { id: 'gtav', kind: 'hobby', label: 'GTA V', notes: ['games'] },
+  { id: 'assetto', kind: 'hobby', label: 'Assetto Corsa', notes: ['simulators'] },
+  { id: 'iracing', kind: 'hobby', label: 'iRacing', notes: ['simulators'] },
+  { id: 'lmu', kind: 'hobby', label: 'Le Mans Ultimate', notes: ['simulators'] },
+  { id: 'nolan', kind: 'hobby', label: 'Christopher Nolan', notes: ['movies'] },
+  { id: 'inception', kind: 'hobby', label: 'Inception', labelPt: 'A Origem', notes: ['movies'] },
+  { id: 'darkknight', kind: 'hobby', label: 'The Dark Knight', labelPt: 'O Cavaleiro das Trevas', notes: ['movies'] },
+  { id: 'oppenheimer', kind: 'hobby', label: 'Oppenheimer', notes: ['movies'] },
+  { id: 'ironman', kind: 'hobby', label: 'Iron Man', labelPt: 'Homem de Ferro', notes: ['movies'] },
+  { id: 'endgame', kind: 'hobby', label: 'Avengers: Endgame', labelPt: 'Vingadores: Ultimato', notes: ['movies'] },
+  { id: 'planning', kind: 'project', label: 'Budget planning', labelPt: 'Planejamento orçamentário', notes: ['planning', 'architecture'] },
+  { id: 'python', kind: 'tech', label: 'Python', notes: ['b3', 'backend', 'skills-back'] },
+  { id: 'supabase', kind: 'tech', label: 'Supabase', notes: ['brsetups'] },
+  { id: 'tailwind', kind: 'tech', label: 'Tailwind CSS', notes: ['brsetups', 'skills-front'] },
+  { id: 'zustand', kind: 'tech', label: 'Zustand', notes: ['research', 'skills-front'] },
+  { id: 'reactquery', kind: 'tech', label: 'React Query', notes: ['research', 'skills-front'] },
+  { id: 'chakra', kind: 'tech', label: 'Chakra UI', notes: ['research', 'skills-front'] },
+  { id: 'antd', kind: 'tech', label: 'Ant Design', notes: ['planning', 'skills-front'] },
+  { id: 'vite', kind: 'tech', label: 'Vite', notes: ['planning', 'skills-front', 'thissite'] },
+  { id: 'express', kind: 'tech', label: 'Express', notes: ['backend', 'skills-back'] },
+  { id: 'series', kind: 'hobby', label: 'Series', labelPt: 'Séries', notes: ['series'] },
+  { id: 'theoffice', kind: 'hobby', label: 'The Office', notes: ['series'] },
+  { id: 'modernfamily', kind: 'hobby', label: 'Modern Family', notes: ['series'] },
+  { id: 'brooklyn99', kind: 'hobby', label: 'Brooklyn Nine-Nine', notes: ['series'] },
 ]
 
 export const EDGES: readonly GraphEdge[] = [
@@ -90,13 +116,43 @@ export const EDGES: readonly GraphEdge[] = [
   { from: 'racemanager', to: 'typescript', relation: 'builtWith' },
   { from: 'simracing', to: 'brsetups', relation: 'ledTo' },
   { from: 'simracing', to: 'racemanager', relation: 'ledTo' },
-  { from: 'games', to: 'gta6', relation: 'includes' },
-  { from: 'movies', to: 'interstellar', relation: 'includes' },
   { from: 'movies', to: 'marvel', relation: 'includes' },
+  { from: 'venturus', to: 'planning', relation: 'hadProject' },
+  { from: 'planning', to: 'react', relation: 'builtWith' },
+  { from: 'planning', to: 'antd', relation: 'builtWith' },
+  { from: 'planning', to: 'vite', relation: 'builtWith' },
+  { from: 'factory', to: 'react', relation: 'builtWith' },
+  { from: 'budgeting', to: 'react', relation: 'builtWith' },
+  { from: 'supplier', to: 'react', relation: 'builtWith' },
+  { from: 'supplier', to: 'express', relation: 'builtWith' },
+  { from: 'research', to: 'zustand', relation: 'builtWith' },
+  { from: 'research', to: 'reactquery', relation: 'builtWith' },
+  { from: 'research', to: 'chakra', relation: 'builtWith' },
+  { from: 'b3', to: 'python', relation: 'builtWith' },
+  { from: 'brsetups', to: 'supabase', relation: 'builtWith' },
+  { from: 'brsetups', to: 'tailwind', relation: 'builtWith' },
+  { from: 'games', to: 'rockstar', relation: 'includes' },
+  { from: 'rockstar', to: 'gta6', relation: 'includes' },
+  { from: 'rockstar', to: 'rdr2', relation: 'includes' },
+  { from: 'rockstar', to: 'gtav', relation: 'includes' },
+  { from: 'simracing', to: 'assetto', relation: 'includes' },
+  { from: 'simracing', to: 'iracing', relation: 'includes' },
+  { from: 'simracing', to: 'lmu', relation: 'includes' },
+  { from: 'movies', to: 'nolan', relation: 'includes' },
+  { from: 'nolan', to: 'interstellar', relation: 'includes' },
+  { from: 'nolan', to: 'inception', relation: 'includes' },
+  { from: 'nolan', to: 'darkknight', relation: 'includes' },
+  { from: 'nolan', to: 'oppenheimer', relation: 'includes' },
+  { from: 'marvel', to: 'ironman', relation: 'includes' },
+  { from: 'marvel', to: 'endgame', relation: 'includes' },
+  { from: 'andrey', to: 'series', relation: 'enjoys' },
+  { from: 'series', to: 'theoffice', relation: 'includes' },
+  { from: 'series', to: 'modernfamily', relation: 'includes' },
+  { from: 'series', to: 'brooklyn99', relation: 'includes' },
 ]
 
 // Canvas used by the graph view and its layout tests.
-export const GRAPH_LAYOUT: LayoutOptions = { width: 960, height: 540, padding: 64, iterations: 300 }
+export const GRAPH_LAYOUT: LayoutOptions = { width: 1600, height: 900, padding: 72, iterations: 300 }
 
 export interface Point {
   x: number
@@ -175,6 +231,32 @@ export function layout(
       position.x = Math.min(width - padding, Math.max(padding, position.x + (force.x / magnitude) * move))
       position.y = Math.min(height - padding, Math.max(padding, position.y + (force.y / magnitude) * move))
     })
+  }
+
+  // Collision pass: the force layout can leave small clusters (a franchise and
+  // its titles) closer than a label is wide, so push close pairs apart.
+  // Labels are wide and short, so horizontal distance counts for less than vertical.
+  const minGap = Math.min(innerWidth, innerHeight) / 11
+  const labelStretch = 2.6
+  for (let round = 0; round < 80; round += 1) {
+    let moved = false
+    for (let a = 0; a < positions.length; a += 1) {
+      for (let b = a + 1; b < positions.length; b += 1) {
+        const pa = positions[a]!
+        const pb = positions[b]!
+        const dx = (pa.x - pb.x || 0.01) / labelStretch
+        const dy = pa.y - pb.y || 0.01
+        const distance = Math.hypot(dx, dy)
+        if (distance >= minGap) continue
+        const shift = (minGap - distance) / 2
+        pa.x = Math.min(width - padding, Math.max(padding, pa.x + (dx / distance) * shift * labelStretch))
+        pa.y = Math.min(height - padding, Math.max(padding, pa.y + (dy / distance) * shift))
+        pb.x = Math.min(width - padding, Math.max(padding, pb.x - (dx / distance) * shift * labelStretch))
+        pb.y = Math.min(height - padding, Math.max(padding, pb.y - (dy / distance) * shift))
+        moved = true
+      }
+    }
+    if (!moved) break
   }
 
   return new Map(nodes.map((node, i) => [node.id, positions[i]!]))

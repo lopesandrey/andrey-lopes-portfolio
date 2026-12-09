@@ -221,17 +221,27 @@ Setups are traded in forums and chat groups, scattered and hard to search, which
 BR Setups solves: one place to find a setup by simulator, car and track, with ratings from the
 people who drove it. He built it for the community he races with, in Portuguese.
 
+## Racing simulators {#simulators}
+
+He races in Assetto Corsa, iRacing and Le Mans Ultimate. BR Setups filters setups by simulator,
+car and track, so the simulator matters as much as the car.
+
 ## Video games {#games}
 
-He plays video games in his free time and enjoys big open worlds. GTA 6 is the one he waited
-for: a living city with details everywhere, the kind of world he likes to explore at his own
-pace rather than rush through the main story.
+He plays video games in his free time and likes big open worlds, especially Rockstar's: Red Dead
+Redemption 2, GTA V and GTA 6, the one he waited for. He prefers to explore at his own pace
+rather than rush the main story.
 
 ## Movies {#movies}
 
-He likes movies, especially the Marvel films and Interstellar. He follows the Marvel films as one
-long story told across many releases, and Interstellar is his kind of science fiction: real
-physics, time as a cost, and a father trying to get home.
+He likes movies, especially Marvel and Christopher Nolan. From Marvel his picks are Iron Man and
+Avengers: Endgame, and he follows the films as one long story told across many releases. From
+Nolan: Interstellar, Inception, The Dark Knight and Oppenheimer. Interstellar is his kind of
+science fiction: real physics, time as a cost, and a father trying to get home.
+
+## Series {#series}
+
+He watches comedy series: The Office, Modern Family and Brooklyn Nine-Nine.
 
 ## Where work and hobbies meet {#hobbieswork}
 
