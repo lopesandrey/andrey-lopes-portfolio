@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { conceptsOf } from './lib/ask'
 import { Intro } from './components/Intro'
 import { Labs } from './components/Labs'
 import { About, Contact, Projects, Skills } from './components/Profile'
@@ -32,9 +33,16 @@ export function App() {
     document.documentElement.dataset.theme = theme
   }, [theme])
 
+  // Concepts of the last answer, highlighted in the knowledge graph below.
+  const [highlighted, setHighlighted] = useState<ReadonlySet<string>>(() => new Set())
+
   return (
     <main className="page">
-      <Intro signals={signals} locale={locale} onLocaleChange={setLocale}
+      <Intro
+        signals={signals}
+        locale={locale}
+        onLocaleChange={setLocale}
+        onAnswer={(answer) => setHighlighted(answer === null ? new Set() : conceptsOf(answer))}
         controls={
           <button
             type="button"
@@ -49,7 +57,7 @@ export function App() {
       <About locale={locale} />
       <Projects locale={locale} />
       <Skills locale={locale} />
-      <Labs locale={locale} />
+      <Labs locale={locale} highlighted={highlighted} />
       <Contact locale={locale} />
       <footer className="footer">{makeTranslator(locale)('footer.note')}</footer>
     </main>

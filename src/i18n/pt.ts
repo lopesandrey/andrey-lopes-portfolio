@@ -1,12 +1,13 @@
 import type { MessageKey } from './en'
 
-// The only file where Portuguese prose is allowed (plus the `Português` autonym
-// in en.ts), and only in the string values below.
+// Portuguese UI strings. Portuguese prose is allowed only here, in the string
+// values below, in content/about-andrey.pt.md and in the corpus generated from it
+// (plus the `Português` autonym in en.ts).
 export const pt: Record<MessageKey, string> = {
   'intro.greetingCompany':
     'Olá, {company}.',
   'intro.role':
-    'Engenheiro front-end com 7 anos de experiência em aplicações React e TypeScript para clientes corporativos da América do Norte.',
+    'Engenheiro front-end com 7 anos de experiência em React e TypeScript, construindo interfaces complexas.',
   'intro.privacy': 'O código desta página não envia nada sobre você para lugar nenhum.',
   'intro.captionsTitle': 'O que o seu navegador me contou',
   'lang.toggleLabel': 'Idioma',
@@ -23,48 +24,13 @@ export const pt: Record<MessageKey, string> = {
   'adapt.referrer':
     'Percebi que você chegou de {host}, o site que o seu navegador disse ter apontado para cá.',
   'hero.cta': 'Ver meus trabalhos',
-  'lenses.title':
-    'Laboratório',
-  'lenses.intro':
-    'Demos pequenas de técnicas de IA sobre 16 notas curtas a meu respeito: meu trabalho e o que faço fora dele. Rodam no seu navegador.',
-  'lens.rag.name': 'RAG',
-  'lens.rag.desc':
-    'Encontra as notas mais relevantes para uma pergunta e as entrega a um modelo de linguagem como contexto.',
-  'lens.graph.name': 'GraphRAG',
-  'lens.graph.desc':
-    'Transforma as notas em entidades e relações, para que as respostas sigam as ligações entre elas.',
-  'lens.mcp.name': 'Servidor MCP',
-  'lens.mcp.desc':
-    'Expõe os mesmos dados como ferramentas que um assistente com suporte a MCP pode chamar. Somente leitura; por enquanto roda no navegador.',
-  'lens.ft.name': 'Fine-tuning',
-  'lens.ft.desc':
-    'Treina um modelo aberto pequeno com os dados e mostra uma avaliação honesta de antes e depois.',
-  'status.live': 'Funciona no seu navegador agora',
-  'status.next': 'Planejado para a próxima etapa',
-  'explain.title': 'O que você está vendo',
-  'rag.title':
-    'RAG: pergunte sobre mim',
-  'rag.explain':
-    'Sua pergunta vira números e é comparada com 16 notas curtas sobre minha carreira e meus interesses. As notas mais próximas aparecem abaixo, em ordem. Num sistema RAG completo, as melhores notas entram no prompt de um modelo de linguagem, que responde usando só elas. Esta demo roda inteira no seu navegador com pontuação clássica por palavras (TF-IDF), que não reconhece sinônimos; a próxima versão usa embeddings neurais.',
-  'rag.label':
-    'Pergunte sobre o Andrey',
-  'rag.placeholder':
-    'Por exemplo: has he built charts?',
-  'rag.examples': 'Experimente:',
-  'rag.corpusNote': 'As notas estão em inglês, então as perguntas funcionam melhor em inglês.',
-  'rag.results': 'Melhores resultados',
-  'rag.score': 'similaridade {score}',
-  'rag.matched': 'termos: {terms}',
-  'rag.none': 'Nenhuma nota tem uma palavra relevante em comum com essa pergunta. Tente outras palavras.',
-  'rag.empty': 'Digite uma pergunta ou escolha um exemplo.',
-  'rag.promptSummary': 'Mostrar o prompt que um modelo de linguagem receberia',
-  'rag.promptIntro': 'Responda à pergunta usando apenas estas notas.',
-  'graph.title': 'GraphRAG: seguir as conexões',
+  'graph.title':
+    'O grafo de conhecimento',
   'graph.explain':
-    'As mesmas notas, lidas como um grafo: pessoas, projetos, ferramentas e interesses são nós, e as relações são ligações. Escolha um conceito para ver com o que ele se conecta e quais notas o mencionam. Um grafo responde a uma pergunta como "como um hobby virou projeto?" percorrendo as ligações, coisa que a busca por similaridade sozinha não faz. Este grafo foi montado à mão a partir das notas; a próxima versão é extraída por um modelo de linguagem.',
+    'Empresas, projetos, tecnologias e hobbies, e como se conectam. O Claude usa o grafo para perguntas sobre relações, como um hobby que virou projeto. Depois de uma resposta, os conceitos usados ficam em destaque.',
   'graph.pick': 'Escolha um conceito',
   'graph.svgLabel':
-    'Diagrama do trabalho e dos interesses do Andrey e de como se relacionam',
+    'Diagrama da carreira, dos projetos e dos interesses do Andrey e de como se conectam',
   'rel.workedAt':
     'trabalhou na',
   'rel.buildsWith':
@@ -89,41 +55,13 @@ export const pt: Record<MessageKey, string> = {
     'inclui',
   'graph.relations': 'Conexões',
   'graph.notes': 'Notas que o mencionam',
-  'graph.hint': 'Selecione um conceito para ver as conexões.',
+  'graph.hint':
+    'Escolha um conceito para ver as conexões e as notas que o mencionam.',
   'footer.note':
     'Andrey Lopes, 2026.',
   'theme.dark': 'Modo escuro',
-  'mcp.title':
-    'MCP: deixe qualquer assistente ler sobre mim',
-  'mcp.explain':
-    'MCP (Model Context Protocol) é um padrão para um assistente de IA chamar ferramentas. Este é um handler MCP real, somente leitura, com três ferramentas sobre as mesmas notas e o mesmo grafo. Escolha uma requisição, edite se quiser e envie: você vê exatamente o JSON que um assistente enviaria e receberia. Por enquanto roda no seu navegador.',
-  'mcp.templates': 'Exemplos de requisição',
-  'mcp.request': 'Requisição (JSON-RPC)',
-  'mcp.send': 'Enviar requisição',
-  'mcp.response': 'Resposta',
-  'mcp.waiting': 'Clique em "Enviar requisição" para ver a resposta.',
-  'status.preview': 'Prévia com números de exemplo',
-  'ft.title': 'Fine-tuning: medir antes de afirmar',
-  'ft.explain':
-    'Fine-tuning ensina novos hábitos a um modelo aberto pequeno treinando-o com os seus dados. O que importa é a avaliação: fazer ao modelo perguntas que ele nunca viu no treino, antes e depois, e comparar. Aqui as perguntas são sobre o React Router, e se mede com que frequência a resposta está certa e com que frequência o modelo inventa uma API que não existe.',
-  'ft.step1.title': '1. Separar os dados',
-  'ft.step1.body': 'Pares de pergunta e resposta feitos a partir das notas; uma parte fica reservada e nunca é usada no treino.',
-  'ft.step2.title': '2. Treinar com LoRA',
-  'ft.step2.body': 'Um adaptador pequeno é treinado sobre um modelo aberto pequeno, o que é barato e não altera o modelo base.',
-  'ft.step3.title': '3. Comparar nas perguntas reservadas',
-  'ft.step3.body': 'O modelo base e o modelo ajustado respondem às mesmas perguntas inéditas e são pontuados do mesmo jeito.',
-  'ft.illustrative':
-    'Apenas layout ilustrativo. Estes números são provisórios, não um resultado medido: nenhum modelo foi treinado ainda. A execução real está planejada e vai substituí-los.',
-  'ft.resultsTitle': 'Modelo base vs modelo ajustado',
-  'ft.metric.correct': 'Respondeu corretamente',
-  'ft.metric.invented': 'Inventou uma API inexistente',
-  'ft.higherBetter': 'maior é melhor',
-  'ft.lowerBetter': 'menor é melhor',
-  'ft.base': 'Base',
-  'ft.tuned': 'Ajustado',
-  'ft.honesty':
-    'Um conjunto reservado pequeno dá números aproximados, não uma prova. A página real vai informar o número de perguntas, o modelo, o custo do treino e também as falhas.',
-  'hero.cta2': 'Testar o laboratório',
+  'hero.cta2':
+    'Pergunte sobre mim',
   'skills.title': 'Habilidades',
   'skills.frontend': 'Front-end',
   'skills.backend': 'Back-end',
@@ -134,7 +72,8 @@ export const pt: Record<MessageKey, string> = {
   'contact.body':
     'Estou buscando uma vaga de engenheiro front-end ou full-stack sênior. Moro em Poços de Caldas, MG, e trabalho remoto.',
   'nav.label': 'Seções',
-  'nav.labs': 'Laboratório',
+  'nav.labs':
+    'Como funciona',
   'nav.contact': 'Contato',
   'intro.greetingEyebrow':
     'Engenheiro front-end',
@@ -256,4 +195,68 @@ export const pt: Record<MessageKey, string> = {
     'Pesquisa de ações e opções',
   'chart.acoustic':
     'Análise de dados acústicos',
+  'ask.title':
+    'Pergunte sobre meu trabalho',
+  'ask.lead':
+    'O Claude responde a partir de notas sobre minha carreira, meus projetos e meus interesses, e cita as notas que usou. Pergunte em português ou inglês.',
+  'ask.label':
+    'Sua pergunta sobre o Andrey',
+  'ask.placeholder':
+    'Por exemplo: ele já fez gráficos ou dashboards?',
+  'ask.submit':
+    'Perguntar',
+  'ask.suggestions':
+    'Perguntas sugeridas',
+  'ask.suggest1':
+    'O que ele já construiu do zero?',
+  'ask.suggest2':
+    'Ele já trabalhou com back-end?',
+  'ask.suggest3':
+    'Como ele usa IA no trabalho?',
+  'ask.suggest4':
+    'Como um hobby virou projeto?',
+  'ask.loading':
+    'Buscando nas notas...',
+  'ask.sources':
+    'Fontes',
+  'ask.citeLabel':
+    'Fonte {n}',
+  'ask.trace':
+    'Como esta resposta foi montada',
+  'ask.step.search':
+    'Buscou nas notas por "{query}": {count} encontradas',
+  'ask.step.note':
+    'Leu a nota "{title}"',
+  'ask.step.graph':
+    'Seguiu o grafo a partir de {concept}: {count} conexões',
+  'ask.meta':
+    'Modelo: {model}. A resposta pode conter erros; as fontes são a referência.',
+  'ask.offline':
+    'O assistente está fora do ar no momento.',
+  'ask.fallbackTitle':
+    'Estas notas têm as palavras da sua pergunta:',
+  'ask.limited':
+    'Muitas perguntas em pouco tempo. Tente de novo em alguns minutos.',
+  'ask.invalid':
+    'Não foi possível enviar a pergunta. Use até 300 caracteres.',
+  'ask.refused':
+    'O assistente recusou essa pergunta. Pergunte sobre meu trabalho, meus projetos ou meus interesses.',
+  'ask.failed':
+    'Algo deu errado ao responder. Tente de novo.',
+  'how.title':
+    'Como o assistente funciona',
+  'how.lead':
+    'O campo de pergunta no topo é um pequeno sistema de RAG rodando com um modelo de verdade.',
+  'how.step1':
+    'Sua pergunta vai para uma função no servidor que chama o Claude Haiku 5.5. A chave da API fica no servidor, e cada visitante tem um limite de perguntas.',
+  'how.step2':
+    'O Claude busca em {count} notas sobre mim e em um grafo de conhecimento com três ferramentas somente leitura, e troca as palavras da busca quando a primeira tentativa falha.',
+  'how.step3':
+    'Ele responde só com o que encontrou e cita cada nota. Quando as notas não cobrem algo, ele avisa.',
+  'graph.hintHits':
+    'Em destaque: os conceitos por trás da última resposta. Escolha um para ver as conexões.',
+  'rel.built':
+    'construiu',
+  'rel.usedTech':
+    'usava',
 }

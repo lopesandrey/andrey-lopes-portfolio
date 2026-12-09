@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { NOTES } from './corpus'
-import { EDGES, layout, neighborsOf, NODES } from './graph'
+import { EDGES, GRAPH_LAYOUT, layout, neighborsOf, NODES } from './graph'
 
-const options = { width: 640, height: 400, padding: 48, iterations: 300 }
+const options = GRAPH_LAYOUT
 
 describe('graph data', () => {
   it('only references nodes and notes that exist', () => {

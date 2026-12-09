@@ -3,7 +3,7 @@ export const en = {
   'intro.greetingCompany':
     'Hello, {company}.',
   'intro.role':
-    'Front-end engineer with 7 years of experience building React and TypeScript applications for North American enterprise clients.',
+    'Front-end engineer with 7 years of experience in React and TypeScript, building complex interfaces.',
   'intro.privacy': "This page's code sends nothing about you anywhere.",
   'intro.captionsTitle': 'What your browser told me',
   'lang.toggleLabel': 'Language',
@@ -18,48 +18,13 @@ export const en = {
   'adapt.greeting': 'I greeted {company} by name because the link you followed included it.',
   'adapt.referrer': 'I noticed you arrived from {host}, the site your browser said linked here.',
   'hero.cta': 'See my work',
-  'lenses.title':
-    'Labs',
-  'lenses.intro':
-    'Small demos of AI techniques over 16 short notes about me: my work, and what I do outside it. They run in your browser.',
-  'lens.rag.name': 'RAG',
-  'lens.rag.desc':
-    'Finds the notes most relevant to a question and hands them to a language model as context.',
-  'lens.graph.name': 'GraphRAG',
-  'lens.graph.desc':
-    'Turns the notes into entities and relations, so answers can follow the links between them.',
-  'lens.mcp.name': 'MCP server',
-  'lens.mcp.desc':
-    'Exposes the same data as tools that an MCP-capable assistant can call. Read-only; runs in the browser for now.',
-  'lens.ft.name': 'Fine-tuning',
-  'lens.ft.desc':
-    'Trains a small open model on the data and shows an honest before-and-after evaluation.',
-  'status.live': 'Runs in your browser now',
-  'status.next': 'Planned next',
-  'explain.title': 'What you are seeing',
-  'rag.title':
-    'RAG: ask about me',
-  'rag.explain':
-    'Your question is turned into numbers and compared with 16 short notes about my career and interests. The closest notes are ranked below. In a full RAG system the top notes go into the prompt of a language model, which answers using only them. This demo runs entirely in your browser with classic keyword scoring (TF-IDF), which misses synonyms; the next version uses neural embeddings.',
-  'rag.label':
-    'Ask about Andrey',
-  'rag.placeholder':
-    'For example: has he built charts?',
-  'rag.examples': 'Try one:',
-  'rag.corpusNote': 'The notes are in English, so questions work best in English.',
-  'rag.results': 'Top matches',
-  'rag.score': 'similarity {score}',
-  'rag.matched': 'matched: {terms}',
-  'rag.none': 'No note shares a meaningful word with that question. Try other words.',
-  'rag.empty': 'Type a question or pick an example.',
-  'rag.promptSummary': 'Show the prompt a language model would receive',
-  'rag.promptIntro': 'Answer the question using only these notes.',
-  'graph.title': 'GraphRAG: follow the connections',
+  'graph.title':
+    'The knowledge graph',
   'graph.explain':
-    'The same notes, read as a graph: people, projects, tools and interests are nodes, and relations are links. Pick a concept to see what it connects to and which notes mention it. A graph can answer a question like "how did a hobby turn into a project?" by walking the links, which similarity search alone cannot do. This graph is hand-built from the notes; the next version is extracted by a language model.',
+    'Companies, projects, technologies and hobbies, and how they connect. Claude uses it for questions about relationships, such as how a hobby became a project. After an answer, the concepts it used are highlighted.',
   'graph.pick': 'Pick a concept',
   'graph.svgLabel':
-    'Diagram of Andrey\'s work and interests and how they relate',
+    'Diagram of Andrey\'s career, projects and interests and how they connect',
   'rel.workedAt':
     'worked at',
   'rel.buildsWith':
@@ -84,41 +49,13 @@ export const en = {
     'includes',
   'graph.relations': 'Connections',
   'graph.notes': 'Notes that mention it',
-  'graph.hint': 'Select a concept to see its connections.',
+  'graph.hint':
+    'Pick a concept to see its connections and the notes that mention it.',
   'footer.note':
     'Andrey Lopes, 2026.',
   'theme.dark': 'Dark mode',
-  'mcp.title':
-    'MCP: let any assistant read about me',
-  'mcp.explain':
-    'MCP (Model Context Protocol) is a standard way for an AI assistant to call tools. This is a real, read-only MCP handler with three tools over the same notes and graph. Pick a request, edit it if you like, and send it: you see the exact JSON an assistant would send and receive. For now it runs in your browser.',
-  'mcp.templates': 'Request examples',
-  'mcp.request': 'Request (JSON-RPC)',
-  'mcp.send': 'Send request',
-  'mcp.response': 'Response',
-  'mcp.waiting': 'Press "Send request" to see the response.',
-  'status.preview': 'Preview with sample numbers',
-  'ft.title': 'Fine-tuning: measure before you claim',
-  'ft.explain':
-    'Fine-tuning teaches a small open model new habits by training it on your own data. The part that matters is the evaluation: ask the model questions it never saw in training, before and after, and compare. Here the questions are about React Router, and the two things measured are how often the answer is correct and how often the model invents an API that does not exist.',
-  'ft.step1.title': '1. Split the data',
-  'ft.step1.body': 'Question-and-answer pairs from the notes; a part is held out and never used for training.',
-  'ft.step2.title': '2. Train with LoRA',
-  'ft.step2.body': 'A small adapter is trained on a small open model, which is cheap and leaves the base model untouched.',
-  'ft.step3.title': '3. Compare on held-out questions',
-  'ft.step3.body': 'The base model and the tuned model answer the same unseen questions and are scored the same way.',
-  'ft.illustrative':
-    'Illustrative layout only. These numbers are placeholders, not a measured result: no model has been trained yet. The real run is planned and will replace them.',
-  'ft.resultsTitle': 'Base model vs tuned model',
-  'ft.metric.correct': 'Answered correctly',
-  'ft.metric.invented': 'Invented a non-existent API',
-  'ft.higherBetter': 'higher is better',
-  'ft.lowerBetter': 'lower is better',
-  'ft.base': 'Base',
-  'ft.tuned': 'Tuned',
-  'ft.honesty':
-    'A small held-out set gives rough numbers, not proof. The real page will state the number of questions, the model, the training cost and the failures too.',
-  'hero.cta2': 'Try the labs',
+  'hero.cta2':
+    'Ask about me',
   'skills.title': 'Skills',
   'skills.frontend': 'Front end',
   'skills.backend': 'Back end',
@@ -129,7 +66,8 @@ export const en = {
   'contact.body':
     'I am looking for a senior front-end or full-stack role. Based in Poços de Caldas, Brazil, working remotely.',
   'nav.label': 'Sections',
-  'nav.labs': 'Labs',
+  'nav.labs':
+    'How it works',
   'nav.contact': 'Contact',
   'intro.greetingEyebrow':
     'Front-end engineer',
@@ -251,6 +189,70 @@ export const en = {
     'Stock and options research',
   'chart.acoustic':
     'Acoustic data analysis',
+  'ask.title':
+    'Ask about my work',
+  'ask.lead':
+    'Claude answers from notes about my career, projects and interests, and cites the notes it used. Ask in English or Portuguese.',
+  'ask.label':
+    'Your question about Andrey',
+  'ask.placeholder':
+    'For example: has he built charts or dashboards?',
+  'ask.submit':
+    'Ask',
+  'ask.suggestions':
+    'Suggested questions',
+  'ask.suggest1':
+    'What has he built from scratch?',
+  'ask.suggest2':
+    'Has he worked on the back end?',
+  'ask.suggest3':
+    'How does he use AI at work?',
+  'ask.suggest4':
+    'How did a hobby turn into a project?',
+  'ask.loading':
+    'Searching the notes...',
+  'ask.sources':
+    'Sources',
+  'ask.citeLabel':
+    'Source {n}',
+  'ask.trace':
+    'How this answer was built',
+  'ask.step.search':
+    'Searched the notes for "{query}": {count} found',
+  'ask.step.note':
+    'Read the note "{title}"',
+  'ask.step.graph':
+    'Followed the graph from {concept}: {count} connections',
+  'ask.meta':
+    'Model: {model}. Answers can contain mistakes; the sources are the reference.',
+  'ask.offline':
+    'The assistant is offline right now.',
+  'ask.fallbackTitle':
+    'These notes match the words in your question:',
+  'ask.limited':
+    'Too many questions in a short time. Try again in a few minutes.',
+  'ask.invalid':
+    'That question could not be sent. Keep it under 300 characters.',
+  'ask.refused':
+    'The assistant declined that question. Try asking about my work, projects or interests.',
+  'ask.failed':
+    'Something went wrong while answering. Try again.',
+  'how.title':
+    'How the assistant works',
+  'how.lead':
+    'The question field at the top is a small RAG system running on a real model.',
+  'how.step1':
+    'Your question goes to a server function that calls Claude Haiku 5.5. The API key stays on the server, and each visitor has a request limit.',
+  'how.step2':
+    'Claude searches {count} notes about me and a knowledge graph with three read-only tools, and rewords the search when the first try misses.',
+  'how.step3':
+    'It answers only from what it found and cites each note. When the notes do not cover something, it says so.',
+  'graph.hintHits':
+    'Highlighted: the concepts behind the last answer. Pick one to see its connections.',
+  'rel.built':
+    'built',
+  'rel.usedTech':
+    'used',
 } as const
 
 export type MessageKey = keyof typeof en

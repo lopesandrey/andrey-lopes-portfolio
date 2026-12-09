@@ -1,4 +1,4 @@
-import type { Note } from './corpus'
+import type { Note } from './corpus.js'
 
 export interface Hit {
   note: Note
@@ -13,11 +13,17 @@ export interface Index {
   norms: number[]
 }
 
+// English and Portuguese function words, without accents (tokens are folded).
 const STOP_WORDS = new Set([
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'can', 'do', 'does', 'for', 'from', 'how',
   'i', 'in', 'is', 'it', 'its', 'of', 'on', 'or', 'so', 'such', 'that', 'the', 'their', 'then',
-  'there', 'this', 'to', 'use', 'what', 'when', 'where', 'which', 'with', 'without',
-  'he', 'him', 'his', 'has', 'have', 'had', 'did', 'was', 'were', 'any', 'about', 'who', 'does', 'me', 'my', 'you', 'your', 'ever',
+  'there', 'this', 'to', 'use', 'what', 'when', 'where', 'which', 'with', 'without', 'he',
+  'him', 'his', 'has', 'have', 'had', 'did', 'was', 'were', 'any', 'about', 'who', 'me', 'my',
+  'you', 'your', 'ever',
+  'o', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas',
+  'por', 'para', 'com', 'que', 'e', 'ele', 'ela', 'seu', 'sua', 'dele', 'quem', 'qual', 'quais',
+  'como', 'onde', 'quando', 'ja', 'foi', 'tem', 'ter', 'sobre', 'isso', 'esse', 'essa', 'ao',
+  'aos', 'mais', 'se', 'ou', 'nao', 'sim', 'voce', 'eu', 'meu', 'minha', 'ja',
 ])
 
 function stem(word: string): string {
@@ -31,6 +37,8 @@ function stem(word: string): string {
 
 export function tokenize(text: string): string[] {
   return text
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter((word) => word.length > 1 && !STOP_WORDS.has(word))

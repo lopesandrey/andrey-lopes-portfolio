@@ -1,6 +1,8 @@
 export type Relation =
   | 'workedAt'
   | 'buildsWith'
+  | 'built'
+  | 'usedTech'
   | 'uses'
   | 'enjoys'
   | 'hadProject'
@@ -14,6 +16,8 @@ export type Relation =
 export interface GraphNode {
   id: string
   label: string
+  /** Portuguese label, when it differs from the English one. */
+  labelPt?: string
   /** Ids of the notes in corpus.ts that mention this concept. */
   notes: readonly string[]
 }
@@ -25,44 +29,68 @@ export interface GraphEdge {
 }
 
 // Hand-built from the notes in corpus.ts. Node order seeds the layout and was
-// picked so that no two labels overlap and no links cross. A later phase replaces this with
-// entities and relations extracted by a language model.
+// picked so that no two labels overlap and no links cross.
 export const NODES: readonly GraphNode[] = [
-  { id: 'marvel', label: 'Marvel', notes: ['movies'] },
-  { id: 'gantt', label: 'Gantt chart', notes: ['gantt'] },
-  { id: 'react', label: 'React', notes: ['profile', 'architecture', 'legacy'] },
-  { id: 'mcp', label: 'MCP', notes: ['ai'] },
-  { id: 'games', label: 'Video games', notes: ['games'] },
-  { id: 'budgeting', label: 'Budgeting system', notes: ['gantt', 'performance'] },
-  { id: 'interstellar', label: 'Interstellar', notes: ['movies'] },
-  { id: 'supplier', label: 'Supplier platform', notes: ['supplier', 'ai'] },
-  { id: 'claude', label: 'Claude Code', notes: ['ai'] },
-  { id: 'andrey', label: 'Andrey', notes: ['profile', 'contact', 'education'] },
-  { id: 'simracing', label: 'Sim racing', notes: ['simracing'] },
-  { id: 'brsetups', label: 'BR Setups', notes: ['simracing', 'projects'] },
-  { id: 'movies', label: 'Movies', notes: ['movies'] },
+  { id: 'mblabs', label: 'MB Labs', notes: ['mblabs'] },
+  { id: 'nextjs', label: 'Next.js', notes: ['b3', 'brsetups'] },
+  { id: 'interstellar', label: 'Interstellar', labelPt: 'Interestelar', notes: ['movies'] },
+  { id: 'b3', label: 'B3 Stock Analysis', notes: ['b3', 'hobbieswork'] },
+  { id: 'nodejs', label: 'Node.js', notes: ['backend', 'skills-back'] },
   { id: 'gta6', label: 'GTA 6', notes: ['games'] },
-  { id: 'venturus', label: 'Venturus', notes: ['venturus'] },
+  { id: 'brsetups', label: 'BR Setups', notes: ['brsetups', 'simracing', 'simcommunity'] },
+  { id: 'research', label: 'Research app', labelPt: 'App de pesquisa', notes: ['research', 'architecture'] },
+  { id: 'claude', label: 'Claude Code', notes: ['ai', 'skills-ai'] },
+  { id: 'react', label: 'React', notes: ['skills-front', 'acoustic', 'research'] },
+  { id: 'supplier', label: 'Supplier platform', labelPt: 'Plataforma de fornecedores', notes: ['supplier', 'rbac', 'backend', 'quality'] },
+  { id: 'budgeting', label: 'Budgeting system', labelPt: 'Sistema de orçamento', notes: ['budgeting', 'performance', 'gantt'] },
+  { id: 'gantt', label: 'Gantt chart', labelPt: 'Gráfico de Gantt', notes: ['gantt'] },
+  { id: 'angular', label: 'Angular', notes: ['mblabs', 'hiring', 'learning'] },
+  { id: 'simracing', label: 'Sim racing', notes: ['simracing', 'simcommunity', 'hobbieswork'] },
+  { id: 'factory', label: 'Factory stations', labelPt: 'Estações de fábrica', notes: ['factory'] },
+  { id: 'venturus', label: 'Venturus', notes: ['venturus', 'hiring'] },
+  { id: 'acoustic', label: 'Acoustic data', labelPt: 'Dados acústicos', notes: ['acoustic'] },
+  { id: 'racemanager', label: 'Race manager', labelPt: 'Gerenciador de corridas', notes: ['racemanager', 'simracing'] },
+  { id: 'games', label: 'Video games', labelPt: 'Video games', notes: ['games'] },
+  { id: 'mcp', label: 'MCP', notes: ['mcp'] },
+  { id: 'marvel', label: 'Marvel', notes: ['movies'] },
+  { id: 'andrey', label: 'Andrey', notes: ['profile', 'looking', 'strengths', 'howhework'] },
+  { id: 'movies', label: 'Movies', labelPt: 'Filmes', notes: ['movies'] },
+  { id: 'typescript', label: 'TypeScript', notes: ['profile', 'skills-front'] },
 ]
 
 export const EDGES: readonly GraphEdge[] = [
+  { from: 'andrey', to: 'mblabs', relation: 'workedAt' },
   { from: 'andrey', to: 'venturus', relation: 'workedAt' },
-  { from: 'andrey', to: 'react', relation: 'buildsWith' },
-  { from: 'andrey', to: 'claude', relation: 'uses' },
+  { from: 'andrey', to: 'typescript', relation: 'buildsWith' },
+  { from: 'andrey', to: 'b3', relation: 'built' },
   { from: 'andrey', to: 'simracing', relation: 'enjoys' },
   { from: 'andrey', to: 'games', relation: 'enjoys' },
   { from: 'andrey', to: 'movies', relation: 'enjoys' },
+  { from: 'mblabs', to: 'angular', relation: 'usedTech' },
+  { from: 'venturus', to: 'acoustic', relation: 'hadProject' },
   { from: 'venturus', to: 'budgeting', relation: 'hadProject' },
+  { from: 'venturus', to: 'research', relation: 'hadProject' },
+  { from: 'venturus', to: 'factory', relation: 'hadProject' },
   { from: 'venturus', to: 'supplier', relation: 'hadProject' },
+  { from: 'acoustic', to: 'react', relation: 'builtWith' },
+  { from: 'research', to: 'react', relation: 'builtWith' },
   { from: 'budgeting', to: 'gantt', relation: 'needed' },
+  { from: 'supplier', to: 'nodejs', relation: 'builtWith' },
   { from: 'supplier', to: 'claude', relation: 'adopted' },
   { from: 'claude', to: 'mcp', relation: 'connectsTo' },
+  { from: 'b3', to: 'nextjs', relation: 'builtWith' },
+  { from: 'b3', to: 'claude', relation: 'uses' },
+  { from: 'brsetups', to: 'nextjs', relation: 'builtWith' },
+  { from: 'racemanager', to: 'typescript', relation: 'builtWith' },
   { from: 'simracing', to: 'brsetups', relation: 'ledTo' },
-  { from: 'brsetups', to: 'react', relation: 'builtWith' },
+  { from: 'simracing', to: 'racemanager', relation: 'ledTo' },
   { from: 'games', to: 'gta6', relation: 'includes' },
   { from: 'movies', to: 'interstellar', relation: 'includes' },
   { from: 'movies', to: 'marvel', relation: 'includes' },
 ]
+
+// Canvas used by the graph view and its layout tests.
+export const GRAPH_LAYOUT: LayoutOptions = { width: 960, height: 540, padding: 64, iterations: 300 }
 
 export interface Point {
   x: number
@@ -153,4 +181,8 @@ export function neighborsOf(id: string, edges: readonly GraphEdge[]): Set<string
     if (edge.to === id) result.add(edge.from)
   }
   return result
+}
+
+export function nodeLabel(node: GraphNode, locale: 'en' | 'pt'): string {
+  return locale === 'pt' ? (node.labelPt ?? node.label) : node.label
 }

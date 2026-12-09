@@ -1,6 +1,8 @@
 import { useId, type ReactNode } from 'react'
 import { translate, type Locale, type MessageKey } from '../i18n'
+import type { AskAnswer } from '../shared/ask'
 import { describeAdaptations } from '../signals/deriveSignals'
+import { AskPanel } from './AskPanel'
 import type { VisitorSignals } from '../signals/types'
 
 const OWNER_NAME = 'Andrey Lopes'
@@ -33,12 +35,14 @@ interface IntroProps {
   onLocaleChange: (locale: Locale) => void
   /** Extra controls rendered next to the language toggle (for example the theme toggle). */
   controls?: ReactNode
+  /** Called with each answer from the assistant, or null after an error. */
+  onAnswer?: (answer: AskAnswer | null) => void
 }
 
 // Every value that comes from the visitor's environment (company, referrer
 // host) is passed to translate() and rendered as a React text node, so it can
 // never be interpreted as markup.
-export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps) {
+export function Intro({ signals, locale, onLocaleChange, controls, onAnswer = () => {} }: IntroProps) {
   const titleId = useId()
   const captionsId = useId()
   const glanceId = useId()
@@ -116,7 +120,7 @@ export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps)
               <a className="cta" href="#about">
                 {t('hero.cta')}
               </a>
-              <a className="cta cta-outline" href="#labs">
+              <a className="cta cta-outline" href="#ask">
                 {t('hero.cta2')}
               </a>
             </div>
@@ -135,6 +139,7 @@ export function Intro({ signals, locale, onLocaleChange, controls }: IntroProps)
             </dl>
           </aside>
         </div>
+        <AskPanel locale={locale} onAnswer={onAnswer} />
         <details className="adapt">
           <summary>{t('intro.adaptSummary')}</summary>
           <section className="captions" aria-labelledby={captionsId}>
