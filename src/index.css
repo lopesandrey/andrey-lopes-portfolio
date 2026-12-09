@@ -1423,3 +1423,104 @@ summary:focus-visible {
 .skip-link:focus {
   top: 0.75rem;
 }
+
+/* ---------- liquid glass ----------
+  Translucent surfaces that blur the soft color fields behind the page, with a
+  light edge and layered shadows. Opacity stays high enough to keep text at
+  4.5:1. Falls back to solid surfaces without backdrop-filter support or when
+  the visitor asks for less transparency or more contrast. */
+:root {
+  --glass-bg: light-dark(rgba(255, 255, 255, 0.72), rgba(27, 35, 54, 0.62));
+  --glass-edge: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.14));
+  --glass-line: light-dark(rgba(15, 23, 42, 0.1), rgba(255, 255, 255, 0.08));
+  --glass-shadow:
+    0 1px 1px light-dark(rgba(15, 23, 42, 0.04), rgba(0, 0, 0, 0.3)),
+    0 8px 24px -8px light-dark(rgba(15, 23, 42, 0.16), rgba(0, 0, 0, 0.5)),
+    0 24px 48px -24px light-dark(rgba(15, 23, 42, 0.18), rgba(0, 0, 0, 0.55));
+}
+
+/* Color fields behind the glass; without them there is nothing to blur. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(34rem 26rem at 16% 14%, light-dark(rgba(34, 197, 94, 0.24), rgba(34, 197, 94, 0.18)), transparent 70%),
+    radial-gradient(38rem 28rem at 86% 40%, light-dark(rgba(59, 130, 246, 0.22), rgba(59, 130, 246, 0.18)), transparent 70%),
+    radial-gradient(36rem 26rem at 28% 82%, light-dark(rgba(168, 85, 247, 0.16), rgba(168, 85, 247, 0.14)), transparent 70%);
+}
+
+.intro-photo {
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 2px 4px light-dark(rgba(15, 23, 42, 0.12), rgba(0, 0, 0, 0.35)),
+    0 14px 28px -8px light-dark(rgba(15, 23, 42, 0.28), rgba(0, 0, 0, 0.6)),
+    0 32px 56px -20px light-dark(rgba(15, 23, 42, 0.3), rgba(34, 197, 94, 0.28));
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .topbar-inner,
+  .chips li,
+  .glance,
+  .career,
+  .timeline .chapters li,
+  .project-card,
+  .ask {
+    border-color: var(--glass-edge);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      var(--glass-shadow);
+  }
+
+  .ask {
+    background:
+      radial-gradient(28rem 12rem at 0% 0%, var(--accent-soft), transparent 70%),
+      var(--glass-bg);
+  }
+
+  .chips li {
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+  }
+
+  .topbar-inner {
+    background: light-dark(rgba(255, 255, 255, 0.6), rgba(27, 35, 54, 0.55));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card {
+    transition:
+      transform 220ms ease,
+      border-color 200ms;
+  }
+
+  .project-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body::before {
+    display: none;
+  }
+
+  .topbar-inner,
+  .chips li,
+  .glance,
+  .career,
+  .timeline .chapters li,
+  .project-card,
+  .ask {
+    border-color: var(--border);
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
