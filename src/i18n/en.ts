@@ -10,7 +10,7 @@ export const en = {
   'hero.cta': 'See my work',
   'hero.chip.ai': 'AI engineering',
   'hero.chip.mcp': 'MCP servers',
-  'resume.download': 'Download résumé (PDF)',
+  'resume.download': 'Download resume (PDF)',
   'graph.title':
     'The knowledge graph',
   'graph.explain':
