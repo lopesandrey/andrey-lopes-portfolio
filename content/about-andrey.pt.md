@@ -48,9 +48,8 @@ aplicação web com back-end em .NET (Entity Framework).
 
 ## Como ele entrou na Venturus {#hiring}
 
-No começo de 2020, como parte do processo seletivo da Venturus, ele desenvolveu o Venturus
-Sports, um projeto de teste em Angular 9. O código e uma demo estão públicos no GitHub dele.
-Entrou na Venturus em março de 2020.
+Ele entrou na Venturus em março de 2020. O processo seletivo incluiu um teste técnico, que ele
+fez como o Venturus Sports, em Angular 9. O código e uma demo estão públicos no GitHub dele.
 
 ## Venturus, 2020 a 2026 {#venturus}
 
@@ -76,7 +75,7 @@ O sistema de orçamento precisava de uma visão de planejamento que nenhuma bibl
 suportava, então ele construiu o gráfico de Gantt do zero. Gráficos e visualização de dados
 aparecem com frequência no trabalho dele.
 
-## Tempo de carregamento cortado pela metade {#performance}
+## Reorganização das rotas do sistema de orçamento {#performance}
 
 No sistema de orçamento, as rotas ficavam em arquivos enormes, sem módulos, sem separação por
 perfil e com loops desnecessários. Ele reorganizou as rotas, e o tempo de carregamento das
@@ -119,16 +118,14 @@ Flask com SQLite, e usa Docker.
 
 ## Testes e qualidade de código {#quality}
 
-Ele escreve testes com Vitest, React Testing Library e Playwright. A plataforma de fornecedores
-tinha mais de 130 arquivos de teste. Lá ele configurou o Sentry do zero e reduziu a complexidade
+Ele escreve testes com Vitest, React Testing Library e Playwright. Na plataforma de fornecedores ele configurou o Sentry do zero e reduziu a complexidade
 apontada pelo SonarQube.
 
 ## IA no dia a dia {#ai}
 
 Ele usa agentes de IA para programar todos os dias, principalmente o Claude Code. Na plataforma
 de fornecedores o time montou um pipeline com IA que vai da análise da tarefa à revisão e ao
-build. A parte dele foram as skills e os
-fluxos do Claude Code.
+build. A parte dele foram as skills e os fluxos do Claude Code.
 
 ## Um servidor MCP para revisão de código {#mcp}
 
@@ -145,14 +142,13 @@ Query), React Hook Form, Yup, Chakra UI, Ant Design, Tailwind CSS e Vite. Antes,
 
 ## Back-end e ferramentas {#skills-back}
 
-Back-end e ferramentas: Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker e Domain-Driven
-Design. Testes e qualidade: Vitest, React Testing Library, Playwright, Sentry e SonarQube.
+Back-end e ferramentas: Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker. Testes e qualidade: Vitest, React Testing Library, Playwright, Sentry e SonarQube.
 
 ## Engenharia com IA {#skills-ai}
 
-Engenharia com IA: skills e fluxos de agentes no Claude Code, servidores MCP (Model Context
-Protocol), integração com a API do Claude, agentes de IA, revisão de código com LLM e modelos
-locais com Ollama.
+Engenharia com IA: integração com a API do Claude, RAG (geração aumentada por recuperação) com
+uso de ferramentas, como no assistente deste portfólio, servidores MCP (Model Context Protocol),
+skills e fluxos de agentes no Claude Code, revisão de código com LLM e modelos locais com Ollama.
 
 # Projetos pessoais
 
@@ -207,15 +203,15 @@ Complete Guide (2020), Tailwind CSS (2024) e Vue 3 (2024).
 
 ## Como ele aprendeu {#learning}
 
-O GitHub mais antigo dele mostra como ele aprendeu: um front-end de e-commerce e um app de chat em
-Angular, um app de tarefas em Ionic 5 e projetos de curso como a JS Expert Week, em que
-pré-processava vídeos no navegador antes do upload.
+Os primeiros projetos dele no GitHub são exercícios em Angular e Ionic: um front-end de
+e-commerce, um app de chat, um app de tarefas em Ionic 5 e um projeto de curso (JS Expert Week)
+que pré-processava vídeos no navegador antes do upload.
 
 # Fora do trabalho
 
 ## Sim racing {#simracing}
 
-Fora do trabalho ele corre em simuladores. O que o prende é tanto a engenharia quanto a pilotagem:
+Fora do trabalho ele corre em simuladores. Ele gosta tanto da engenharia quanto da pilotagem:
 um setup é um conjunto de escolhas entre aderência, equilíbrio e desgaste de pneu, testado volta a
 volta até o tempo melhorar. O hobby virou dois projetos: o BR Setups, para trocar setups com
 outros pilotos brasileiros, e um gerenciador de corridas para um campeonato.

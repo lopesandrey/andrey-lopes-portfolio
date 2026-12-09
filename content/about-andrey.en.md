@@ -53,9 +53,8 @@ developer. He built the Angular 8 and TypeScript front end of a web application 
 
 ## How he joined Venturus {#hiring}
 
-In early 2020, as part of the Venturus hiring process, he built Venturus Sports, a test project
-in Angular 9. The code and a live demo are public on his GitHub. He joined Venturus in March
-2020.
+He joined Venturus in March 2020. The hiring process included a technical test, which he built
+as Venturus Sports in Angular 9. The code and a live demo are public on his GitHub.
 
 ## Venturus, 2020 to 2026 {#venturus}
 
@@ -80,7 +79,7 @@ architecture, structure and technologies with the tech lead and built the approv
 The budgeting system needed a planning view that no charting library supported, so he built the
 Gantt chart from scratch. Charts and data visualization are a recurring part of his work.
 
-## Load time cut by about half {#performance}
+## Splitting the budgeting routes {#performance}
 
 In the budgeting system the routes lived in very large files with no modules, no role separation
 and needless loops. He reorganized them, and page load time dropped by about 50 percent.
@@ -122,14 +121,14 @@ SQLite, and he uses Docker.
 
 ## Testing and code quality {#quality}
 
-He writes tests with Vitest, React Testing Library and Playwright. The supplier platform had more
-than 130 test files. He set up Sentry from scratch there and reduced the complexity that
+He writes tests with Vitest, React Testing Library and Playwright. On the supplier platform he set up Sentry from scratch there and reduced the complexity that
 SonarQube flagged.
 
 ## AI in his daily work {#ai}
 
 He uses AI coding agents every day, mainly Claude Code. On the supplier platform the team built
-an AI pipeline that goes from task analysis to review and build. His part was the Claude Code skills and workflows.
+an AI pipeline that goes from task analysis to review and build. His part was the Claude Code
+skills and workflows.
 
 ## An MCP server for code review {#mcp}
 
@@ -146,13 +145,13 @@ Query), React Hook Form, Yup, Chakra UI, Ant Design, Tailwind CSS and Vite. Earl
 
 ## Back-end and tooling skills {#skills-back}
 
-Back end and tooling: Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker and Domain-Driven
-Design. Testing and quality: Vitest, React Testing Library, Playwright, Sentry and SonarQube.
+Back end and tooling: Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker. Testing and quality: Vitest, React Testing Library, Playwright, Sentry and SonarQube.
 
 ## AI engineering skills {#skills-ai}
 
-AI engineering: Claude Code skills and agent workflows, Model Context Protocol (MCP) servers,
-Claude API integration, AI agents, LLM-assisted code review and local models with Ollama.
+AI engineering: Claude API integration, retrieval-augmented generation (RAG) with tool use, as in
+this portfolio's assistant, Model Context Protocol (MCP) servers, Claude Code skills and agent
+workflows, LLM-assisted code review and local models with Ollama.
 
 # Side projects
 
@@ -203,15 +202,15 @@ a technical course in Information Technology from Etec Arnaldo Pereira Cheregatt
 
 ## How he learned {#learning}
 
-His early GitHub shows how he learned: an e-commerce front end and a chat app in Angular, a
-to-do app in Ionic 5, and course projects such as JS Expert Week, where he pre-processed videos
-in the browser before upload.
+His early GitHub projects are practice work in Angular and Ionic: an e-commerce front end, a chat
+app, a to-do app in Ionic 5 and a course project (JS Expert Week) that pre-processed videos in
+the browser before upload.
 
 # Outside work
 
 ## Sim racing {#simracing}
 
-Outside work he races in simulators. What keeps him there is the engineering side as much as the
+Outside work he races in simulators. He likes the engineering as much as the
 driving: a car setup is a set of trade-offs between grip, balance and tire wear, tested lap after
 lap until the times improve. The hobby turned into two of his projects: BR Setups, for sharing
 setups with other Brazilian drivers, and a race manager for a championship.

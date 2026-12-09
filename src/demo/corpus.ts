@@ -43,7 +43,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "hiring",
       "title": "How he joined Venturus",
-      "text": "In early 2020, as part of the Venturus hiring process, he built Venturus Sports, a test project in Angular 9. The code and a live demo are public on his GitHub. He joined Venturus in March 2020."
+      "text": "He joined Venturus in March 2020. The hiring process included a technical test, which he built as Venturus Sports in Angular 9. The code and a live demo are public on his GitHub."
     },
     {
       "id": "venturus",
@@ -67,7 +67,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     },
     {
       "id": "performance",
-      "title": "Load time cut by about half",
+      "title": "Splitting the budgeting routes",
       "text": "In the budgeting system the routes lived in very large files with no modules, no role separation and needless loops. He reorganized them, and page load time dropped by about 50 percent."
     },
     {
@@ -103,7 +103,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "quality",
       "title": "Testing and code quality",
-      "text": "He writes tests with Vitest, React Testing Library and Playwright. The supplier platform had more than 130 test files. He set up Sentry from scratch there and reduced the complexity that SonarQube flagged."
+      "text": "He writes tests with Vitest, React Testing Library and Playwright. On the supplier platform he set up Sentry from scratch there and reduced the complexity that SonarQube flagged."
     },
     {
       "id": "ai",
@@ -123,12 +123,12 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "skills-back",
       "title": "Back-end and tooling skills",
-      "text": "Back end and tooling: Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker and Domain-Driven Design. Testing and quality: Vitest, React Testing Library, Playwright, Sentry and SonarQube."
+      "text": "Back end and tooling: Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker. Testing and quality: Vitest, React Testing Library, Playwright, Sentry and SonarQube."
     },
     {
       "id": "skills-ai",
       "title": "AI engineering skills",
-      "text": "AI engineering: Claude Code skills and agent workflows, Model Context Protocol (MCP) servers, Claude API integration, AI agents, LLM-assisted code review and local models with Ollama."
+      "text": "AI engineering: Claude API integration, retrieval-augmented generation (RAG) with tool use, as in this portfolio's assistant, Model Context Protocol (MCP) servers, Claude Code skills and agent workflows, LLM-assisted code review and local models with Ollama."
     },
     {
       "id": "b3",
@@ -168,12 +168,12 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "learning",
       "title": "How he learned",
-      "text": "His early GitHub shows how he learned: an e-commerce front end and a chat app in Angular, a to-do app in Ionic 5, and course projects such as JS Expert Week, where he pre-processed videos in the browser before upload."
+      "text": "His early GitHub projects are practice work in Angular and Ionic: an e-commerce front end, a chat app, a to-do app in Ionic 5 and a course project (JS Expert Week) that pre-processed videos in the browser before upload."
     },
     {
       "id": "simracing",
       "title": "Sim racing",
-      "text": "Outside work he races in simulators. What keeps him there is the engineering side as much as the driving: a car setup is a set of trade-offs between grip, balance and tire wear, tested lap after lap until the times improve. The hobby turned into two of his projects: BR Setups, for sharing setups with other Brazilian drivers, and a race manager for a championship."
+      "text": "Outside work he races in simulators. He likes the engineering as much as the driving: a car setup is a set of trade-offs between grip, balance and tire wear, tested lap after lap until the times improve. The hobby turned into two of his projects: BR Setups, for sharing setups with other Brazilian drivers, and a race manager for a championship."
     },
     {
       "id": "simcommunity",
@@ -230,7 +230,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "hiring",
       "title": "Como ele entrou na Venturus",
-      "text": "No começo de 2020, como parte do processo seletivo da Venturus, ele desenvolveu o Venturus Sports, um projeto de teste em Angular 9. O código e uma demo estão públicos no GitHub dele. Entrou na Venturus em março de 2020."
+      "text": "Ele entrou na Venturus em março de 2020. O processo seletivo incluiu um teste técnico, que ele fez como o Venturus Sports, em Angular 9. O código e uma demo estão públicos no GitHub dele."
     },
     {
       "id": "venturus",
@@ -254,7 +254,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     },
     {
       "id": "performance",
-      "title": "Tempo de carregamento cortado pela metade",
+      "title": "Reorganização das rotas do sistema de orçamento",
       "text": "No sistema de orçamento, as rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários. Ele reorganizou as rotas, e o tempo de carregamento das páginas caiu cerca de 50%."
     },
     {
@@ -290,7 +290,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "quality",
       "title": "Testes e qualidade de código",
-      "text": "Ele escreve testes com Vitest, React Testing Library e Playwright. A plataforma de fornecedores tinha mais de 130 arquivos de teste. Lá ele configurou o Sentry do zero e reduziu a complexidade apontada pelo SonarQube."
+      "text": "Ele escreve testes com Vitest, React Testing Library e Playwright. Na plataforma de fornecedores ele configurou o Sentry do zero e reduziu a complexidade apontada pelo SonarQube."
     },
     {
       "id": "ai",
@@ -310,12 +310,12 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "skills-back",
       "title": "Back-end e ferramentas",
-      "text": "Back-end e ferramentas: Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker e Domain-Driven Design. Testes e qualidade: Vitest, React Testing Library, Playwright, Sentry e SonarQube."
+      "text": "Back-end e ferramentas: Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker. Testes e qualidade: Vitest, React Testing Library, Playwright, Sentry e SonarQube."
     },
     {
       "id": "skills-ai",
       "title": "Engenharia com IA",
-      "text": "Engenharia com IA: skills e fluxos de agentes no Claude Code, servidores MCP (Model Context Protocol), integração com a API do Claude, agentes de IA, revisão de código com LLM e modelos locais com Ollama."
+      "text": "Engenharia com IA: integração com a API do Claude, RAG (geração aumentada por recuperação) com uso de ferramentas, como no assistente deste portfólio, servidores MCP (Model Context Protocol), skills e fluxos de agentes no Claude Code, revisão de código com LLM e modelos locais com Ollama."
     },
     {
       "id": "b3",
@@ -355,12 +355,12 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "learning",
       "title": "Como ele aprendeu",
-      "text": "O GitHub mais antigo dele mostra como ele aprendeu: um front-end de e-commerce e um app de chat em Angular, um app de tarefas em Ionic 5 e projetos de curso como a JS Expert Week, em que pré-processava vídeos no navegador antes do upload."
+      "text": "Os primeiros projetos dele no GitHub são exercícios em Angular e Ionic: um front-end de e-commerce, um app de chat, um app de tarefas em Ionic 5 e um projeto de curso (JS Expert Week) que pré-processava vídeos no navegador antes do upload."
     },
     {
       "id": "simracing",
       "title": "Sim racing",
-      "text": "Fora do trabalho ele corre em simuladores. O que o prende é tanto a engenharia quanto a pilotagem: um setup é um conjunto de escolhas entre aderência, equilíbrio e desgaste de pneu, testado volta a volta até o tempo melhorar. O hobby virou dois projetos: o BR Setups, para trocar setups com outros pilotos brasileiros, e um gerenciador de corridas para um campeonato."
+      "text": "Fora do trabalho ele corre em simuladores. Ele gosta tanto da engenharia quanto da pilotagem: um setup é um conjunto de escolhas entre aderência, equilíbrio e desgaste de pneu, testado volta a volta até o tempo melhorar. O hobby virou dois projetos: o BR Setups, para trocar setups com outros pilotos brasileiros, e um gerenciador de corridas para um campeonato."
     },
     {
       "id": "simcommunity",

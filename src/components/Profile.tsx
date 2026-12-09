@@ -27,12 +27,12 @@ const SKILLS: readonly { label: MessageKey; items: readonly string[] }[] = [
     label: 'skills.frontend',
     items: ['React', 'TypeScript', 'Next.js', 'Vite', 'TanStack Query', 'Zustand', 'Tailwind CSS', 'Ant Design'],
   },
-  { label: 'skills.backend', items: ['Node.js', 'Express', 'OpenAPI', 'Domain-Driven Design'] },
+  { label: 'skills.backend', items: ['Node.js', 'Express', 'OpenAPI', 'Docker'] },
   {
     label: 'skills.quality',
     items: ['Vitest', 'React Testing Library', 'Playwright', 'Sentry', 'SonarQube'],
   },
-  { label: 'skills.ai', items: ['Claude Code', 'MCP', 'AI agents'] },
+  { label: 'skills.ai', items: ['Claude API', 'RAG', 'MCP servers', 'Agent workflows', 'Claude Code', 'Ollama'] },
 ]
 
 export function About({ locale }: { locale: Locale }) {

@@ -11,6 +11,8 @@ export const pt: Record<MessageKey, string> = {
   'lang.toggleLabel': 'Idioma',
   'lang.en': 'English',
   'lang.pt': 'Português',
+  'hero.chip.ai': 'Engenharia de IA',
+  'hero.chip.mcp': 'Servidores MCP',
   'hero.cta': 'Ver meus trabalhos',
   'resume.download': 'Baixar currículo (PDF)',
   'graph.title':
@@ -70,7 +72,7 @@ export const pt: Record<MessageKey, string> = {
     'Estou buscando uma vaga de engenheiro front-end ou full-stack sênior. Moro em Poços de Caldas, MG, e trabalho remoto.',
   'nav.label': 'Seções',
   'nav.labs':
-    'Como funciona',
+    'Assistente',
   'nav.contact': 'Contato',
   'intro.greetingEyebrow':
     'Engenheiro front-end',
@@ -93,7 +95,7 @@ export const pt: Record<MessageKey, string> = {
   'about.ch1.period':
     'dez 2025 a nov 2026',
   'about.ch1.body':
-    'Trabalhei na gestão de usuários, no controle de tempo de trabalho e na área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador, e refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração, numa base com mais de 130 arquivos de teste. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build; minha parte foram as skills e os fluxos do Claude Code.',
+    'Trabalhei na gestão de usuários, no controle de tempo de trabalho e na área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador, e refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build; minha parte foram as skills e os fluxos do Claude Code.',
   'about.ch2.title':
     'Gestão de estações de fábrica',
   'about.ch2.period':
@@ -203,13 +205,13 @@ export const pt: Record<MessageKey, string> = {
   'ask.suggestions':
     'Perguntas sugeridas',
   'ask.suggest1':
-    'O que ele já construiu do zero?',
+    'Quais projetos dele mostram domínio de front-end?',
   'ask.suggest2':
     'Ele já trabalhou com back-end?',
   'ask.suggest3':
     'Como ele usa IA no trabalho?',
   'ask.suggest4':
-    'Como um hobby virou projeto?',
+    'O que ele procura agora?',
   'ask.limit': 'Até 300 caracteres.',
   'skip.label': 'Ir para o conteúdo',
   'ask.privacy':
@@ -249,7 +251,7 @@ export const pt: Record<MessageKey, string> = {
   'how.title':
     'Como o assistente funciona',
   'how.lead':
-    'O campo de pergunta no topo é um pequeno sistema de RAG rodando com um modelo de verdade.',
+    'O campo de pergunta no topo é um pequeno sistema de RAG feito com o Claude Haiku 5.5.',
   'how.step1':
     'Sua pergunta vai para uma função no servidor que chama o Claude Haiku 5.5. A chave da API fica no servidor, e cada visitante tem um limite de perguntas.',
   'how.step2':

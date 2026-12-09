@@ -7,7 +7,6 @@ import type { VisitorSignals } from '../signals/types'
 
 const OWNER_NAME = 'Andrey Lopes'
 
-const CHIPS = ['React', 'TypeScript', 'Node.js', 'Claude Code', 'MCP'] as const
 
 const LOCALES: readonly { locale: Locale; labelKey: 'lang.en' | 'lang.pt' }[] = [
   { locale: 'en', labelKey: 'lang.en' },
@@ -118,7 +117,7 @@ export function Intro({ signals, locale, onAnswer = () => {} }: IntroProps) {
             </div>
             <p className="intro-role">{t('intro.role')}</p>
             <ul className="chips" aria-hidden="true">
-              {CHIPS.map((chip) => (
+              {['React', 'TypeScript', 'Node.js', t('hero.chip.ai'), 'RAG', t('hero.chip.mcp')].map((chip) => (
                 <li key={chip}>{chip}</li>
               ))}
             </ul>

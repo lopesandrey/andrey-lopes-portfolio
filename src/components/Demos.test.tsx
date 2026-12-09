@@ -62,9 +62,9 @@ describe('AskPanel', () => {
   it('asks a suggested question in the visitor language', async () => {
     const fetchMock = mockStream(streamed(answer))
     render(<AskPanel locale="pt" onAnswer={() => {}} />)
-    fireEvent.click(screen.getByRole('button', { name: 'Como um hobby virou projeto?' }))
+    fireEvent.click(screen.getByRole('button', { name: 'O que ele procura agora?' }))
     await waitFor(() => expect(fetchMock).toHaveBeenCalled())
-    expect(sentBody(fetchMock).body).toEqual({ question: 'Como um hobby virou projeto?', locale: 'pt' })
+    expect(sentBody(fetchMock).body).toEqual({ question: 'O que ele procura agora?', locale: 'pt' })
   })
 
   it('says when the assistant is offline and still shows matching notes', async () => {
@@ -79,14 +79,14 @@ describe('AskPanel', () => {
   it('explains the rate limit', async () => {
     mockFetch(429, { ok: false, error: 'rate_limited' })
     render(<AskPanel locale="en" onAnswer={() => {}} />)
-    fireEvent.click(screen.getByRole('button', { name: 'What has he built from scratch?' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Which projects show his front-end depth?' }))
     expect(await screen.findByText(/Too many questions/)).toBeTruthy()
   })
 
   it('renders hostile answer text as plain text', async () => {
     mockStream(streamed({ ...answer, parts: [{ text: '<img src=x onerror=alert(1)>', cites: [] }] }))
     const { container } = render(<AskPanel locale="en" onAnswer={() => {}} />)
-    fireEvent.click(screen.getByRole('button', { name: 'What has he built from scratch?' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Which projects show his front-end depth?' }))
     expect(await screen.findByText('<img src=x onerror=alert(1)>')).toBeTruthy()
     expect(container.querySelector('img[src="x"], [onerror]')).toBeNull()
   })
@@ -102,7 +102,7 @@ describe('AskPanel', () => {
     })
     vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status: 200, headers: NDJSON })))
     const { container } = render(<AskPanel locale="en" onAnswer={() => {}} />)
-    fireEvent.click(screen.getByRole('button', { name: 'What has he built from scratch?' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Which projects show his front-end depth?' }))
 
     expect(await screen.findByText('Reading the question')).toBeTruthy()
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
@@ -121,14 +121,14 @@ describe('AskPanel', () => {
   it('shows an error sent inside the stream', async () => {
     mockStream([{ type: 'error', error: 'refused' }])
     render(<AskPanel locale="en" onAnswer={() => {}} />)
-    fireEvent.click(screen.getByRole('button', { name: 'What has he built from scratch?' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Which projects show his front-end depth?' }))
     expect(await screen.findByText(t('ask.refused'))).toBeTruthy()
   })
 
   it('has no accessibility violations with an answer shown', async () => {
     mockStream(streamed(answer))
     const { container } = render(<AskPanel locale="en" onAnswer={() => {}} />)
-    fireEvent.click(screen.getByRole('button', { name: 'What has he built from scratch?' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Which projects show his front-end depth?' }))
     await screen.findByText('He built a Gantt chart from scratch.')
     await expectNoAxeViolations(container)
   }, 15000)

@@ -8,6 +8,8 @@ export const en = {
   'lang.en': 'English',
   'lang.pt': 'Português',
   'hero.cta': 'See my work',
+  'hero.chip.ai': 'AI engineering',
+  'hero.chip.mcp': 'MCP servers',
   'resume.download': 'Download résumé (PDF)',
   'graph.title':
     'The knowledge graph',
@@ -66,7 +68,7 @@ export const en = {
     'I am looking for a senior front-end or full-stack role. Based in Poços de Caldas, Brazil, working remotely.',
   'nav.label': 'Sections',
   'nav.labs':
-    'How it works',
+    'Assistant',
   'nav.contact': 'Contact',
   'intro.greetingEyebrow':
     'Front-end engineer',
@@ -173,7 +175,7 @@ export const en = {
   'intro.photoAlt':
     'Portrait of Andrey Lopes',
   'about.ch1.body':
-    'Worked on user management, work-time tracking and the admin area. Built role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests, in a codebase with more than 130 test files. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build; my part was the Claude Code skills and workflows.',
+    'Worked on user management, work-time tracking and the admin area. Built role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build; my part was the Claude Code skills and workflows.',
   'about.ch6.title':
     'Acoustic data analysis',
   'about.ch6.period':
@@ -199,13 +201,13 @@ export const en = {
   'ask.suggestions':
     'Suggested questions',
   'ask.suggest1':
-    'What has he built from scratch?',
+    'Which projects show his front-end depth?',
   'ask.suggest2':
     'Has he worked on the back end?',
   'ask.suggest3':
     'How does he use AI at work?',
   'ask.suggest4':
-    'How did a hobby turn into a project?',
+    'What is he looking for next?',
   'ask.limit': 'Up to 300 characters.',
   'skip.label': 'Skip to content',
   'ask.privacy':
@@ -245,7 +247,7 @@ export const en = {
   'how.title':
     'How the assistant works',
   'how.lead':
-    'The question field at the top is a small RAG system running on a real model.',
+    'The question field at the top is a small RAG system built on Claude Haiku 5.5.',
   'how.step1':
     'Your question goes to a server function that calls Claude Haiku 5.5. The API key stays on the server, and each visitor has a request limit.',
   'how.step2':
