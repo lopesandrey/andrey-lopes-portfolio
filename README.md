@@ -1,6 +1,6 @@
 # portfolio
 
-Andrey Lopes's portfolio, in English and Portuguese, built with React, TypeScript and Vite.
+Andrey Lopes's portfolio, in English and Portuguese, built with React, TypeScript and Vite. Live at https://andreylopes.com.
 
 - A question field answered by Claude from a set of notes about me, with citations and the tool steps shown while it works
 - A knowledge graph of companies, projects, technologies and hobbies, drawn with three.js and with an SVG fallback
@@ -74,7 +74,7 @@ The command puts the term in your shell history and in process arguments, so run
 
 ## Security headers
 
-`public/_headers` sets a strict Content-Security-Policy (scripts and styles only from the same origin, no inline code, framing and form posting disabled), HSTS with a one-year minimum, `nosniff`, a strict referrer policy, and a Permissions-Policy that disables the camera, microphone, geolocation and payment features. `npm run check:headers` verifies these rules and checks that the built page contains no inline scripts, styles or event handlers.
+`vercel.json` sets the headers the live site sends, and `public/_headers` carries the same rules in the Cloudflare Pages format so the site can move hosts; `npm run check:headers` fails if the two differ. The headers are a strict Content-Security-Policy (scripts and styles only from the same origin, no inline code, framing and form posting disabled), HSTS with a one-year minimum, `nosniff`, a strict referrer policy, and a Permissions-Policy that disables the camera, microphone, geolocation and payment features. The check also confirms that the built page contains no inline scripts, styles or event handlers.
 
 ## Size budget
 
