@@ -72,7 +72,8 @@ describe('App', () => {
     expect(container.querySelector('img[src="x"], [onerror]')).toBeNull()
   })
 
-  it('has no axe violations on the full page', async () => {
+  // axe walks the whole page, including the graph concept picker, so it needs more than the default 5 s.
+  it('has no axe violations on the full page', { timeout: 20000 }, async () => {
     const { container } = render(<App />)
     await expectNoAxeViolations(container)
   })
