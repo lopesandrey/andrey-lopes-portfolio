@@ -58,5 +58,29 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "andrey-lopes-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://andreylopes.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-jade-one-14.vercel.app"
+        }
+      ],
+      "destination": "https://andreylopes.com/$1",
+      "permanent": true
+    }
   ]
 }
