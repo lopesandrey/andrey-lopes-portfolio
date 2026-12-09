@@ -1,6 +1,6 @@
-// Short original notes paraphrasing public React Router documentation
-// (https://reactrouter.com, MIT licensed project). They are a small stand-in
-// for the real documentation index that a later phase builds.
+// Short notes about Andrey: his work and what he does outside it. Every fact
+// here comes from the owner; client names stay out, as everywhere on the site.
+// The three labs (RAG, GraphRAG, MCP) all read this same small corpus.
 export interface Note {
   id: string
   title: string
@@ -9,73 +9,83 @@ export interface Note {
 
 export const NOTES: readonly Note[] = [
   {
-    id: 'route',
-    title: 'Route',
-    text: 'A route maps a URL path to a component. Routes can be nested, so a parent route renders a layout and its children render inside it.',
+    id: 'profile',
+    title: 'Who he is',
+    text: 'Andrey Lopes is a front-end engineer based in Poços de Caldas, Brazil, working remotely. He has 7 years of experience building React and TypeScript applications, mostly for North American enterprise clients.',
   },
   {
-    id: 'loader',
-    title: 'Loader',
-    text: 'A loader is a function that fetches the data a route needs before the page renders. The component reads the result with the useLoaderData hook, so it never renders without its data.',
+    id: 'venturus',
+    title: 'Venturus, 2020 to 2026',
+    text: 'He spent six years and nine months at Venturus, from March 2020 to November 2026, on confidential client projects: acoustic data analysis, budgeting, stock research, factory station management and a supplier platform.',
   },
   {
-    id: 'action',
-    title: 'Action',
-    text: 'An action handles mutations such as a form submission. It runs on the route that receives the submit, and can create, update or delete data.',
+    id: 'gantt',
+    title: 'A Gantt chart from scratch',
+    text: 'On a budgeting system, the planning view needed a Gantt chart that no charting library supported, so he built the chart from scratch. Data visualization and complex screens are a large part of his work.',
   },
   {
-    id: 'form',
-    title: 'Form',
-    text: 'The Form component submits to a route action. It works as a normal HTML form even before JavaScript loads, and upgrades to a client-side submit afterwards.',
+    id: 'performance',
+    title: 'Load time cut by half',
+    text: 'The same budgeting system kept its routes in huge files with no modules, no role separation and needless loops. He split the routes up, and page load time dropped by about 50 percent.',
   },
   {
-    id: 'revalidation',
-    title: 'Revalidation',
-    text: 'After an action finishes, the loaders on the page run again so that the screen shows fresh data without a manual refresh.',
+    id: 'architecture',
+    title: 'Architecture decisions',
+    text: 'He defined the architecture, folder structure and libraries on three projects, two of them with the tech lead. On a stock and options research app he built the whole front end alone with React, Zustand, React Query, React Hook Form and Chakra UI.',
   },
   {
-    id: 'link',
-    title: 'Link',
-    text: 'The Link component renders an anchor that navigates without a full page reload. NavLink adds an active state for menus.',
+    id: 'supplier',
+    title: 'Supplier and contract platform',
+    text: 'His latest project was a supplier and contract platform for a large tech company: user management, work-time tracking, an admin area, role-based access control, an accessible purchase-order screen and Sentry set up from scratch.',
   },
   {
-    id: 'outlet',
-    title: 'Outlet',
-    text: 'An Outlet marks the place in a parent layout where the matching child route is rendered.',
+    id: 'factory',
+    title: 'Factory stations',
+    text: 'In 2025 he worked on factory station management: what each station needs to build a product, with bills of materials (BOM) and their items.',
   },
   {
-    id: 'params',
-    title: 'Dynamic segments',
-    text: 'A path segment that starts with a colon, such as :userId, is dynamic. The matched value is available through the useParams hook.',
+    id: 'testing',
+    title: 'Testing and quality',
+    text: 'He keeps code safe to change with tests: Vitest, React Testing Library, Playwright and integration tests, in a codebase with more than 130 test files, plus SonarQube to watch complexity.',
   },
   {
-    id: 'error',
-    title: 'Error boundaries',
-    text: 'Each route can define an error boundary. It catches errors thrown while loading data, handling an action or rendering, and shows a fallback instead of breaking the whole page.',
+    id: 'ai',
+    title: 'AI in daily work',
+    text: 'He uses AI coding agents every day. He built Claude Code skills and workflows that take a task to a pull request with human review, and an MCP server that reviews code against the team standards. His team delivered about 700 percent more work with its AI pipeline.',
   },
   {
-    id: 'navigation',
-    title: 'Pending UI',
-    text: 'The useNavigation hook reports whether the router is idle, loading or submitting. Use it to show a spinner or to dim the page while a navigation is in progress.',
+    id: 'legacy',
+    title: 'Where he started',
+    text: 'His first job, in 2019 at MB Labs, was an Angular 8 and TypeScript front end on a .NET back end. Later he rewrote a legacy Java and JavaFX acoustic data system in React.',
   },
   {
-    id: 'navigate',
-    title: 'Imperative navigation',
-    text: 'The useNavigate hook returns a function that changes the location from code, for example after a timer or an event handler.',
+    id: 'projects',
+    title: 'Side projects',
+    text: 'On his own time he built B3 Stock Analysis, which analyses Brazilian stocks with Next.js, Flask and the Claude API, an invoice bot for Telegram, and a CLI that writes Storybook stories with a local LLM.',
   },
   {
-    id: 'router',
-    title: 'Data router',
-    text: 'The createBrowserRouter function builds a router object from a list of routes. Creating the router this way enables loaders, actions and the other data APIs.',
+    id: 'simracing',
+    title: 'Sim racing',
+    text: 'Outside work he races in simulators. The hobby led to BR Setups, a Next.js platform where sim racers share car setups.',
   },
   {
-    id: 'lazy',
-    title: 'Lazy routes',
-    text: 'A route can load its module on demand, so code for rarely visited pages stays out of the first download. This is code splitting at the route level.',
+    id: 'games',
+    title: 'Video games',
+    text: 'He plays video games in his free time outside work, GTA 6 among them.',
   },
   {
-    id: 'framework',
-    title: 'Framework mode',
-    text: 'Version 7 can also be used as a framework, with a Vite plugin, server rendering and automatically generated types for route modules.',
+    id: 'movies',
+    title: 'Movies',
+    text: 'He likes movies, especially the Marvel films and Interstellar.',
+  },
+  {
+    id: 'contact',
+    title: 'Open to work',
+    text: 'He is looking for a senior front-end or full-stack role, remote, on a team that values technical quality. Email: lopesandrey199@gmail.com.',
+  },
+  {
+    id: 'education',
+    title: 'Education',
+    text: 'He studied Systems Analysis and Development at UNINTER from 2018 to 2020, after a technical course in information technology at Etec.',
   },
 ]

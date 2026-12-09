@@ -11,10 +11,10 @@ describe('Labs', () => {
   it('offers three labs, shows one at a time and switches on click', () => {
     render(<Labs locale="en" />)
     expect(screen.getAllByRole('button', { pressed: false }).length).toBe(2)
-    expect(screen.getByRole('heading', { name: 'RAG: retrieve before you answer' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'RAG: ask about me' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /MCP server/ }))
-    expect(screen.getByRole('heading', { name: 'MCP: let any assistant use the data' })).toBeTruthy()
-    expect(screen.queryByRole('heading', { name: 'RAG: retrieve before you answer' })).toBeNull()
+    expect(screen.getByRole('heading', { name: 'MCP: let any assistant read about me' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'RAG: ask about me' })).toBeNull()
   })
 
   it('keeps the fine-tuning preview with placeholder numbers off the page', () => {
@@ -35,7 +35,7 @@ describe('Labs', () => {
 describe('RagDemo', () => {
   it('shows ranked notes and the assembled prompt for an example question', () => {
     render(<RagDemo locale="en" />)
-    fireEvent.click(screen.getByRole('button', { name: 'How do I load data before a page renders?' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Has he built charts or data visualization?' }))
     expect(screen.getByText('Top matches')).toBeTruthy()
     expect(screen.getAllByText(/^similarity \d\.\d\d$/).length).toBeGreaterThan(0)
     expect(screen.getByText('Show the prompt a language model would receive')).toBeTruthy()
@@ -43,21 +43,21 @@ describe('RagDemo', () => {
 
   it('explains when nothing matches', () => {
     render(<RagDemo locale="en" />)
-    fireEvent.change(screen.getByLabelText('Ask about React Router'), { target: { value: 'zzzz qqqq' } })
+    fireEvent.change(screen.getByLabelText('Ask about Andrey'), { target: { value: 'zzzz qqqq' } })
     expect(screen.getByText(/No note shares a meaningful word/)).toBeTruthy()
   })
 
   it('renders hostile input as text and caps its length', () => {
     const { container } = render(<RagDemo locale="en" />)
-    const input = screen.getByLabelText('Ask about React Router') as HTMLInputElement
-    fireEvent.change(input, { target: { value: '<img src=x onerror=alert(1)> route' } })
+    const input = screen.getByLabelText('Ask about Andrey') as HTMLInputElement
+    fireEvent.change(input, { target: { value: '<img src=x onerror=alert(1)> react' } })
     expect(container.querySelector('img')).toBeNull()
     expect(input.maxLength).toBe(200)
   })
 
   it('has no accessibility violations with results shown', async () => {
     const { container } = render(<RagDemo locale="pt" />)
-    fireEvent.click(screen.getByRole('button', { name: 'How do I handle errors in a route?' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Which AI tools does he use?' }))
     await expectNoAxeViolations(container)
   })
 })
@@ -66,17 +66,17 @@ describe('GraphDemo', () => {
   it('shows connections and notes for the selected concept, and clears on a second click', () => {
     render(<GraphDemo locale="en" />)
     const picker = screen.getByRole('group', { name: 'Pick a concept' })
-    fireEvent.click(within(picker).getByRole('button', { name: 'Action' }))
+    fireEvent.click(within(picker).getByRole('button', { name: 'Sim racing' }))
     expect(screen.getByText('Connections')).toBeTruthy()
     expect(screen.getByText('Notes that mention it')).toBeTruthy()
-    expect(screen.getAllByText('Form').length).toBeGreaterThan(0)
-    fireEvent.click(within(picker).getByRole('button', { name: 'Action' }))
+    expect(screen.getAllByText('BR Setups').length).toBeGreaterThan(0)
+    fireEvent.click(within(picker).getByRole('button', { name: 'Sim racing' }))
     expect(screen.getByText('Select a concept to see its connections.')).toBeTruthy()
   })
 
   it('has no accessibility violations with a concept selected', async () => {
     const { container } = render(<GraphDemo locale="en" />)
-    fireEvent.click(screen.getByRole('button', { name: 'Route' }))
+    fireEvent.click(screen.getByRole('button', { name: 'React' }))
     await expectNoAxeViolations(container)
   })
 })
@@ -86,7 +86,7 @@ describe('McpDemo', () => {
     render(<McpDemo locale="en" />)
     fireEvent.click(screen.getByRole('button', { name: 'search_notes' }))
     fireEvent.click(screen.getByRole('button', { name: 'Send request' }))
-    expect(screen.getByText(/\\"id\\": \\"error\\"/)).toBeTruthy()
+    expect(screen.getByText(/\\"id\\": \\"gantt\\"/)).toBeTruthy()
   })
 
   it('reports a parse error for invalid JSON instead of throwing', () => {

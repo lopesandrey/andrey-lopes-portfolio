@@ -5,6 +5,11 @@ import { EDGES, layout, neighborsOf, NODES } from '../demo/graph'
 
 const WIDTH = 640
 const HEIGHT = 400
+// The picker lists Andrey first, then the rest alphabetically. NODES order
+// only seeds the layout.
+const PICKER_NODES = [...NODES].sort((a, b) =>
+  a.id === 'andrey' ? -1 : b.id === 'andrey' ? 1 : a.label.localeCompare(b.label),
+)
 
 export function GraphDemo({ locale }: { locale: Locale }) {
   const t = makeTranslator(locale)
@@ -81,7 +86,7 @@ export function GraphDemo({ locale }: { locale: Locale }) {
             })}
           </svg>
           <div className="examples" role="group" aria-label={t('graph.pick')}>
-            {NODES.map((node) => (
+            {PICKER_NODES.map((node) => (
               <button
                 key={node.id}
                 type="button"

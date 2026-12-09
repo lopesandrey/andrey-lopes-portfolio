@@ -13,10 +13,12 @@ describe('tokenize', () => {
 
 describe('search', () => {
   it.each([
-    ['How do I load data before a page renders?', 'loader'],
-    ['What runs again after an action finishes?', 'revalidation'],
-    ['How do I show a loading spinner?', 'navigation'],
-    ['How do I handle errors in a route?', 'error'],
+    ['Has he built charts or data visualization?', 'gantt'],
+    ['Which AI tools does he use?', 'ai'],
+    ['What does he do outside work?', 'games'],
+    ['What movies does he like?', 'movies'],
+    ['Did he cut page load time?', 'performance'],
+    ['Where is he based?', 'profile'],
   ])('ranks the expected note in the top 3 for "%s"', (query, expected) => {
     expect(top(query)).toContain(expected)
   })

@@ -4,10 +4,10 @@ import { NOTES } from '../demo/corpus'
 import { buildIndex, search } from '../demo/search'
 
 const EXAMPLES: readonly string[] = [
-  'How do I load data before a page renders?',
-  'What runs again after an action finishes?',
-  'How do I show a loading spinner?',
-  'How do I handle errors in a route?',
+  'Has he built charts or data visualization?',
+  'Which AI tools does he use?',
+  'What does he do outside work?',
+  'What movies does he like?',
 ]
 
 const MAX_QUERY_LENGTH = 200

@@ -26,13 +26,13 @@ export const pt: Record<MessageKey, string> = {
   'lenses.title':
     'Laboratório',
   'lenses.intro':
-    'Demos pequenas de técnicas de IA sobre 14 notas da documentação do React Router. Rodam no seu navegador.',
+    'Demos pequenas de técnicas de IA sobre 16 notas curtas a meu respeito: meu trabalho e o que faço fora dele. Rodam no seu navegador.',
   'lens.rag.name': 'RAG',
   'lens.rag.desc':
-    'Encontra os trechos mais relevantes para uma pergunta e entrega a um modelo de linguagem como contexto.',
+    'Encontra as notas mais relevantes para uma pergunta e as entrega a um modelo de linguagem como contexto.',
   'lens.graph.name': 'GraphRAG',
   'lens.graph.desc':
-    'Transforma os dados em entidades e relações, para que as respostas sigam conexões e não só palavras parecidas.',
+    'Transforma as notas em entidades e relações, para que as respostas sigam as ligações entre elas.',
   'lens.mcp.name': 'Servidor MCP',
   'lens.mcp.desc':
     'Expõe os mesmos dados como ferramentas que um assistente com suporte a MCP pode chamar. Somente leitura; por enquanto roda no navegador.',
@@ -42,11 +42,14 @@ export const pt: Record<MessageKey, string> = {
   'status.live': 'Funciona no seu navegador agora',
   'status.next': 'Planejado para a próxima etapa',
   'explain.title': 'O que você está vendo',
-  'rag.title': 'RAG: buscar antes de responder',
+  'rag.title':
+    'RAG: pergunte sobre mim',
   'rag.explain':
-    'A sua pergunta vira números e é comparada com 14 notas curtas sobre o React Router. As notas mais próximas aparecem ordenadas abaixo. Em um sistema RAG completo, as melhores notas são coladas no prompt de um modelo de linguagem, que responde usando-as. Esta demo roda inteira no seu navegador com pontuação clássica por palavras (TF-IDF), que não reconhece sinônimos; a próxima versão troca isso por embeddings neurais.',
-  'rag.label': 'Pergunte sobre o React Router',
-  'rag.placeholder': 'Por exemplo: how do I load data before a page renders?',
+    'Sua pergunta vira números e é comparada com 16 notas curtas sobre minha carreira e meus interesses. As notas mais próximas aparecem abaixo, em ordem. Num sistema RAG completo, as melhores notas entram no prompt de um modelo de linguagem, que responde usando só elas. Esta demo roda inteira no seu navegador com pontuação clássica por palavras (TF-IDF), que não reconhece sinônimos; a próxima versão usa embeddings neurais.',
+  'rag.label':
+    'Pergunte sobre o Andrey',
+  'rag.placeholder':
+    'Por exemplo: has he built charts?',
   'rag.examples': 'Experimente:',
   'rag.corpusNote': 'As notas estão em inglês, então as perguntas funcionam melhor em inglês.',
   'rag.results': 'Melhores resultados',
@@ -58,29 +61,42 @@ export const pt: Record<MessageKey, string> = {
   'rag.promptIntro': 'Responda à pergunta usando apenas estas notas.',
   'graph.title': 'GraphRAG: seguir as conexões',
   'graph.explain':
-    'As mesmas notas, lidas como um grafo. Os conceitos são nós e as relações são ligações. Escolha um conceito para ver com o que ele se conecta e quais notas o mencionam. Um grafo responde perguntas como "o que é afetado quando isto muda?" seguindo as ligações, algo que a busca por similaridade sozinha não faz. Este grafo foi montado à mão a partir das 14 notas; a próxima versão é extraída automaticamente por um modelo de linguagem.',
+    'As mesmas notas, lidas como um grafo: pessoas, projetos, ferramentas e interesses são nós, e as relações são ligações. Escolha um conceito para ver com o que ele se conecta e quais notas o mencionam. Um grafo responde a uma pergunta como "como um hobby virou projeto?" percorrendo as ligações, coisa que a busca por similaridade sozinha não faz. Este grafo foi montado à mão a partir das notas; a próxima versão é extraída por um modelo de linguagem.',
   'graph.pick': 'Escolha um conceito',
-  'graph.svgLabel': 'Diagrama dos conceitos do React Router e de como eles se relacionam',
+  'graph.svgLabel':
+    'Diagrama do trabalho e dos interesses do Andrey e de como se relacionam',
+  'rel.workedAt':
+    'trabalhou na',
+  'rel.buildsWith':
+    'desenvolve com',
+  'rel.uses':
+    'usa',
+  'rel.enjoys':
+    'curte',
+  'rel.hadProject':
+    'teve o projeto',
+  'rel.needed':
+    'precisou de um',
+  'rel.adopted':
+    'adotou',
+  'rel.connectsTo':
+    'se conecta a',
+  'rel.ledTo':
+    'virou',
+  'rel.builtWith':
+    'é feito com',
+  'rel.includes':
+    'inclui',
   'graph.relations': 'Conexões',
   'graph.notes': 'Notas que o mencionam',
   'graph.hint': 'Selecione um conceito para ver as conexões.',
-  'rel.defines': 'define',
-  'rel.runs': 'executa',
-  'rel.renders': 'renderiza',
-  'rel.exposes': 'expõe',
-  'rel.guardedBy': 'é protegida por',
-  'rel.loadsVia': 'pode carregar via',
-  'rel.submitsTo': 'envia para',
-  'rel.triggers': 'dispara',
-  'rel.reruns': 'reexecuta',
-  'rel.navigatesTo': 'navega para',
-  'rel.tracks': 'acompanha',
   'footer.note':
     'Andrey Lopes, 2026.',
   'theme.dark': 'Modo escuro',
-  'mcp.title': 'MCP: deixe qualquer assistente usar os dados',
+  'mcp.title':
+    'MCP: deixe qualquer assistente ler sobre mim',
   'mcp.explain':
-    'MCP (Model Context Protocol) é um padrão para um assistente de IA chamar ferramentas. Este é um handler MCP de verdade, somente leitura, com três ferramentas sobre as mesmas notas e o mesmo grafo. Escolha uma requisição, edite se quiser e envie: você vê o JSON exato que um assistente enviaria e receberia. Por enquanto roda no seu navegador; o plano é servir o mesmo handler como um servidor remoto público, com limite de uso.',
+    'MCP (Model Context Protocol) é um padrão para um assistente de IA chamar ferramentas. Este é um handler MCP real, somente leitura, com três ferramentas sobre as mesmas notas e o mesmo grafo. Escolha uma requisição, edite se quiser e envie: você vê exatamente o JSON que um assistente enviaria e receberia. Por enquanto roda no seu navegador.',
   'mcp.templates': 'Exemplos de requisição',
   'mcp.request': 'Requisição (JSON-RPC)',
   'mcp.send': 'Enviar requisição',

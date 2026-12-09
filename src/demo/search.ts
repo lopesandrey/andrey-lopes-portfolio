@@ -17,6 +17,7 @@ const STOP_WORDS = new Set([
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'can', 'do', 'does', 'for', 'from', 'how',
   'i', 'in', 'is', 'it', 'its', 'of', 'on', 'or', 'so', 'such', 'that', 'the', 'their', 'then',
   'there', 'this', 'to', 'use', 'what', 'when', 'where', 'which', 'with', 'without',
+  'he', 'him', 'his', 'has', 'have', 'had', 'did', 'was', 'were', 'any', 'about', 'who', 'does', 'me', 'my', 'you', 'your', 'ever',
 ])
 
 function stem(word: string): string {

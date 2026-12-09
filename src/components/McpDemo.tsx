@@ -13,12 +13,12 @@ const TEMPLATES: readonly { label: string; body: object }[] = [
       jsonrpc: '2.0',
       id: 3,
       method: 'tools/call',
-      params: { name: 'search_notes', arguments: { query: 'error boundary', limit: 2 } },
+      params: { name: 'search_notes', arguments: { query: 'Gantt chart', limit: 2 } },
     },
   },
   {
     label: 'get_note',
-    body: { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'get_note', arguments: { id: 'loader' } } },
+    body: { jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'get_note', arguments: { id: 'simracing' } } },
   },
   {
     label: 'get_neighbors',
@@ -26,7 +26,7 @@ const TEMPLATES: readonly { label: string; body: object }[] = [
       jsonrpc: '2.0',
       id: 5,
       method: 'tools/call',
-      params: { name: 'get_neighbors', arguments: { concept: 'Action' } },
+      params: { name: 'get_neighbors', arguments: { concept: 'Movies' } },
     },
   },
 ]

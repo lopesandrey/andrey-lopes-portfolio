@@ -19,7 +19,7 @@ export interface JsonRpcResponse {
 export const TOOLS = [
   {
     name: 'search_notes',
-    description: 'Rank the React Router notes by similarity to a question.',
+    description: 'Rank the notes about Andrey by similarity to a question.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -117,7 +117,7 @@ export function handleRequest(request: unknown): JsonRpcResponse {
         result: {
           protocolVersion: PROTOCOL_VERSION,
           capabilities: { tools: {} },
-          serverInfo: { name: 'react-router-notes', version: '0.1.0' },
+          serverInfo: { name: 'andrey-notes', version: '0.1.0' },
         },
       }
     case 'tools/list':

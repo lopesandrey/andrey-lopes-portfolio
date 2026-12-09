@@ -17,12 +17,12 @@ describe('mcp handler', () => {
   })
 
   it('searches, fetches a note and walks the graph', () => {
-    const found = call('search_notes', { query: 'error boundary', limit: 2 }).result as {
+    const found = call('search_notes', { query: 'Gantt chart', limit: 2 }).result as {
       content: { text: string }[]
     }
-    expect(JSON.parse(found.content[0]!.text)[0].id).toBe('error')
-    expect(JSON.stringify(call('get_note', { id: 'loader' }).result)).toContain('useLoaderData')
-    expect(JSON.stringify(call('get_neighbors', { concept: 'Action' }).result)).toContain('Revalidation')
+    expect(JSON.parse(found.content[0]!.text)[0].id).toBe('gantt')
+    expect(JSON.stringify(call('get_note', { id: 'simracing' }).result)).toContain('BR Setups')
+    expect(JSON.stringify(call('get_neighbors', { concept: 'Movies' }).result)).toContain('Interstellar')
   })
 
   it('rejects malformed requests and bad arguments without throwing', () => {

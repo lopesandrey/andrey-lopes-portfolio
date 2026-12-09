@@ -1,15 +1,15 @@
 export type Relation =
-  | 'defines'
-  | 'runs'
-  | 'renders'
-  | 'exposes'
-  | 'guardedBy'
-  | 'loadsVia'
-  | 'submitsTo'
-  | 'triggers'
-  | 'reruns'
-  | 'navigatesTo'
-  | 'tracks'
+  | 'workedAt'
+  | 'buildsWith'
+  | 'uses'
+  | 'enjoys'
+  | 'hadProject'
+  | 'needed'
+  | 'adopted'
+  | 'connectsTo'
+  | 'ledTo'
+  | 'builtWith'
+  | 'includes'
 
 export interface GraphNode {
   id: string
@@ -24,36 +24,44 @@ export interface GraphEdge {
   relation: Relation
 }
 
-// Hand-built from the notes in corpus.ts. A later phase replaces this with
+// Hand-built from the notes in corpus.ts. Node order seeds the layout and was
+// picked so that no two labels overlap and no links cross. A later phase replaces this with
 // entities and relations extracted by a language model.
 export const NODES: readonly GraphNode[] = [
-  { id: 'router', label: 'Router', notes: ['router', 'framework'] },
-  { id: 'route', label: 'Route', notes: ['route', 'router'] },
-  { id: 'loader', label: 'Loader', notes: ['loader', 'revalidation'] },
-  { id: 'action', label: 'Action', notes: ['action', 'form', 'revalidation'] },
-  { id: 'form', label: 'Form', notes: ['form'] },
-  { id: 'link', label: 'Link', notes: ['link'] },
-  { id: 'outlet', label: 'Outlet', notes: ['outlet', 'route'] },
-  { id: 'params', label: 'Params', notes: ['params'] },
-  { id: 'revalidation', label: 'Revalidation', notes: ['revalidation'] },
-  { id: 'error', label: 'ErrorBoundary', notes: ['error'] },
-  { id: 'navigation', label: 'Navigation', notes: ['navigation', 'navigate'] },
-  { id: 'lazy', label: 'Lazy route', notes: ['lazy'] },
+  { id: 'marvel', label: 'Marvel', notes: ['movies'] },
+  { id: 'gantt', label: 'Gantt chart', notes: ['gantt'] },
+  { id: 'react', label: 'React', notes: ['profile', 'architecture', 'legacy'] },
+  { id: 'mcp', label: 'MCP', notes: ['ai'] },
+  { id: 'games', label: 'Video games', notes: ['games'] },
+  { id: 'budgeting', label: 'Budgeting system', notes: ['gantt', 'performance'] },
+  { id: 'interstellar', label: 'Interstellar', notes: ['movies'] },
+  { id: 'supplier', label: 'Supplier platform', notes: ['supplier', 'ai'] },
+  { id: 'claude', label: 'Claude Code', notes: ['ai'] },
+  { id: 'andrey', label: 'Andrey', notes: ['profile', 'contact', 'education'] },
+  { id: 'simracing', label: 'Sim racing', notes: ['simracing'] },
+  { id: 'brsetups', label: 'BR Setups', notes: ['simracing', 'projects'] },
+  { id: 'movies', label: 'Movies', notes: ['movies'] },
+  { id: 'gta6', label: 'GTA 6', notes: ['games'] },
+  { id: 'venturus', label: 'Venturus', notes: ['venturus'] },
 ]
 
 export const EDGES: readonly GraphEdge[] = [
-  { from: 'router', to: 'route', relation: 'defines' },
-  { from: 'route', to: 'loader', relation: 'runs' },
-  { from: 'route', to: 'action', relation: 'runs' },
-  { from: 'route', to: 'outlet', relation: 'renders' },
-  { from: 'route', to: 'params', relation: 'exposes' },
-  { from: 'route', to: 'error', relation: 'guardedBy' },
-  { from: 'route', to: 'lazy', relation: 'loadsVia' },
-  { from: 'form', to: 'action', relation: 'submitsTo' },
-  { from: 'action', to: 'revalidation', relation: 'triggers' },
-  { from: 'revalidation', to: 'loader', relation: 'reruns' },
-  { from: 'link', to: 'route', relation: 'navigatesTo' },
-  { from: 'navigation', to: 'loader', relation: 'tracks' },
+  { from: 'andrey', to: 'venturus', relation: 'workedAt' },
+  { from: 'andrey', to: 'react', relation: 'buildsWith' },
+  { from: 'andrey', to: 'claude', relation: 'uses' },
+  { from: 'andrey', to: 'simracing', relation: 'enjoys' },
+  { from: 'andrey', to: 'games', relation: 'enjoys' },
+  { from: 'andrey', to: 'movies', relation: 'enjoys' },
+  { from: 'venturus', to: 'budgeting', relation: 'hadProject' },
+  { from: 'venturus', to: 'supplier', relation: 'hadProject' },
+  { from: 'budgeting', to: 'gantt', relation: 'needed' },
+  { from: 'supplier', to: 'claude', relation: 'adopted' },
+  { from: 'claude', to: 'mcp', relation: 'connectsTo' },
+  { from: 'simracing', to: 'brsetups', relation: 'ledTo' },
+  { from: 'brsetups', to: 'react', relation: 'builtWith' },
+  { from: 'games', to: 'gta6', relation: 'includes' },
+  { from: 'movies', to: 'interstellar', relation: 'includes' },
+  { from: 'movies', to: 'marvel', relation: 'includes' },
 ]
 
 export interface Point {
