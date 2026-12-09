@@ -1,7 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import html from '../../index.html?raw'
-import { describeAdaptations } from '../signals/deriveSignals'
 import type { VisitorSignals } from '../signals/types'
 import { expectNoAxeViolations } from '../test/axe'
 import { Intro } from './Intro'
@@ -9,14 +8,9 @@ import { Intro } from './Intro'
 function makeSignals(overrides: Partial<VisitorSignals> = {}): VisitorSignals {
   return {
     locale: 'en',
-    timeZone: 'UTC',
-    dayPart: 'morning',
-    deviceClass: 'desktop',
     theme: 'light',
     reducedMotion: false,
-    referrerHost: null,
     forCompany: null,
-    tier: 'full',
     ...overrides,
   }
 }
@@ -41,38 +35,10 @@ describe('Intro', () => {
     expect(container.textContent).toContain(hostile)
   })
 
-  it('renders a hostile referrer host as literal text, not markup', () => {
-    const hostile = '<img src=x onerror=alert(1)>'
-    const { container } = render(
-      <Intro signals={makeSignals({ referrerHost: hostile })} locale="en" onLocaleChange={vi.fn()} />,
-    )
-    expect(container.querySelector('img[src="x"], [onerror]')).toBeNull()
-    expect(container.textContent).toContain(hostile)
-  })
-
-  it('shows the name, the role and the privacy line', () => {
+  it('shows the name and the role', () => {
     render(<Intro signals={makeSignals()} locale="en" onLocaleChange={vi.fn()} />)
     expect(screen.getByRole('heading', { level: 1, name: 'Andrey Lopes' })).toBeTruthy()
     expect(screen.getByText(/Front-end engineer with 7 years/)).toBeTruthy()
-    expect(screen.getByText('These signals are read in your browser. Only the questions you type in the assistant are sent to a server.')).toBeTruthy()
-  })
-
-  it('renders one caption per adaptation', () => {
-    const signals = makeSignals({
-      forCompany: 'Acme',
-      referrerHost: 'example.com',
-      reducedMotion: true,
-      tier: 'poster',
-    })
-    render(<Intro signals={signals} locale="en" onLocaleChange={vi.fn()} />)
-    const region = screen.getByRole('region', { name: 'What your browser told me' })
-    expect(within(region).getAllByRole('listitem')).toHaveLength(describeAdaptations(signals).length)
-    expect(within(region).getByText(/arrived from example\.com/)).toBeTruthy()
-  })
-
-  it('renders captions in the chosen locale', () => {
-    render(<Intro signals={makeSignals()} locale="pt" onLocaleChange={vi.fn()} />)
-    expect(screen.getByRole('region', { name: 'O que o seu navegador me contou' })).toBeTruthy()
   })
 
   it('marks the active language and reports a change', () => {
@@ -122,8 +88,7 @@ describe('Intro', () => {
       ['pt without a company', makeSignals({ locale: 'pt' }), 'pt'],
       ['en with a company', makeSignals({ forCompany: 'Acme' }), 'en'],
       ['pt with a company', makeSignals({ locale: 'pt', forCompany: 'Acme' }), 'pt'],
-      ['en with a referrer host', makeSignals({ referrerHost: 'example.com' }), 'en'],
-      ['en with reduced motion', makeSignals({ reducedMotion: true, tier: 'poster' }), 'en'],
+      ['en with reduced motion', makeSignals({ reducedMotion: true }), 'en'],
     ]
     it.each(cases)('has no axe violations: %s', async (_name, signals, locale) => {
       const { container } = render(

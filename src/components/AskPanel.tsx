@@ -116,6 +116,8 @@ export function AskPanel({ locale, onAnswer }: AskPanelProps) {
         ))}
       </div>
 
+      <p className="ask-privacy">{t('ask.privacy')}</p>
+
       <div className="ask-result" aria-live="polite" aria-busy={state.kind === 'loading'}>
         {state.kind === 'loading' ? (
           <AskLoader

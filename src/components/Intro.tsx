@@ -2,7 +2,6 @@ import { RESUME } from '../lib/resume'
 import { useId, type ReactNode } from 'react'
 import { translate, type Locale, type MessageKey } from '../i18n'
 import type { AskAnswer } from '../shared/ask'
-import { describeAdaptations } from '../signals/deriveSignals'
 import { AskPanel } from './AskPanel'
 import type { VisitorSignals } from '../signals/types'
 
@@ -45,7 +44,6 @@ interface IntroProps {
 // never be interpreted as markup.
 export function Intro({ signals, locale, onLocaleChange, controls, onAnswer = () => {} }: IntroProps) {
   const titleId = useId()
-  const captionsId = useId()
   const glanceId = useId()
   const t = (key: Parameters<typeof translate>[1], params?: Record<string, string>) =>
     translate(locale, key, params)
@@ -144,20 +142,6 @@ export function Intro({ signals, locale, onLocaleChange, controls, onAnswer = ()
           </aside>
         </div>
         <AskPanel locale={locale} onAnswer={onAnswer} />
-        <details className="adapt">
-          <summary>{t('intro.adaptSummary')}</summary>
-          <section className="captions" aria-labelledby={captionsId}>
-            <h2 id={captionsId} className="captions-title">
-              {t('intro.captionsTitle')}
-            </h2>
-            <ul className="captions-list">
-              {describeAdaptations(signals).map((adaptation) => (
-                <li key={adaptation.id}>{t(`adapt.${adaptation.id}`, adaptation.params)}</li>
-              ))}
-            </ul>
-            <p className="intro-privacy">{t('intro.privacy')}</p>
-          </section>
-        </details>
       </section>
     </>
   )

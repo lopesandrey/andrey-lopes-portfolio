@@ -8,21 +8,9 @@ export const pt: Record<MessageKey, string> = {
     'Olá, {company}.',
   'intro.role':
     'Engenheiro front-end com 7 anos de experiência em React e TypeScript, construindo interfaces complexas.',
-  'intro.privacy': 'Esses sinais são lidos no seu navegador. Só as perguntas que você digita no assistente são enviadas a um servidor.',
-  'intro.captionsTitle': 'O que o seu navegador me contou',
   'lang.toggleLabel': 'Idioma',
   'lang.en': 'English',
   'lang.pt': 'Português',
-  'adapt.locale':
-    'Escolhi o idioma a partir da lista de idiomas do seu navegador, com inglês como padrão.',
-  'adapt.theme':
-    'Defini o tema {theme} a partir da preferência de esquema de cores do seu navegador, claro, a menos que ele peça escuro. O botão acima sobrescreve essa escolha.',
-  'adapt.tier':
-    'Classifiquei seu dispositivo como {tier} pelo tamanho da tela, tipo de entrada e dicas do aparelho.',
-  'adapt.motion': 'Reduzi as animações porque o seu navegador pediu menos movimento.',
-  'adapt.greeting': 'Cumprimentei {company} pelo nome porque o link que você seguiu incluía isso.',
-  'adapt.referrer':
-    'Percebi que você chegou de {host}, o site que o seu navegador disse ter apontado para cá.',
   'hero.cta': 'Ver meus trabalhos',
   'resume.download': 'Baixar currículo (PDF)',
   'graph.title':
@@ -174,8 +162,6 @@ export const pt: Record<MessageKey, string> = {
     'Situação',
   'glance.statusValue':
     'Aberto a vagas sênior de front-end e full-stack',
-  'intro.adaptSummary':
-    'Como esta página se adaptou ao seu navegador',
   'projects.title':
     'Projetos pessoais',
   'projects.lead':
@@ -224,6 +210,8 @@ export const pt: Record<MessageKey, string> = {
     'Como ele usa IA no trabalho?',
   'ask.suggest4':
     'Como um hobby virou projeto?',
+  'ask.privacy':
+    'Só as perguntas feitas aqui saem do seu navegador, e vão para o Claude por um servidor. O site não as guarda.',
   'ask.loading':
     'O Claude está buscando a resposta.',
   'ask.reading':

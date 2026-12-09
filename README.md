@@ -4,30 +4,11 @@ Andrey Lopes's portfolio, in English and Portuguese, built with React, TypeScrip
 
 - A question field answered by Claude from a set of notes about me, with citations and the tool steps shown while it works
 - A knowledge graph of companies, projects, technologies and hobbies, drawn with three.js and with an SVG fallback
-- An intro that adapts to the visitor's browser
+- An optional greeting for a company, from a `?for=` link
 
 ## Privacy
 
-The page reads these browser values, all in the browser:
-
-- preferred languages (`navigator.languages`)
-- time zone and local time
-- viewport width
-- pointer type (coarse or fine)
-- color scheme preference and reduced-motion preference
-- the Save-Data preference (`navigator.connection.saveData`)
-- approximate device memory (`navigator.deviceMemory`) and CPU core count
-  (`navigator.hardwareConcurrency`)
-- the referrer, of which only the host is kept (a same-origin referrer is
-  dropped)
-- the `for` query parameter, the only query parameter read (for the optional
-  greeting)
-
-The Save-Data preference, device memory and CPU core count are used only to
-choose a rendering tier (full, lite or poster) that is described in a caption. The other values
-choose the language and theme, and appear in captions; the viewport width and
-pointer type feed the tier and the device class; the time zone and local time
-are derived but not displayed.
+The page reads four things from the browser, and only in the browser: the preferred language and the color scheme, which pick the first language and theme; the reduced-motion preference, which turns animation off; and the `for` query parameter, which adds an optional greeting with a company name.
 
 Those values stay in the browser. The one thing the page sends is a question typed or picked in the assistant, with the current language, to `/api/ask`, which forwards the question to the Claude API. The function logs token counts and error status, never the question. The rate limiter keeps the client IP in memory. The page sets no cookies, runs no analytics and uses no storage.
 

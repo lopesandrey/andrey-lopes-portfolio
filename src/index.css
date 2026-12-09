@@ -303,12 +303,6 @@ summary:focus-visible {
   font-weight: 600;
 }
 
-.intro-privacy {
-  margin: 0 0 1.75rem;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
 .hero-actions,
 .contact-links {
   display: flex;
@@ -392,49 +386,6 @@ summary:focus-visible {
 .glance-list dd {
   margin: 0;
   font-weight: 500;
-}
-
-/* ---------- how the page adapted (collapsed by default) ---------- */
-.adapt {
-  margin-top: 2rem;
-  border-top: 1px solid var(--border);
-  padding-top: 0.75rem;
-  font-size: 0.9rem;
-}
-
-.adapt summary {
-  width: fit-content;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.adapt summary:hover {
-  color: var(--fg);
-}
-
-.captions {
-  max-width: 46rem;
-  margin-top: 0.75rem;
-}
-
-.captions-title {
-  margin: 0 0 0.5rem;
-  font-size: 0.9rem;
-}
-
-.captions-list {
-  margin: 0;
-  padding-left: 1.1rem;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.captions-list li + li {
-  margin-top: 0.3rem;
-}
-
-.captions .intro-privacy {
-  margin: 0.75rem 0 0;
 }
 
 /* ---------- career gantt chart ---------- */
@@ -838,6 +789,12 @@ summary:focus-visible {
   .ask-form {
     flex-direction: column;
   }
+}
+
+.ask-privacy {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .ask-result:empty {

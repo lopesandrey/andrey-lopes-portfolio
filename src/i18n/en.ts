@@ -4,19 +4,9 @@ export const en = {
     'Hello, {company}.',
   'intro.role':
     'Front-end engineer with 7 years of experience in React and TypeScript, building complex interfaces.',
-  'intro.privacy': 'These signals are read in your browser. Only the questions you type in the assistant are sent to a server.',
-  'intro.captionsTitle': 'What your browser told me',
   'lang.toggleLabel': 'Language',
   'lang.en': 'English',
   'lang.pt': 'Português',
-  'adapt.locale': "I picked the language from your browser's language list, defaulting to English.",
-  'adapt.theme':
-    "I set the {theme} theme from your browser's color-scheme preference, light unless it asks for dark. The button above overrides it.",
-  'adapt.tier':
-    'I rated your device {tier} from its screen size, input type and device hints.',
-  'adapt.motion': 'I turned the animation down because your browser asked for reduced motion.',
-  'adapt.greeting': 'I greeted {company} by name because the link you followed included it.',
-  'adapt.referrer': 'I noticed you arrived from {host}, the site your browser said linked here.',
   'hero.cta': 'See my work',
   'resume.download': 'Download résumé (PDF)',
   'graph.title':
@@ -166,8 +156,6 @@ export const en = {
     'Status',
   'glance.statusValue':
     'Open to senior front-end and full-stack roles',
-  'intro.adaptSummary':
-    'How this page adapted to your browser',
   'projects.title':
     'Personal projects',
   'projects.lead':
@@ -218,6 +206,8 @@ export const en = {
     'How does he use AI at work?',
   'ask.suggest4':
     'How did a hobby turn into a project?',
+  'ask.privacy':
+    'Only the questions you ask here leave your browser, and they go to Claude through a server. The site does not save them.',
   'ask.loading':
     'Claude is looking for the answer.',
   'ask.reading':
