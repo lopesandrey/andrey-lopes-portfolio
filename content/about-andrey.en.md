@@ -129,8 +129,7 @@ SonarQube flagged.
 ## AI in his daily work {#ai}
 
 He uses AI coding agents every day, mainly Claude Code. On the supplier platform the team built
-an AI pipeline that goes from task analysis to review and build, and delivered about 700 percent
-more than the year before. His part was the Claude Code skills and workflows.
+an AI pipeline that goes from task analysis to review and build. His part was the Claude Code skills and workflows.
 
 ## An MCP server for code review {#mcp}
 

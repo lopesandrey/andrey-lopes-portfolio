@@ -108,7 +108,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "ai",
       "title": "AI in his daily work",
-      "text": "He uses AI coding agents every day, mainly Claude Code. On the supplier platform the team built an AI pipeline that goes from task analysis to review and build, and delivered about 700 percent more than the year before. His part was the Claude Code skills and workflows."
+      "text": "He uses AI coding agents every day, mainly Claude Code. On the supplier platform the team built an AI pipeline that goes from task analysis to review and build. His part was the Claude Code skills and workflows."
     },
     {
       "id": "mcp",
@@ -295,7 +295,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "ai",
       "title": "IA no dia a dia",
-      "text": "Ele usa agentes de IA para programar todos os dias, principalmente o Claude Code. Na plataforma de fornecedores o time montou um pipeline com IA que vai da análise da tarefa à revisão e ao build, e entregou cerca de 700% a mais que no ano anterior. A parte dele foram as skills e os fluxos do Claude Code."
+      "text": "Ele usa agentes de IA para programar todos os dias, principalmente o Claude Code. Na plataforma de fornecedores o time montou um pipeline com IA que vai da análise da tarefa à revisão e ao build. A parte dele foram as skills e os fluxos do Claude Code."
     },
     {
       "id": "mcp",

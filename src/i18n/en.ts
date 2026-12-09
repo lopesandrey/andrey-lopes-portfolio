@@ -4,7 +4,7 @@ export const en = {
     'Hello, {company}.',
   'intro.role':
     'Front-end engineer with 7 years of experience in React and TypeScript, building complex interfaces.',
-  'intro.privacy': "This page's code sends nothing about you anywhere.",
+  'intro.privacy': 'These signals are read in your browser. Only the questions you type in the assistant are sent to a server.',
   'intro.captionsTitle': 'What your browser told me',
   'lang.toggleLabel': 'Language',
   'lang.en': 'English',
@@ -184,7 +184,7 @@ export const en = {
   'intro.photoAlt':
     'Portrait of Andrey Lopes',
   'about.ch1.body':
-    'Worked on user management, work-time tracking and the admin area. Built role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests, in a codebase with more than 130 test files. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build, and delivered about 700% more than the previous year; my part was the Claude Code skills and workflows.',
+    'Worked on user management, work-time tracking and the admin area. Built role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests, in a codebase with more than 130 test files. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build; my part was the Claude Code skills and workflows.',
   'about.ch6.title':
     'Acoustic data analysis',
   'about.ch6.period':

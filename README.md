@@ -1,8 +1,10 @@
 # portfolio
 
-A recruiter-focused creative portfolio, built with React, TypeScript and Vite.
-It is currently a static shell with a browser-aware intro: the page adapts its
-greeting and layout to the visitor's browser, without any server-side logic.
+Andrey Lopes's portfolio, in English and Portuguese, built with React, TypeScript and Vite.
+
+- A question field answered by Claude from a set of notes about me, with citations and the tool steps shown while it works
+- A knowledge graph of companies, projects, technologies and hobbies, drawn with three.js and with an SVG fallback
+- An intro that adapts to the visitor's browser
 
 ## Privacy
 
@@ -22,19 +24,23 @@ The page reads these browser values, all in the browser:
   greeting)
 
 The Save-Data preference, device memory and CPU core count are used only to
-choose the tier of the 3D scene (full, lite or poster). No 3D scene is rendered
-yet, so the tier is currently only described in a caption. The other values
+choose a rendering tier (full, lite or poster) that is described in a caption. The other values
 choose the language and theme, and appear in captions; the viewport width and
 pointer type feed the tier and the device class; the time zone and local time
 are derived but not displayed.
 
-No script on this page sends anything about the visitor anywhere. As with any
-website, the host's servers still see the ordinary request for the page (for
-example the IP address, the User-Agent and the requested URL). The page sets no
-cookies, runs no analytics and uses no storage.
+Those values stay in the browser. The one thing the page sends is a question typed or picked in the assistant, with the current language, to `/api/ask`, which forwards the question to the Claude API. The function logs token counts and error status, never the question. The rate limiter keeps the client IP in memory. The page sets no cookies, runs no analytics and uses no storage.
 
 The `for` parameter accepts letters, digits, space and `. , & ' ’ -` (up to 60
 characters); anything else gives the generic greeting.
+
+## The assistant
+
+The notes live in `content/about-andrey.en.md` and `.pt.md`; `npm run build:notes` generates `src/demo/corpus.ts` from them. The server function (`src/server/`) gives Claude three read-only tools over the notes and the graph, and streams the steps and the answer as newline-delimited JSON.
+
+It answers only questions about me. Requests need a same-host `Origin` and a JSON body, questions are limited to 300 characters, each client gets 8 per 10 minutes, links other than my GitHub and LinkedIn are removed from answers, and the API key stays on the server. The limits are kept per server instance, so also set a monthly spend limit on the API account.
+
+To run it locally, copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. Without a key the page says the assistant is offline and shows keyword matches.
 
 ## Run it
 
@@ -59,6 +65,7 @@ Node 22 is expected (see `.nvmrc` and the `engines` field in `package.json`).
 | `npm run check:headers` | Verify `public/_headers` and the built `dist/index.html` against the security header rules. |
 | `npm run check:budget` | Measure the initial JavaScript and CSS gzip size in `dist/` and enforce the budget. |
 | `npm run check:terms` | Scan the checked-out tree and tracked file names for forbidden terms. |
+| `npm run build:notes` | Regenerate the assistant's notes from `content/`. |
 | `npm run check` | The full local gate: typecheck, lint, test, build, header check and budget check. |
 
 `check:terms` is not part of `check`; it runs in the pre-commit hook and in CI.
@@ -91,18 +98,6 @@ The command puts the term in your shell history and in process arguments, so run
 ## Size budget
 
 The initial page load must stay within 120 KB gzip of JavaScript and 20 KB gzip of CSS (1 KB is 1024 bytes). `npm run check:budget` measures only the files that `dist/index.html` references: script tags, module preloads and stylesheets. Lazily loaded chunks are not counted.
-
-## Architecture
-
-_A diagram will be added in a later plan._
-
-## Status and roadmap
-
-This is plan 1 of a series. The foundation (the intro, the privacy and header guards, the size budget) is in place. Later plans add a data pipeline, a retrieval-augmented question answering feature with a live station, an MCP server, a GraphRAG layer and a fine-tuning evaluation.
-
-## Not affiliated
-
-This project is independent. It uses only public data and is not endorsed by any project, organisation or employer it mentions.
 
 ## License
 

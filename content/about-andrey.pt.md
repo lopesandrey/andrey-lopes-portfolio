@@ -127,7 +127,7 @@ apontada pelo SonarQube.
 
 Ele usa agentes de IA para programar todos os dias, principalmente o Claude Code. Na plataforma
 de fornecedores o time montou um pipeline com IA que vai da análise da tarefa à revisão e ao
-build, e entregou cerca de 700% a mais que no ano anterior. A parte dele foram as skills e os
+build. A parte dele foram as skills e os
 fluxos do Claude Code.
 
 ## Um servidor MCP para revisão de código {#mcp}

@@ -36,12 +36,12 @@ describe('App', () => {
   it('switches the visible language and the document language on toggle', () => {
     vi.spyOn(collect, 'collectEnv').mockReturnValue({ ...collect.SAFE_ENV, languages: ['en-US'] })
     render(<App />)
-    expect(screen.getByText("This page's code sends nothing about you anywhere.")).toBeTruthy()
+    expect(screen.getByText('These signals are read in your browser. Only the questions you type in the assistant are sent to a server.')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Português' }))
-    expect(screen.queryByText("This page's code sends nothing about you anywhere.")).toBeNull()
+    expect(screen.queryByText('These signals are read in your browser. Only the questions you type in the assistant are sent to a server.')).toBeNull()
     expect(document.documentElement.lang).toBe('pt')
     fireEvent.click(screen.getByRole('button', { name: 'English' }))
-    expect(screen.getByText("This page's code sends nothing about you anywhere.")).toBeTruthy()
+    expect(screen.getByText('These signals are read in your browser. Only the questions you type in the assistant are sent to a server.')).toBeTruthy()
     expect(document.documentElement.lang).toBe('en')
   })
 

@@ -8,7 +8,7 @@ export const pt: Record<MessageKey, string> = {
     'Olá, {company}.',
   'intro.role':
     'Engenheiro front-end com 7 anos de experiência em React e TypeScript, construindo interfaces complexas.',
-  'intro.privacy': 'O código desta página não envia nada sobre você para lugar nenhum.',
+  'intro.privacy': 'Esses sinais são lidos no seu navegador. Só as perguntas que você digita no assistente são enviadas a um servidor.',
   'intro.captionsTitle': 'O que o seu navegador me contou',
   'lang.toggleLabel': 'Idioma',
   'lang.en': 'English',
@@ -104,7 +104,7 @@ export const pt: Record<MessageKey, string> = {
   'about.ch1.period':
     'dez 2025 a nov 2026',
   'about.ch1.body':
-    'Trabalhei na gestão de usuários, no controle de tempo de trabalho e na área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador, e refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração, numa base com mais de 130 arquivos de teste. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build, e entregou cerca de 700% mais que no ano anterior; minha parte foram as skills e os fluxos do Claude Code.',
+    'Trabalhei na gestão de usuários, no controle de tempo de trabalho e na área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador, e refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração, numa base com mais de 130 arquivos de teste. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build; minha parte foram as skills e os fluxos do Claude Code.',
   'about.ch2.title':
     'Gestão de estações de fábrica',
   'about.ch2.period':

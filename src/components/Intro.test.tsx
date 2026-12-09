@@ -54,7 +54,7 @@ describe('Intro', () => {
     render(<Intro signals={makeSignals()} locale="en" onLocaleChange={vi.fn()} />)
     expect(screen.getByRole('heading', { level: 1, name: 'Andrey Lopes' })).toBeTruthy()
     expect(screen.getByText(/Front-end engineer with 7 years/)).toBeTruthy()
-    expect(screen.getByText("This page's code sends nothing about you anywhere.")).toBeTruthy()
+    expect(screen.getByText('These signals are read in your browser. Only the questions you type in the assistant are sent to a server.')).toBeTruthy()
   })
 
   it('renders one caption per adaptation', () => {
