@@ -95,13 +95,13 @@ export const pt: Record<MessageKey, string> = {
   'about.ch1.period':
     'dez 2025 a nov 2026',
   'about.ch1.body':
-    'Trabalhei na gestão de usuários, no controle de tempo de trabalho e na área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador, e refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build; minha parte foram as skills e os fluxos do Claude Code.',
+    'Trabalhei na gestão de usuários, no controle de tempo de trabalho e na área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador, e refiz a tela de ordens de compra e o menu da conta com foco em acessibilidade. Criei endpoints OpenAPI com testes de integração. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build; minha parte foram as skills e os fluxos do Claude Code. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod e Zustand.',
   'about.ch2.title':
     'Gestão de estações de fábrica',
   'about.ch2.period':
     '2025',
   'about.ch2.body':
-    'Front-end para gerenciar estações de fábrica: o que cada estação precisa para montar um produto, com as listas de materiais (BOM) e seus itens.',
+    'Front-end para gerenciar estações de fábrica: o que cada estação precisa para montar um produto, com as listas de materiais (BOM) e seus itens. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form e Zod.',
   'about.ch3.title':
     'Aplicação de pesquisa de ações e opções',
   'about.ch3.period':
@@ -113,7 +113,7 @@ export const pt: Record<MessageKey, string> = {
   'about.ch4.period':
     '2022 a 2024',
   'about.ch4.body':
-    'Fui quem mais contribuiu no front-end, escolhi a arquitetura com o líder técnico e construí os fluxos de aprovação. Construí um gráfico de Gantt do zero, porque nenhuma biblioteca de gráficos atendia à visão de planejamento que o sistema exigia. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários. Separei tudo, e o tempo de carregamento caiu cerca de 50%.',
+    'Fui quem mais contribuiu no front-end, escolhi a arquitetura com o líder técnico e construí os fluxos de aprovação. Construí um gráfico de Gantt do zero, porque nenhuma biblioteca de gráficos atendia à visão de planejamento que o sistema exigia. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários. Separei tudo, e o tempo de carregamento caiu cerca de 50%. Stack: React, styled-components e RTK Query.',
   'about.mb.period':
     'ago 2019 a fev 2020',
   'about.mb.role':
@@ -129,7 +129,7 @@ export const pt: Record<MessageKey, string> = {
   'about.ch5.period':
     '2023',
   'about.ch5.body':
-    'Defini a arquitetura com o líder técnico, migrei o projeto para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau para análise de orçamento.',
+    'Defini a arquitetura com o líder técnico, migrei o projeto para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau para análise de orçamento. Stack: React, styled-components e RTK Query.',
   'chart.title':
     'Linha do tempo da carreira, 2019 a 2026',
   'chart.mb':
@@ -185,7 +185,7 @@ export const pt: Record<MessageKey, string> = {
   'about.ch6.period':
     '2020 a 2022',
   'about.ch6.body':
-    'Reescrevi em React um sistema desktop feito em Java e JavaFX.',
+    'Reescrevi em React um sistema desktop feito em Java e JavaFX. Feito com styled-components e Redux.',
   'chart.stations':
     'Gestão de estações de fábrica',
   'chart.research':

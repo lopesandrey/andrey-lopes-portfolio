@@ -25,7 +25,21 @@ const PROJECTS: readonly { name: string; repo: string; body: MessageKey; stack: 
 const SKILLS: readonly { label: MessageKey; items: readonly string[] }[] = [
   {
     label: 'skills.frontend',
-    items: ['React', 'TypeScript', 'Next.js', 'Vite', 'TanStack Query', 'Zustand', 'Tailwind CSS', 'Ant Design'],
+    items: [
+      'React',
+      'TypeScript',
+      'Next.js',
+      'Redux Toolkit',
+      'TanStack Query',
+      'Zustand',
+      'React Hook Form',
+      'Zod',
+      'Tailwind CSS',
+      'styled-components',
+      'Radix UI',
+      'Ant Design',
+      'Vite',
+    ],
   },
   { label: 'skills.backend', items: ['Node.js', 'Express', 'OpenAPI', 'Docker'] },
   {

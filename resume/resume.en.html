@@ -31,6 +31,7 @@
   .sub { margin: 0 0 1pt; color: #333; }
   .project { margin: 3.5pt 0 1pt; font-weight: 700; }
   .project span { font-weight: 400; color: #333; }
+  .project .stack { margin-left: 4pt; color: #1d4ed8; font-size: 8.4pt; }
   ul { margin: 0 0 2pt; padding-left: 13pt; }
   li { margin: 0 0 1pt; }
   .skills p { display: flex; margin-bottom: 2pt; }
@@ -50,7 +51,7 @@
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>Front end</b><span>TypeScript, JavaScript, React, Next.js, React Router, Zustand, TanStack Query (React Query), React Hook Form, Yup, Chakra UI, Ant Design, Tailwind CSS, Vite</span></p>
+  <p><b>Front end</b><span>TypeScript, JavaScript, React, Next.js, React Router, Redux Toolkit and RTK Query, Zustand, TanStack Query (React Query), React Hook Form, Yup, Zod, styled-components, Chakra UI, Radix UI, Ant Design, Tailwind CSS, Vite</span></p>
   <p><b>Back end</b><span>Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker</span></p>
   <p><b>Testing &amp; quality</b><span>Vitest, React Testing Library, Playwright, Sentry, SonarQube</span></p>
   <p><b>AI engineering</b><span>Claude Code (skills and agent workflows), Model Context Protocol (MCP), Claude API, LLM-assisted code review, local LLMs (Ollama)</span></p>
@@ -65,11 +66,12 @@
 <ul>
   <li>Worked on user management, work-time tracking and the admin area.</li>
   <li>Implemented role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility.</li>
-  <li>Added OpenAPI endpoints with integration tests in a codebase with more than 130 test files. Set up Sentry from scratch and reduced the complexity flagged by SonarQube.</li>
+  <li>Added OpenAPI endpoints with integration tests. Set up Sentry from scratch and reduced the complexity flagged by SonarQube.</li>
   <li>Built an MCP server that reviews code against the team's standards. The team built an AI pipeline from task analysis to review and build; my part was the Claude Code skills and workflows.</li>
+  <li>Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod, Zustand.</li>
 </ul>
 
-<p class="project">Factory station management <span>(2025)</span></p>
+<p class="project">Factory station management <span>(2025)</span> <span class="stack">React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod</span></p>
 <ul>
   <li>Front end for managing factory stations: what each station needs to build a product, with its bills of materials (BOM) and their items.</li>
 </ul>
@@ -79,19 +81,19 @@
   <li>Built the whole front end alone, from an empty repository, and chose the architecture, structure and libraries: React, Zustand, React Query, React Hook Form, Yup, Chakra UI and React Router.</li>
 </ul>
 
-<p class="project">Budgeting system <span>(2022 to 2024)</span></p>
+<p class="project">Budgeting system <span>(2022 to 2024)</span> <span class="stack">React, styled-components, RTK Query</span></p>
 <ul>
   <li>Main front-end contributor; chose the architecture, structure and technologies with the tech lead and built the approval flows.</li>
   <li>Built a Gantt chart from scratch because no charting library supported the planning view the system needed.</li>
   <li>Reorganized the routes, which lived in very large files with no modules, no role separation and needless loops. Load time dropped by about 50%.</li>
 </ul>
 
-<p class="project">Budget planning <span>(2023)</span></p>
+<p class="project">Budget planning <span>(2023)</span> <span class="stack">React, styled-components, RTK Query, Ant Design, Vite</span></p>
 <ul>
   <li>Defined the architecture with the tech lead, moved the build to Vite and Vitest, upgraded Ant Design and delivered Tableau dashboards.</li>
 </ul>
 
-<p class="project">Acoustic data analysis <span>(2020 to 2022)</span></p>
+<p class="project">Acoustic data analysis <span>(2020 to 2022)</span> <span class="stack">React, styled-components, Redux</span></p>
 <ul>
   <li>Rewrote a legacy Java/JavaFX desktop system in React.</li>
 </ul>

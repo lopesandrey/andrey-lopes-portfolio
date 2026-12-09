@@ -31,6 +31,7 @@
   .sub { margin: 0 0 1pt; color: #333; }
   .project { margin: 3.5pt 0 1pt; font-weight: 700; }
   .project span { font-weight: 400; color: #333; }
+  .project .stack { margin-left: 4pt; color: #1d4ed8; font-size: 8.4pt; }
   ul { margin: 0 0 2pt; padding-left: 13pt; }
   li { margin: 0 0 1pt; }
   .skills p { display: flex; margin-bottom: 2pt; }
@@ -50,7 +51,7 @@
 
 <h2>Competências</h2>
 <div class="skills">
-  <p><b>Front-end</b><span>TypeScript, JavaScript, React, Next.js, React Router, Zustand, TanStack Query (React Query), React Hook Form, Yup, Chakra UI, Ant Design, Tailwind CSS, Vite</span></p>
+  <p><b>Front-end</b><span>TypeScript, JavaScript, React, Next.js, React Router, Redux Toolkit e RTK Query, Zustand, TanStack Query (React Query), React Hook Form, Yup, Zod, styled-components, Chakra UI, Radix UI, Ant Design, Tailwind CSS, Vite</span></p>
   <p><b>Back-end</b><span>Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker</span></p>
   <p><b>Testes e qualidade</b><span>Vitest, React Testing Library, Playwright, Sentry, SonarQube</span></p>
   <p><b>Engenharia com IA</b><span>Claude Code (skills e fluxos de agentes), Model Context Protocol (MCP), API do Claude, revisão de código com apoio de LLM, LLMs locais (Ollama)</span></p>
@@ -65,11 +66,12 @@
 <ul>
   <li>Trabalhei na gestão de usuários, no controle de tempo de trabalho e na área administrativa.</li>
   <li>Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis administrativos, e reconstruí a tela de ordens de compra e o menu de conta com foco em acessibilidade.</li>
-  <li>Criei endpoints OpenAPI com testes de integração, numa base com mais de 130 arquivos de teste. Configurei o Sentry do zero e reduzi a complexidade apontada pelo SonarQube.</li>
+  <li>Criei endpoints OpenAPI com testes de integração. Configurei o Sentry do zero e reduzi a complexidade apontada pelo SonarQube.</li>
   <li>Construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build; minha parte foram as skills e os fluxos do Claude Code.</li>
+  <li>Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod, Zustand.</li>
 </ul>
 
-<p class="project">Gestão de estações de fábrica <span>(2025)</span></p>
+<p class="project">Gestão de estações de fábrica <span>(2025)</span> <span class="stack">React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod</span></p>
 <ul>
   <li>Front-end para gerenciar estações de fábrica: o que cada estação precisa para montar um produto, com as listas de materiais (BOM) e seus itens.</li>
 </ul>
@@ -79,19 +81,19 @@
   <li>Construí todo o front-end sozinho, a partir de um repositório vazio, e escolhi arquitetura, estrutura e bibliotecas: React, Zustand, React Query, React Hook Form, Yup, Chakra UI e React Router.</li>
 </ul>
 
-<p class="project">Sistema de orçamento <span>(2022 a 2024)</span></p>
+<p class="project">Sistema de orçamento <span>(2022 a 2024)</span> <span class="stack">React, styled-components, RTK Query</span></p>
 <ul>
   <li>Principal contribuidor do front-end; escolhi arquitetura, estrutura e tecnologias junto ao líder técnico e construí os fluxos de aprovação.</li>
   <li>Construí um gráfico de Gantt do zero, porque nenhuma biblioteca de gráficos atendia à visão de planejamento que o sistema exigia.</li>
   <li>Reorganizei as rotas, que ficavam em arquivos muito grandes, sem módulos, sem separação por perfil e com loops desnecessários. O tempo de carregamento caiu cerca de 50%.</li>
 </ul>
 
-<p class="project">Planejamento orçamentário <span>(2023)</span></p>
+<p class="project">Planejamento orçamentário <span>(2023)</span> <span class="stack">React, styled-components, RTK Query, Ant Design, Vite</span></p>
 <ul>
   <li>Defini a arquitetura junto ao líder técnico, migrei o build para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau.</li>
 </ul>
 
-<p class="project">Análise de dados acústicos <span>(2020 a 2022)</span></p>
+<p class="project">Análise de dados acústicos <span>(2020 a 2022)</span> <span class="stack">React, styled-components, Redux</span></p>
 <ul>
   <li>Reescrevi em React um sistema desktop legado em Java/JavaFX.</li>
 </ul>

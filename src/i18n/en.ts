@@ -95,7 +95,7 @@ export const en = {
   'about.ch2.period':
     '2025',
   'about.ch2.body':
-    'Front end for managing factory stations: what each station needs to build a product, with its bills of materials (BOM) and their items.',
+    'Front end for managing factory stations: what each station needs to build a product, with its bills of materials (BOM) and their items. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form and Zod.',
   'about.ch3.title':
     'Stock and options research application',
   'about.ch3.period':
@@ -107,7 +107,7 @@ export const en = {
   'about.ch4.period':
     '2022 to 2024',
   'about.ch4.body':
-    'Main front-end contributor; chose the architecture with the tech lead and built the approval flows. Built a Gantt chart from scratch because no charting library supported the planning view the system needed. The routes lived in huge files with no modules, no role separation and needless loops. I split them up, and load time dropped by about 50%.',
+    'Main front-end contributor; chose the architecture with the tech lead and built the approval flows. Built a Gantt chart from scratch because no charting library supported the planning view the system needed. The routes lived in huge files with no modules, no role separation and needless loops. I split them up, and load time dropped by about 50%. Stack: React, styled-components and RTK Query.',
   'about.mb.period':
     'Aug 2019 to Feb 2020',
   'about.mb.role':
@@ -123,7 +123,7 @@ export const en = {
   'about.ch5.period':
     '2023',
   'about.ch5.body':
-    'Defined the architecture with the tech lead, moved the project to Vite and Vitest, upgraded Ant Design and delivered Tableau dashboards for budget analysis.',
+    'Defined the architecture with the tech lead, moved the project to Vite and Vitest, upgraded Ant Design and delivered Tableau dashboards for budget analysis. Stack: React, styled-components and RTK Query.',
   'chart.title':
     'Career timeline, 2019 to 2026',
   'chart.mb':
@@ -175,13 +175,13 @@ export const en = {
   'intro.photoAlt':
     'Portrait of Andrey Lopes',
   'about.ch1.body':
-    'Worked on user management, work-time tracking and the admin area. Built role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build; my part was the Claude Code skills and workflows.',
+    'Worked on user management, work-time tracking and the admin area. Built role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added OpenAPI endpoints with integration tests. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build; my part was the Claude Code skills and workflows. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod and Zustand.',
   'about.ch6.title':
     'Acoustic data analysis',
   'about.ch6.period':
     '2020 to 2022',
   'about.ch6.body':
-    'Rewrote a Java and JavaFX desktop system in React.',
+    'Rewrote a Java and JavaFX desktop system in React. Built with styled-components and Redux.',
   'chart.stations':
     'Factory station management',
   'chart.research':

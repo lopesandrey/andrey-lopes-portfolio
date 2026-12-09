@@ -62,12 +62,12 @@ gestão de estações de fábrica e uma plataforma de fornecedores e contratos.
 ## Análise de dados acústicos, 2020 a 2022 {#acoustic}
 
 O primeiro projeto na Venturus, de 2020 a 2022, foi reescrever em React, como aplicação web, um
-sistema desktop legado em Java e JavaFX de análise de dados acústicos.
+sistema desktop legado em Java e JavaFX de análise de dados acústicos, com styled-components e Redux.
 
 ## Sistema de orçamento, 2022 a 2024 {#budgeting}
 
 De 2022 a 2024 ele foi o principal desenvolvedor front-end de um sistema de orçamento. Escolheu
-arquitetura, estrutura e tecnologias com o tech lead e construiu os fluxos de aprovação.
+arquitetura, estrutura e tecnologias com o tech lead e construiu os fluxos de aprovação. Stack: React, styled-components e RTK Query.
 
 ## Um gráfico de Gantt feito do zero {#gantt}
 
@@ -85,7 +85,7 @@ páginas caiu cerca de 50%.
 
 Em 2023 ele trabalhou em uma ferramenta de planejamento orçamentário. Definiu a arquitetura com o
 tech lead, migrou o build para Vite e os testes para Vitest, atualizou o Ant Design e entregou
-dashboards em Tableau.
+dashboards em Tableau. Stack: React, styled-components, RTK Query, Ant Design e Vite.
 
 ## App de pesquisa de ações e opções, 2025 {#research}
 
@@ -96,14 +96,16 @@ Zustand, React Query, React Hook Form, Yup, Chakra UI e React Router.
 ## Gestão de estações de fábrica, 2025 {#factory}
 
 Em 2025 ele construiu o front-end de gestão de estações de fábrica: o que cada estação precisa
-para montar um produto, com as listas de materiais (BOM) e seus itens.
+para montar um produto, com as listas de materiais (BOM) e seus itens. Stack: React, Tailwind CSS, React Query, Radix UI,
+React Hook Form e Zod.
 
 ## Plataforma de fornecedores e contratos, 2025 a 2026 {#supplier}
 
 O último projeto na Venturus, de dezembro de 2025 a novembro de 2026, foi uma plataforma de
 gestão de fornecedores e contratos para uma grande empresa de tecnologia. Ele trabalhou em gestão
 de usuários, controle de horas trabalhadas e área administrativa, e refez a tela de pedidos de
-compra e o menu da conta com foco em acessibilidade.
+compra e o menu da conta com foco em acessibilidade. Stack: React, Tailwind CSS, React Query, Radix UI,
+React Hook Form, Zod e Zustand.
 
 ## Controle de acesso por perfil {#rbac}
 
@@ -136,8 +138,9 @@ time, para o assistente de IA checar pull requests com as mesmas regras que o ti
 
 ## Habilidades de front-end {#skills-front}
 
-Front-end: TypeScript, JavaScript, React, Next.js, React Router, Zustand, TanStack Query (React
-Query), React Hook Form, Yup, Chakra UI, Ant Design, Tailwind CSS e Vite. Antes, Angular (versões
+Front-end: TypeScript, JavaScript, React, Next.js, React Router, Redux e RTK Query, Zustand,
+TanStack Query (React Query), React Hook Form, Yup, Zod, styled-components, Chakra UI, Radix UI,
+Ant Design, Tailwind CSS e Vite. Antes, Angular (versões
 7 a 9) e Ionic.
 
 ## Back-end e ferramentas {#skills-back}

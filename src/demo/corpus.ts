@@ -53,12 +53,12 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "acoustic",
       "title": "Acoustic data analysis, 2020 to 2022",
-      "text": "His first Venturus project, from 2020 to 2022, was rewriting a legacy Java and JavaFX desktop system for acoustic data analysis as a React web application."
+      "text": "His first Venturus project, from 2020 to 2022, was rewriting a legacy Java and JavaFX desktop system for acoustic data analysis as a React web application, with styled-components and Redux."
     },
     {
       "id": "budgeting",
       "title": "Budgeting system, 2022 to 2024",
-      "text": "From 2022 to 2024 he was the main front-end contributor on a budgeting system. He chose the architecture, structure and technologies with the tech lead and built the approval flows."
+      "text": "From 2022 to 2024 he was the main front-end contributor on a budgeting system. He chose the architecture, structure and technologies with the tech lead and built the approval flows. Stack: React, styled-components and RTK Query."
     },
     {
       "id": "gantt",
@@ -73,7 +73,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "planning",
       "title": "Budget planning, 2023",
-      "text": "In 2023 he worked on a budget planning tool. He defined the architecture with the tech lead, moved the build to Vite and the tests to Vitest, upgraded Ant Design and delivered Tableau dashboards."
+      "text": "In 2023 he worked on a budget planning tool. He defined the architecture with the tech lead, moved the build to Vite and the tests to Vitest, upgraded Ant Design and delivered Tableau dashboards. Stack: React, styled-components, RTK Query, Ant Design and Vite."
     },
     {
       "id": "research",
@@ -83,12 +83,12 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "factory",
       "title": "Factory station management, 2025",
-      "text": "In 2025 he built the front end for managing factory stations: what each station needs to build a product, with its bills of materials (BOM) and their items."
+      "text": "In 2025 he built the front end for managing factory stations: what each station needs to build a product, with its bills of materials (BOM) and their items. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form and Zod."
     },
     {
       "id": "supplier",
       "title": "Supplier and contract platform, 2025 to 2026",
-      "text": "His last Venturus project, from December 2025 to November 2026, was a supplier and contract management platform for a large technology company. He worked on user management, work-time tracking and the admin area, and rebuilt the purchase-order screen and the account menu with a focus on accessibility."
+      "text": "His last Venturus project, from December 2025 to November 2026, was a supplier and contract management platform for a large technology company. He worked on user management, work-time tracking and the admin area, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod and Zustand."
     },
     {
       "id": "rbac",
@@ -118,7 +118,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "skills-front",
       "title": "Front-end skills",
-      "text": "Front end: TypeScript, JavaScript, React, Next.js, React Router, Zustand, TanStack Query (React Query), React Hook Form, Yup, Chakra UI, Ant Design, Tailwind CSS and Vite. Earlier, Angular (versions 7 to 9) and Ionic."
+      "text": "Front end: TypeScript, JavaScript, React, Next.js, React Router, Redux and RTK Query, Zustand, TanStack Query (React Query), React Hook Form, Yup, Zod, styled-components, Chakra UI, Radix UI, Ant Design, Tailwind CSS and Vite. Earlier, Angular (versions 7 to 9) and Ionic."
     },
     {
       "id": "skills-back",
@@ -250,12 +250,12 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "acoustic",
       "title": "Análise de dados acústicos, 2020 a 2022",
-      "text": "O primeiro projeto na Venturus, de 2020 a 2022, foi reescrever em React, como aplicação web, um sistema desktop legado em Java e JavaFX de análise de dados acústicos."
+      "text": "O primeiro projeto na Venturus, de 2020 a 2022, foi reescrever em React, como aplicação web, um sistema desktop legado em Java e JavaFX de análise de dados acústicos, com styled-components e Redux."
     },
     {
       "id": "budgeting",
       "title": "Sistema de orçamento, 2022 a 2024",
-      "text": "De 2022 a 2024 ele foi o principal desenvolvedor front-end de um sistema de orçamento. Escolheu arquitetura, estrutura e tecnologias com o tech lead e construiu os fluxos de aprovação."
+      "text": "De 2022 a 2024 ele foi o principal desenvolvedor front-end de um sistema de orçamento. Escolheu arquitetura, estrutura e tecnologias com o tech lead e construiu os fluxos de aprovação. Stack: React, styled-components e RTK Query."
     },
     {
       "id": "gantt",
@@ -270,7 +270,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "planning",
       "title": "Planejamento orçamentário, 2023",
-      "text": "Em 2023 ele trabalhou em uma ferramenta de planejamento orçamentário. Definiu a arquitetura com o tech lead, migrou o build para Vite e os testes para Vitest, atualizou o Ant Design e entregou dashboards em Tableau."
+      "text": "Em 2023 ele trabalhou em uma ferramenta de planejamento orçamentário. Definiu a arquitetura com o tech lead, migrou o build para Vite e os testes para Vitest, atualizou o Ant Design e entregou dashboards em Tableau. Stack: React, styled-components, RTK Query, Ant Design e Vite."
     },
     {
       "id": "research",
@@ -280,12 +280,12 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "factory",
       "title": "Gestão de estações de fábrica, 2025",
-      "text": "Em 2025 ele construiu o front-end de gestão de estações de fábrica: o que cada estação precisa para montar um produto, com as listas de materiais (BOM) e seus itens."
+      "text": "Em 2025 ele construiu o front-end de gestão de estações de fábrica: o que cada estação precisa para montar um produto, com as listas de materiais (BOM) e seus itens. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form e Zod."
     },
     {
       "id": "supplier",
       "title": "Plataforma de fornecedores e contratos, 2025 a 2026",
-      "text": "O último projeto na Venturus, de dezembro de 2025 a novembro de 2026, foi uma plataforma de gestão de fornecedores e contratos para uma grande empresa de tecnologia. Ele trabalhou em gestão de usuários, controle de horas trabalhadas e área administrativa, e refez a tela de pedidos de compra e o menu da conta com foco em acessibilidade."
+      "text": "O último projeto na Venturus, de dezembro de 2025 a novembro de 2026, foi uma plataforma de gestão de fornecedores e contratos para uma grande empresa de tecnologia. Ele trabalhou em gestão de usuários, controle de horas trabalhadas e área administrativa, e refez a tela de pedidos de compra e o menu da conta com foco em acessibilidade. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod e Zustand."
     },
     {
       "id": "rbac",
@@ -315,7 +315,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "skills-front",
       "title": "Habilidades de front-end",
-      "text": "Front-end: TypeScript, JavaScript, React, Next.js, React Router, Zustand, TanStack Query (React Query), React Hook Form, Yup, Chakra UI, Ant Design, Tailwind CSS e Vite. Antes, Angular (versões 7 a 9) e Ionic."
+      "text": "Front-end: TypeScript, JavaScript, React, Next.js, React Router, Redux e RTK Query, Zustand, TanStack Query (React Query), React Hook Form, Yup, Zod, styled-components, Chakra UI, Radix UI, Ant Design, Tailwind CSS e Vite. Antes, Angular (versões 7 a 9) e Ionic."
     },
     {
       "id": "skills-back",
