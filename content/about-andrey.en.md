@@ -27,8 +27,8 @@ lopesandrey199@gmail.com, linkedin.com/in/lopes-andrey, github.com/lopesandrey.
 
 His work centers on systems with heavy business rules: complex components, data-dense screens,
 many states and approval flows on one page. When a library could not do what a screen needed,
-he built the piece himself, as with a Gantt chart. He also cares about structure: he defined
-the architecture on three projects.
+he built the piece himself, as with a Gantt chart. He defined the architecture on three
+projects.
 
 ## How he works {#howhework}
 

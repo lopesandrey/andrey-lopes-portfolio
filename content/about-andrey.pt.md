@@ -23,7 +23,7 @@ lopesandrey199@gmail.com, linkedin.com/in/lopes-andrey, github.com/lopesandrey.
 O trabalho dele gira em torno de sistemas com muita regra de negócio: componentes complexos,
 telas com muitos dados, vários estados e fluxos de aprovação na mesma página. Quando nenhuma
 biblioteca resolvia o que a tela precisava, ele construiu a peça, como no caso de um gráfico de
-Gantt. Também se preocupa com estrutura: definiu a arquitetura em três projetos.
+Gantt. Definiu a arquitetura em três projetos.
 
 ## Como ele trabalha {#howhework}
 

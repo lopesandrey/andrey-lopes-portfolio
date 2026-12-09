@@ -23,7 +23,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "strengths",
       "title": "What he is good at",
-      "text": "His work centers on systems with heavy business rules: complex components, data-dense screens, many states and approval flows on one page. When a library could not do what a screen needed, he built the piece himself, as with a Gantt chart. He also cares about structure: he defined the architecture on three projects."
+      "text": "His work centers on systems with heavy business rules: complex components, data-dense screens, many states and approval flows on one page. When a library could not do what a screen needed, he built the piece himself, as with a Gantt chart. He defined the architecture on three projects."
     },
     {
       "id": "howhework",
@@ -220,7 +220,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "strengths",
       "title": "No que ele é bom",
-      "text": "O trabalho dele gira em torno de sistemas com muita regra de negócio: componentes complexos, telas com muitos dados, vários estados e fluxos de aprovação na mesma página. Quando nenhuma biblioteca resolvia o que a tela precisava, ele construiu a peça, como no caso de um gráfico de Gantt. Também se preocupa com estrutura: definiu a arquitetura em três projetos."
+      "text": "O trabalho dele gira em torno de sistemas com muita regra de negócio: componentes complexos, telas com muitos dados, vários estados e fluxos de aprovação na mesma página. Quando nenhuma biblioteca resolvia o que a tela precisava, ele construiu a peça, como no caso de um gráfico de Gantt. Definiu a arquitetura em três projetos."
     },
     {
       "id": "howhework",

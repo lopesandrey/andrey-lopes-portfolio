@@ -185,7 +185,7 @@ export const pt: Record<MessageKey, string> = {
   'about.ch6.period':
     '2020 a 2022',
   'about.ch6.body':
-    'Reescrevi em React um sistema desktop feito em Java e JavaFX. Feito com styled-components e Redux.',
+    'Reescrevi em React, com styled-components e Redux, um sistema desktop feito em Java e JavaFX.',
   'chart.stations':
     'Gestão de estações de fábrica',
   'chart.research':
