@@ -1,4 +1,4 @@
-# portfolio
+# andrey-lopes-portfolio
 
 Andrey Lopes's portfolio, in English and Portuguese, built with React, TypeScript and Vite. Live at https://andreylopes.com.
 
