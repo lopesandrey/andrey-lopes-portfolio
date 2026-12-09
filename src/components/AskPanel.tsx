@@ -3,6 +3,7 @@ import { notesFor } from '../demo/corpus'
 import { buildIndex, search, type Hit } from '../demo/search'
 import { makeTranslator, type Locale, type MessageKey } from '../i18n'
 import { askAndrey } from '../lib/ask'
+import { AskLoader, type LoaderRow } from './AskLoader'
 import { MAX_QUESTION_LENGTH, type AskAnswer, type AskErrorCode, type AskStep } from '../shared/ask'
 
 const SUGGESTIONS: readonly MessageKey[] = ['ask.suggest1', 'ask.suggest2', 'ask.suggest3', 'ask.suggest4']
@@ -17,7 +18,7 @@ const ERROR_MESSAGES: Record<AskErrorCode, MessageKey> = {
 
 type State =
   | { kind: 'idle' }
-  | { kind: 'loading'; question: string }
+  | { kind: 'loading'; question: string; steps: AskStep[] }
   | { kind: 'answer'; question: string; answer: AskAnswer }
   | { kind: 'error'; question: string; error: AskErrorCode; fallback: Hit[] }
 
@@ -42,9 +43,15 @@ export function AskPanel({ locale, onAnswer }: AskPanelProps) {
     const controller = new AbortController()
     pending.current = controller
     setQuestion(trimmed)
-    setState({ kind: 'loading', question: trimmed })
+    setState({ kind: 'loading', question: trimmed, steps: [] })
     try {
-      const result = await askAndrey(trimmed, locale, controller.signal)
+      const result = await askAndrey(trimmed, locale, {
+        signal: controller.signal,
+        onStep: (step) => {
+          if (controller.signal.aborted) return
+          setState((previous) => (previous.kind === 'loading' ? { ...previous, steps: [...previous.steps, step] } : previous))
+        },
+      })
       if (controller.signal.aborted) return
       if (result.ok) {
         setState({ kind: 'answer', question: trimmed, answer: result.answer })
@@ -110,7 +117,17 @@ export function AskPanel({ locale, onAnswer }: AskPanelProps) {
       </div>
 
       <div className="ask-result" aria-live="polite" aria-busy={state.kind === 'loading'}>
-        {state.kind === 'loading' ? <p className="hint">{t('ask.loading')}</p> : null}
+        {state.kind === 'loading' ? (
+          <AskLoader
+            label={t('ask.loading')}
+            done={state.steps.map((step, index): LoaderRow => ({ key: `step-${index}`, kind: step.tool, label: describeStep(step) }))}
+            current={
+              state.steps.length === 0
+                ? { key: 'read', kind: 'read', label: t('ask.reading') }
+                : { key: 'write', kind: 'write', label: t('ask.writing') }
+            }
+          />
+        ) : null}
 
         {state.kind === 'error' ? (
           <div className="ask-error">

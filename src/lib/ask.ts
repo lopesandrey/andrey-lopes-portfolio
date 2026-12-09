@@ -1,8 +1,25 @@
 import { NODES } from '../demo/graph'
-import { parseAskResponse, type AskAnswer, type AskLocale, type AskResponseBody } from '../shared/ask'
+import {
+  parseAskEvent,
+  parseAskResponse,
+  type AskAnswer,
+  type AskLocale,
+  type AskResponseBody,
+  type AskStep,
+} from '../shared/ask'
 
-/** Sends a question to the server function. Network failures read as "offline". */
-export async function askAndrey(question: string, locale: AskLocale, signal?: AbortSignal): Promise<AskResponseBody> {
+export interface AskOptions {
+  signal?: AbortSignal
+  /** Called for each tool step while Claude is still working. */
+  onStep?: (step: AskStep) => void
+}
+
+/**
+ * Sends a question to the server function. The answer streams as
+ * newline-delimited JSON events; failures before the stream starts come back
+ * as a plain JSON body. Network failures read as "offline".
+ */
+export async function askAndrey(question: string, locale: AskLocale, { signal, onStep }: AskOptions = {}): Promise<AskResponseBody> {
   let response: Response
   try {
     response = await fetch('/api/ask', {
@@ -17,8 +34,44 @@ export async function askAndrey(question: string, locale: AskLocale, signal?: Ab
   }
   // A static host without the function answers 404 or 405.
   if (response.status === 404 || response.status === 405) return { ok: false, error: 'offline' }
-  const body: unknown = await response.json().catch(() => null)
-  return parseAskResponse(body)
+
+  const contentType = response.headers.get('content-type') ?? ''
+  if (!contentType.includes('application/x-ndjson') || response.body === null) {
+    const body: unknown = await response.json().catch(() => null)
+    return parseAskResponse(body)
+  }
+
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader()
+  let buffer = ''
+  try {
+    for (;;) {
+      const { value, done } = await reader.read()
+      if (value !== undefined) buffer += value
+      const lines = buffer.split('\n')
+      buffer = done ? '' : (lines.pop() ?? '')
+      for (const line of lines) {
+        if (line.trim() === '') continue
+        let parsed: unknown
+        try {
+          parsed = JSON.parse(line)
+        } catch {
+          continue
+        }
+        const event = parseAskEvent(parsed)
+        if (event === null) continue
+        if (event.type === 'step') onStep?.(event.step)
+        else if (event.type === 'answer') return { ok: true, answer: event.answer }
+        else return { ok: false, error: event.error }
+      }
+      if (done) break
+    }
+  } catch (error) {
+    if (signal?.aborted) throw error
+    return { ok: false, error: 'failed' }
+  } finally {
+    void reader.cancel().catch(() => {})
+  }
+  return { ok: false, error: 'failed' }
 }
 
 /** Graph concepts behind an answer: the ones Claude walked and the ones its sources mention. */

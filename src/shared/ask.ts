@@ -37,6 +37,9 @@ export type AskErrorCode = 'offline' | 'rate_limited' | 'invalid' | 'refused' | 
 
 export type AskResponseBody = { ok: true; answer: AskAnswer } | { ok: false; error: AskErrorCode }
 
+/** One line of the streamed (NDJSON) response: tool steps as they happen, then the answer or an error. */
+export type AskEvent = { type: 'step'; step: AskStep } | { type: 'answer'; answer: AskAnswer } | { type: 'error'; error: AskErrorCode }
+
 const ERROR_CODES: readonly AskErrorCode[] = ['offline', 'rate_limited', 'invalid', 'refused', 'failed']
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -59,14 +62,8 @@ function isStep(value: unknown): value is AskStep {
   }
 }
 
-/** Validates an untrusted response body; anything malformed becomes a 'failed' error. */
-export function parseAskResponse(value: unknown): AskResponseBody {
-  if (!isRecord(value)) return { ok: false, error: 'failed' }
-  if (value.ok === false) {
-    return { ok: false, error: ERROR_CODES.includes(value.error as AskErrorCode) ? (value.error as AskErrorCode) : 'failed' }
-  }
-  const answer = value.answer
-  if (value.ok !== true || !isRecord(answer)) return { ok: false, error: 'failed' }
+function parseAnswer(answer: unknown): AskAnswer | null {
+  if (!isRecord(answer)) return null
   const { parts, sources, steps, model } = answer
   const validParts =
     Array.isArray(parts) &&
@@ -74,8 +71,34 @@ export function parseAskResponse(value: unknown): AskResponseBody {
   const validSources =
     Array.isArray(sources) &&
     sources.every((source) => isRecord(source) && isString(source.id) && isString(source.title) && isString(source.text))
-  if (!validParts || !validSources || !Array.isArray(steps) || !steps.every(isStep) || !isString(model)) {
-    return { ok: false, error: 'failed' }
+  if (!validParts || !validSources || !Array.isArray(steps) || !steps.every(isStep) || !isString(model)) return null
+  return { parts, sources, steps, model } as AskAnswer
+}
+
+const toErrorCode = (value: unknown): AskErrorCode =>
+  ERROR_CODES.includes(value as AskErrorCode) ? (value as AskErrorCode) : 'failed'
+
+/** Validates an untrusted response body; anything malformed becomes a 'failed' error. */
+export function parseAskResponse(value: unknown): AskResponseBody {
+  if (!isRecord(value)) return { ok: false, error: 'failed' }
+  if (value.ok === false) return { ok: false, error: toErrorCode(value.error) }
+  const answer = value.ok === true ? parseAnswer(value.answer) : null
+  return answer === null ? { ok: false, error: 'failed' } : { ok: true, answer }
+}
+
+/** Validates one untrusted stream event; returns null for anything malformed. */
+export function parseAskEvent(value: unknown): AskEvent | null {
+  if (!isRecord(value)) return null
+  switch (value.type) {
+    case 'step':
+      return isStep(value.step) ? { type: 'step', step: value.step } : null
+    case 'answer': {
+      const answer = parseAnswer(value.answer)
+      return answer === null ? null : { type: 'answer', answer }
+    }
+    case 'error':
+      return { type: 'error', error: toErrorCode(value.error) }
+    default:
+      return null
   }
-  return { ok: true, answer: { parts, sources, steps, model } as AskAnswer }
 }

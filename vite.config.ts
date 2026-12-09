@@ -36,12 +36,22 @@ function askApi(apiKey: string | undefined): Plugin {
       headers.set('x-forwarded-for', req.socket.remoteAddress ?? 'local')
       const method = req.method ?? 'GET'
       const body = method === 'POST' ? await readBody(req) : undefined
+      // Closing the tab aborts the request, which stops the model call too.
+      const abort = new AbortController()
+      res.on('close', () => abort.abort())
       const response = await handleAsk(
-        new Request(`http://${req.headers.host ?? 'localhost'}${req.url}`, { method, headers, body }),
+        new Request(`http://${req.headers.host ?? 'localhost'}${req.url}`, { method, headers, body, signal: abort.signal }),
       )
       res.statusCode = response.status
       response.headers.forEach((value, key) => res.setHeader(key, value))
-      res.end(await response.text())
+      if (response.body === null) return void res.end()
+      const reader = response.body.getReader()
+      for (;;) {
+        const { value, done } = await reader.read()
+        if (done) break
+        res.write(value)
+      }
+      res.end()
     })().catch(next)
   }
   return {

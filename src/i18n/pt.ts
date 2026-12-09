@@ -216,7 +216,11 @@ export const pt: Record<MessageKey, string> = {
   'ask.suggest4':
     'Como um hobby virou projeto?',
   'ask.loading':
-    'Buscando nas notas...',
+    'O Claude está buscando a resposta.',
+  'ask.reading':
+    'Lendo a pergunta',
+  'ask.writing':
+    'Conferindo o que encontrou',
   'ask.sources':
     'Fontes',
   'ask.citeLabel':

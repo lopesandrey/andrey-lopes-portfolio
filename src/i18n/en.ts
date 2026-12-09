@@ -210,7 +210,11 @@ export const en = {
   'ask.suggest4':
     'How did a hobby turn into a project?',
   'ask.loading':
-    'Searching the notes...',
+    'Claude is looking for the answer.',
+  'ask.reading':
+    'Reading the question',
+  'ask.writing':
+    'Checking what it found',
   'ask.sources':
     'Sources',
   'ask.citeLabel':

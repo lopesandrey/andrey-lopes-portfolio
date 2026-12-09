@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { expectNoAxeViolations } from '../test/axe'
-import type { AskAnswer, AskResponseBody } from '../shared/ask'
+import type { AskAnswer, AskEvent, AskResponseBody } from '../shared/ask'
+import { makeTranslator } from '../i18n'
 import { AskPanel } from './AskPanel'
 import { GraphDemo } from './GraphDemo'
 import { Labs } from './Labs'
@@ -19,10 +20,24 @@ function mockFetch(status: number, body: AskResponseBody) {
   return fetchMock
 }
 
-function sentBody(fetchMock: ReturnType<typeof mockFetch>) {
+const NDJSON = { 'content-type': 'application/x-ndjson; charset=utf-8' }
+const encodeEvents = (events: AskEvent[]) => new TextEncoder().encode(events.map((event) => `${JSON.stringify(event)}\n`).join(''))
+
+/** A streamed answer: the tool steps, then the answer, the way the server sends them. */
+function mockStream(events: AskEvent[]) {
+  const fetchMock = vi.fn(async () => new Response(encodeEvents(events), { status: 200, headers: NDJSON }))
+  vi.stubGlobal('fetch', fetchMock)
+  return fetchMock
+}
+
+const streamed = (value: AskAnswer): AskEvent[] => [...value.steps.map((step): AskEvent => ({ type: 'step', step })), { type: 'answer', answer: value }]
+
+function sentBody(fetchMock: ReturnType<typeof vi.fn>) {
   const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
   return { url, body: JSON.parse(init.body as string) as unknown }
 }
+
+const t = makeTranslator('en')
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -30,7 +45,7 @@ afterEach(() => {
 
 describe('AskPanel', () => {
   it('sends the question and shows the answer, its sources and the trace', async () => {
-    const fetchMock = mockFetch(200, { ok: true, answer })
+    const fetchMock = mockStream(streamed(answer))
     const onAnswer = vi.fn()
     render(<AskPanel locale="en" onAnswer={onAnswer} />)
     fireEvent.change(screen.getByLabelText('Your question about Andrey'), { target: { value: 'Has he built charts?' } })
@@ -45,7 +60,7 @@ describe('AskPanel', () => {
   })
 
   it('asks a suggested question in the visitor language', async () => {
-    const fetchMock = mockFetch(200, { ok: true, answer })
+    const fetchMock = mockStream(streamed(answer))
     render(<AskPanel locale="pt" onAnswer={() => {}} />)
     fireEvent.click(screen.getByRole('button', { name: 'Como um hobby virou projeto?' }))
     await waitFor(() => expect(fetchMock).toHaveBeenCalled())
@@ -69,15 +84,49 @@ describe('AskPanel', () => {
   })
 
   it('renders hostile answer text as plain text', async () => {
-    mockFetch(200, { ok: true, answer: { ...answer, parts: [{ text: '<img src=x onerror=alert(1)>', cites: [] }] } })
+    mockStream(streamed({ ...answer, parts: [{ text: '<img src=x onerror=alert(1)>', cites: [] }] }))
     const { container } = render(<AskPanel locale="en" onAnswer={() => {}} />)
     fireEvent.click(screen.getByRole('button', { name: 'What has he built from scratch?' }))
     expect(await screen.findByText('<img src=x onerror=alert(1)>')).toBeTruthy()
     expect(container.querySelector('img[src="x"], [onerror]')).toBeNull()
   })
 
+  it('shows the real tool steps while Claude works, then the answer', async () => {
+    let push: (events: AskEvent[]) => void = () => {}
+    let finish: () => void = () => {}
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        push = (events) => controller.enqueue(encodeEvents(events))
+        finish = () => controller.close()
+      },
+    })
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status: 200, headers: NDJSON })))
+    const { container } = render(<AskPanel locale="en" onAnswer={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: 'What has he built from scratch?' }))
+
+    expect(await screen.findByText('Reading the question')).toBeTruthy()
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull()
+    push([{ type: 'step', step: answer.steps[0]! }])
+    expect(await screen.findByText('Searched the notes for "gantt chart": 1 found')).toBeTruthy()
+    expect(screen.getByText('Checking what it found')).toBeTruthy()
+    await expectNoAxeViolations(container)
+
+    push([{ type: 'answer', answer }])
+    finish()
+    expect(await screen.findByText('He built a Gantt chart from scratch.')).toBeTruthy()
+    expect(screen.queryByText('Checking what it found')).toBeNull()
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull()
+  }, 15000)
+
+  it('shows an error sent inside the stream', async () => {
+    mockStream([{ type: 'error', error: 'refused' }])
+    render(<AskPanel locale="en" onAnswer={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: 'What has he built from scratch?' }))
+    expect(await screen.findByText(t('ask.refused'))).toBeTruthy()
+  })
+
   it('has no accessibility violations with an answer shown', async () => {
-    mockFetch(200, { ok: true, answer })
+    mockStream(streamed(answer))
     const { container } = render(<AskPanel locale="en" onAnswer={() => {}} />)
     fireEvent.click(screen.getByRole('button', { name: 'What has he built from scratch?' }))
     await screen.findByText('He built a Gantt chart from scratch.')

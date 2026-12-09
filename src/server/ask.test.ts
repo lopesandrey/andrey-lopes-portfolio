@@ -1,8 +1,8 @@
 // @vitest-environment node
 import type Anthropic from '@anthropic-ai/sdk'
 import { describe, expect, it, vi } from 'vitest'
-import { parseAskResponse } from '../shared/ask'
-import { createAskHandler, MODEL, type AskClient } from './ask'
+import { parseAskEvent, type AskEvent } from '../shared/ask'
+import { createAskHandler, MAX_ANSWER_CHARS, MODEL, scrubLinks, type AskClient } from './ask'
 import { createRateLimiter } from './rate-limit'
 
 type Create = AskClient['messages']['create']
@@ -35,9 +35,21 @@ const citedAnswer = message(
 function post(body: unknown, headers: Record<string, string> = {}) {
   return new Request('http://localhost/api/ask', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', host: 'localhost', ...headers },
+    headers: { 'content-type': 'application/json', host: 'localhost', origin: 'http://localhost', ...headers },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   })
+}
+
+/** Reads the NDJSON stream into validated events. */
+async function eventsOf(response: Response): Promise<AskEvent[]> {
+  expect(response.headers.get('content-type')).toContain('application/x-ndjson')
+  const lines = (await response.text()).split('\n').filter((line) => line !== '')
+  return lines.map((line) => parseAskEvent(JSON.parse(line))!)
+}
+
+async function answerOf(response: Response) {
+  const last = (await eventsOf(response)).at(-1)
+  return last?.type === 'answer' ? last.answer : null
 }
 
 function setup(responses: Anthropic.Message[] | Error) {
@@ -52,14 +64,16 @@ describe('POST /api/ask', () => {
   it('runs the tools, then returns the answer with numbered sources and the trace', async () => {
     const { create, handler } = setup([searchCall, citedAnswer])
     const response = await handler(post({ question: 'Has he built charts?', locale: 'en' }))
-    const body = parseAskResponse(await response.json())
-
     expect(response.status).toBe(200)
-    expect(body.ok).toBe(true)
-    if (!body.ok) return
-    expect(body.answer.parts[0]).toEqual({ text: 'He built a Gantt chart from scratch.', cites: [1] })
-    expect(body.answer.sources.map((source) => source.id)).toEqual(['gantt'])
-    expect(body.answer.steps[0]).toMatchObject({ tool: 'search_notes', query: 'gantt chart' })
+    const events = await eventsOf(response)
+
+    // The tool step streams before the answer.
+    expect(events.map((event) => event.type)).toEqual(['step', 'answer'])
+    expect(events[0]).toMatchObject({ type: 'step', step: { tool: 'search_notes', query: 'gantt chart' } })
+    const answer = events[1]!.type === 'answer' ? events[1]!.answer : null
+    expect(answer?.parts[0]).toEqual({ text: 'He built a Gantt chart from scratch.', cites: [1] })
+    expect(answer?.sources.map((source) => source.id)).toEqual(['gantt'])
+    expect(answer?.steps[0]).toMatchObject({ tool: 'search_notes', query: 'gantt chart' })
 
     // The second call carries the tool results as citable search results.
     const second = create.mock.calls[1]![0]
@@ -71,13 +85,13 @@ describe('POST /api/ask', () => {
 
   it('answers Portuguese visitors with Portuguese sources', async () => {
     const { handler } = setup([searchCall, citedAnswer])
-    const body = parseAskResponse(await (await handler(post({ question: 'Ele fez gráficos?', locale: 'pt' }))).json())
-    expect(body.ok && body.answer.sources[0]!.title).toBe('Um gráfico de Gantt feito do zero')
+    const answer = await answerOf(await handler(post({ question: 'Ele fez gráficos?', locale: 'pt' })))
+    expect(answer?.sources[0]!.title).toBe('Um gráfico de Gantt feito do zero')
   })
 
   it('forces a final answer after the last tool round', async () => {
     const { create, handler } = setup([searchCall, searchCall, searchCall, citedAnswer])
-    await handler(post({ question: 'Charts?', locale: 'en' }))
+    await (await handler(post({ question: 'Charts?', locale: 'en' }))).text()
     expect(create).toHaveBeenCalledTimes(4)
     expect(create.mock.calls[3]![0].tool_choice).toEqual({ type: 'none' })
   })
@@ -94,9 +108,16 @@ describe('POST /api/ask', () => {
     expect(create).not.toHaveBeenCalled()
   })
 
-  it('rejects other sites and other methods', async () => {
+  it('rejects other sites, missing origins, non-JSON bodies and other methods', async () => {
     const { create, handler } = setup([citedAnswer])
-    expect((await handler(post({ question: 'Hi', locale: 'en' }, { origin: 'https://evil.example' }))).status).toBe(403)
+    const hi = { question: 'Hi', locale: 'en' }
+    expect((await handler(post(hi, { origin: 'https://evil.example' }))).status).toBe(403)
+    expect((await handler(post(hi, { origin: 'https://localhost.evil.example' }))).status).toBe(403)
+    expect((await handler(post(hi, { origin: 'null' }))).status).toBe(403)
+    const noOrigin = post(hi)
+    noOrigin.headers.delete('origin')
+    expect((await handler(noOrigin)).status).toBe(403)
+    expect((await handler(post(hi, { 'content-type': 'text/plain' }))).status).toBe(403)
     expect((await handler(new Request('http://localhost/api/ask'))).status).toBe(405)
     expect(create).not.toHaveBeenCalled()
   })
@@ -116,11 +137,60 @@ describe('POST /api/ask', () => {
     expect(await (await offline(post({ question: 'Hi', locale: 'en' }))).json()).toEqual({ ok: false, error: 'offline' })
     const { handler } = setup(new Error('boom'))
     const failed = await handler(post({ question: 'Hi', locale: 'en' }))
-    expect(failed.status).toBe(502)
+    expect(await eventsOf(failed)).toEqual([{ type: 'error', error: 'failed' }])
   })
 
   it('passes refusals through as a refused error', async () => {
     const { handler } = setup([message([], 'refusal')])
-    expect(await (await handler(post({ question: 'Hi', locale: 'en' }))).json()).toEqual({ ok: false, error: 'refused' })
+    expect(await eventsOf(await handler(post({ question: 'Hi', locale: 'en' })))).toEqual([{ type: 'error', error: 'refused' }])
+  })
+
+  it('strips control and bidi characters from the question', async () => {
+    const { create, handler } = setup([citedAnswer])
+    await (await handler(post({ question: 'Hi\u202e there\u0007', locale: 'en' }))).text()
+    expect(create.mock.calls[0]![0].messages[0]!.content).toBe('Hi there')
+  })
+
+  it('removes planted links and caps the answer length', async () => {
+    const long = message([{ type: 'text', text: `See https://evil.example/x and github.com/lopesandrey. ${'a'.repeat(2_000)}`, citations: null }], 'end_turn')
+    const { handler } = setup([long])
+    const answer = await answerOf(await handler(post({ question: 'Links?', locale: 'en' })))
+    const text = answer!.parts.map((part) => part.text).join('')
+    expect(text).toContain('[link removed]')
+    expect(text).toContain('github.com/lopesandrey')
+    expect(text).not.toContain('evil.example')
+    expect(text.length).toBeLessThanOrEqual(MAX_ANSWER_CHARS + 1)
+  })
+
+  it('stops calling Claude when the visitor leaves', async () => {
+    const create = vi.fn<Create>((_params, options) => {
+      return new Promise((_resolve, reject) => {
+        options?.signal?.addEventListener('abort', () => reject(new Error('aborted')))
+      })
+    })
+    const handler = createAskHandler({ client: { messages: { create } } })
+    const abort = new AbortController()
+    const request = new Request(post({ question: 'Hi', locale: 'en' }), { signal: abort.signal })
+    const response = await handler(request)
+    const reader = response.body!.getReader()
+    const pending = reader.read()
+    await vi.waitFor(() => expect(create).toHaveBeenCalled())
+    abort.abort()
+    expect((await pending).done).toBe(true)
+    expect(create.mock.calls[0]![1]!.signal!.aborted).toBe(true)
+  })
+})
+
+describe('scrubLinks', () => {
+  it.each([
+    ['visit evil.com now', 'visit [link removed] now'],
+    ['see http://phish.io/login', 'see [link removed]'],
+    ['https://github.com/lopesandrey/repo', 'https://github.com/lopesandrey/repo'],
+    ['linkedin.com/in/lopes-andrey.', 'linkedin.com/in/lopes-andrey.'],
+    ['write to lopesandrey199@gmail.com', 'write to lopesandrey199@gmail.com'],
+    ['mail me@x.com then evil.com', 'mail me@x.com then [link removed]'],
+    ['github.com/someoneelse', '[link removed]'],
+  ])('%s', (input, expected) => {
+    expect(scrubLinks(input)).toBe(expected)
   })
 })
