@@ -52,7 +52,7 @@ developer. He built the Angular 8 and TypeScript front end of a web application 
 
 ## Venturus, 2020 to 2026 {#venturus}
 
-He worked at Venturus as a development analyst from March 2020 to November 2026, full-time and
+He worked at Venturus as a senior software engineer from March 2020 to November 2026, full-time and
 remote, on web applications for North American enterprise clients. The projects are
 confidential, so the clients are not named. In order: acoustic data analysis, a budgeting
 system, budget planning, a stock and options research app, factory station management and a

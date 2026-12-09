@@ -47,7 +47,7 @@ aplicação web com back-end em .NET (Entity Framework).
 
 ## Venturus, 2020 a 2026 {#venturus}
 
-Ele trabalhou na Venturus como analista de desenvolvimento de março de 2020 a novembro de 2026,
+Ele trabalhou na Venturus como engenheiro de software sênior de março de 2020 a novembro de 2026,
 em tempo integral e remoto, em aplicações web para clientes corporativos da América do Norte. Os
 projetos são confidenciais, então os clientes não são citados. Em ordem: análise de dados
 acústicos, sistema de orçamento, planejamento orçamentário, app de pesquisa de ações e opções,

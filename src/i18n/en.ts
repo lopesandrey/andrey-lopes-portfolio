@@ -85,7 +85,7 @@ export const en = {
   'about.venturus.period':
     'Mar 2020 to Nov 2026',
   'about.venturus.role':
-    'Development Analyst, Venturus',
+    'Senior Software Engineer, Venturus',
   'about.ch1.title':
     'Supplier and contract platform, large tech company',
   'about.ch1.period':

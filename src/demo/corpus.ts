@@ -43,7 +43,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "venturus",
       "title": "Venturus, 2020 to 2026",
-      "text": "He worked at Venturus as a development analyst from March 2020 to November 2026, full-time and remote, on web applications for North American enterprise clients. The projects are confidential, so the clients are not named. In order: acoustic data analysis, a budgeting system, budget planning, a stock and options research app, factory station management and a supplier and contract platform."
+      "text": "He worked at Venturus as a senior software engineer from March 2020 to November 2026, full-time and remote, on web applications for North American enterprise clients. The projects are confidential, so the clients are not named. In order: acoustic data analysis, a budgeting system, budget planning, a stock and options research app, factory station management and a supplier and contract platform."
     },
     {
       "id": "acoustic",
@@ -230,7 +230,7 @@ export const NOTES_BY_LOCALE: Record<NoteLocale, readonly Note[]> = {
     {
       "id": "venturus",
       "title": "Venturus, 2020 a 2026",
-      "text": "Ele trabalhou na Venturus como analista de desenvolvimento de março de 2020 a novembro de 2026, em tempo integral e remoto, em aplicações web para clientes corporativos da América do Norte. Os projetos são confidenciais, então os clientes não são citados. Em ordem: análise de dados acústicos, sistema de orçamento, planejamento orçamentário, app de pesquisa de ações e opções, gestão de estações de fábrica e uma plataforma de fornecedores e contratos."
+      "text": "Ele trabalhou na Venturus como engenheiro de software sênior de março de 2020 a novembro de 2026, em tempo integral e remoto, em aplicações web para clientes corporativos da América do Norte. Os projetos são confidenciais, então os clientes não são citados. Em ordem: análise de dados acústicos, sistema de orçamento, planejamento orçamentário, app de pesquisa de ações e opções, gestão de estações de fábrica e uma plataforma de fornecedores e contratos."
     },
     {
       "id": "acoustic",

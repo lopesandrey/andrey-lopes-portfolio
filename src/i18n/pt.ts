@@ -89,7 +89,7 @@ export const pt: Record<MessageKey, string> = {
   'about.venturus.period':
     'mar 2020 a nov 2026',
   'about.venturus.role':
-    'Analista de Desenvolvimento, Venturus',
+    'Engenheiro de Software Sênior, Venturus',
   'about.ch1.title':
     'Plataforma de fornecedores e contratos, empresa de tecnologia de grande porte',
   'about.ch1.period':
