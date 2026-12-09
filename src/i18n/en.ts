@@ -47,6 +47,14 @@ export const en = {
     'is built with',
   'rel.includes':
     'includes',
+  'graph.legend': 'Legend',
+  'graph.kind.person': 'Andrey',
+  'graph.kind.company': 'Company',
+  'graph.kind.project': 'Project',
+  'graph.kind.tech': 'Technology',
+  'graph.kind.hobby': 'Hobby',
+  'graph.hint3d':
+    'Drag to turn the graph. Click a shape, or pick a concept below, to see its connections.',
   'graph.relations': 'Connections',
   'graph.notes': 'Notes that mention it',
   'graph.hint':

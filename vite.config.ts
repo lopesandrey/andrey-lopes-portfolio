@@ -65,5 +65,8 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '')
   return {
     plugins: [react(), askApi(env.ANTHROPIC_API_KEY || env.CLAUDE_API)],
+    // The 3D graph chunk (three.js) is about 580 KB minified but loads lazily,
+    // outside the initial budget that check:budget enforces.
+    build: { chunkSizeWarningLimit: 650 },
   }
 })

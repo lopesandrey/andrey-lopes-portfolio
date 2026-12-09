@@ -16,6 +16,12 @@
   --on-accent: light-dark(#ffffff, #0f172a);
   --accent-soft: light-dark(rgba(21, 128, 61, 0.1), rgba(34, 197, 94, 0.14));
   --grid-line: light-dark(rgba(15, 23, 42, 0.07), rgba(248, 250, 252, 0.06));
+  /* Graph node kinds: distinct hues that hold 3:1 against both backgrounds. */
+  --kind-person: light-dark(#15803d, #22c55e);
+  --kind-company: light-dark(#2563eb, #60a5fa);
+  --kind-project: light-dark(#b45309, #fbbf24);
+  --kind-tech: light-dark(#7c3aed, #a78bfa);
+  --kind-hobby: light-dark(#be185d, #f472b6);
   --term-bg: light-dark(#0f172a, #0a0f1d);
   --term-fg: #cbd5e1;
   --term-accent: #4ade80;
@@ -1272,6 +1278,78 @@ summary:focus-visible {
 .node-dim {
   opacity: 0.35;
 }
+
+.graph-stage {
+  position: relative;
+}
+
+/* The 3D canvas keeps the flat graph's 16:9 frame, so swapping them does not move the page. */
+.graph-3d {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background:
+    radial-gradient(60% 70% at 50% 45%, var(--accent-soft), transparent 75%),
+    var(--bg);
+  cursor: grab;
+}
+
+.graph-3d:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 36rem) {
+  .graph-3d {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.graph-legend li {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.graph-legend svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.graph-legend svg * {
+  fill: currentColor;
+}
+
+.graph-legend .kind-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+.graph-legend .kind-person svg { color: var(--kind-person); }
+.graph-legend .kind-company svg { color: var(--kind-company); }
+.graph-legend .kind-project svg { color: var(--kind-project); }
+.graph-legend .kind-tech svg { color: var(--kind-tech); }
+.graph-legend .kind-hobby svg { color: var(--kind-hobby); }
+
+/* The flat graph uses the same kind colors on its node outlines. */
+.node.kind-person circle { stroke: var(--kind-person); }
+.node.kind-company circle { stroke: var(--kind-company); }
+.node.kind-project circle { stroke: var(--kind-project); }
+.node.kind-tech circle { stroke: var(--kind-tech); }
+.node.kind-hobby circle { stroke: var(--kind-hobby); }
 
 .graph-panel {
   padding: 1rem 1.25rem;

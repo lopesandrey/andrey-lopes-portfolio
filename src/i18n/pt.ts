@@ -53,6 +53,14 @@ export const pt: Record<MessageKey, string> = {
     'é feito com',
   'rel.includes':
     'inclui',
+  'graph.legend': 'Legenda',
+  'graph.kind.person': 'Andrey',
+  'graph.kind.company': 'Empresa',
+  'graph.kind.project': 'Projeto',
+  'graph.kind.tech': 'Tecnologia',
+  'graph.kind.hobby': 'Hobby',
+  'graph.hint3d':
+    'Arraste para girar o grafo. Clique numa forma, ou escolha um conceito abaixo, para ver as conexões.',
   'graph.relations': 'Conexões',
   'graph.notes': 'Notas que o mencionam',
   'graph.hint':

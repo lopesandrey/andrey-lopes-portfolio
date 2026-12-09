@@ -151,6 +151,14 @@ describe('Labs', () => {
 })
 
 describe('GraphDemo', () => {
+  it('falls back to the flat graph without WebGL and shows a shape legend', () => {
+    const { container } = render(<GraphDemo locale="pt" highlighted={new Set()} />)
+    expect(container.querySelector('svg.graph')).not.toBeNull()
+    expect(container.querySelector('canvas')).toBeNull()
+    const legend = screen.getByRole('list', { name: 'Legenda' })
+    expect(within(legend).getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Andrey', 'Empresa', 'Projeto', 'Tecnologia', 'Hobby'])
+  })
+
   it('shows connections and notes for the selected concept, and clears on a second click', () => {
     render(<GraphDemo locale="en" highlighted={new Set()} />)
     const picker = screen.getByRole('group', { name: 'Pick a concept' })
