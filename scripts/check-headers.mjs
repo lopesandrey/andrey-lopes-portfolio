@@ -126,7 +126,7 @@ function checkPermissionsPolicy(value, violations) {
 const TAG_RE = /<([a-zA-Z][a-zA-Z0-9-]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
 const ATTR_RE = /([^\s"'>/=]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?/g;
 
-function checkIndexHtml(html, violations) {
+function checkIndexHtml(html, violations, label = 'index.html') {
   const markup = html.replace(/<!--[\s\S]*?-->/g, '');
   for (const match of markup.matchAll(TAG_RE)) {
     const tag = match[1].toLowerCase();
@@ -135,27 +135,29 @@ function checkIndexHtml(html, violations) {
     // A JSON-LD block is data, not code: CSP does not run it and it cannot carry handlers.
     const isJsonLd = /\btype\s*=\s*(["'])application\/ld\+json\1/i.test(match[2]);
     if (tag === 'script' && !attrNames.includes('src') && !isJsonLd) {
-      violations.push('index.html: inline <script> without src is forbidden');
+      violations.push(`${label}: inline <script> without src is forbidden`);
     }
     if (tag === 'style') {
-      violations.push('index.html: <style> element is forbidden');
+      violations.push(`${label}: <style> element is forbidden`);
     }
     if (attrNames.includes('style')) {
-      violations.push(`index.html: style attribute on <${tag}> is forbidden`);
+      violations.push(`${label}: style attribute on <${tag}> is forbidden`);
     }
     for (const name of attrNames) {
       if (name.startsWith('on')) {
-        violations.push(`index.html: inline event handler "${name}" on <${tag}> is forbidden`);
+        violations.push(`${label}: inline event handler "${name}" on <${tag}> is forbidden`);
       }
     }
   }
 }
 
 /**
- * Checks the security headers in a Cloudflare `_headers` file and the built index.html.
+ * Checks the security headers in a Cloudflare `_headers` file and the built pages.
+ * @param {string} indexHtml the built dist/index.html
+ * @param {Record<string, string>} [extraPages] more built pages to check, keyed by their path label (for example `pt/index.html`)
  * @returns {string[]} human-readable violations; an empty list means pass
  */
-export function checkHeaders(headersText, indexHtml) {
+export function checkHeaders(headersText, indexHtml, extraPages = {}) {
   const violations = [];
   const blocks = parseHeaderBlocks(headersText);
   const globalHeaders = blocks.get(GLOBAL_BLOCK) ?? [];
@@ -180,6 +182,7 @@ export function checkHeaders(headersText, indexHtml) {
   if (permissions !== null) checkPermissionsPolicy(permissions, violations);
 
   checkIndexHtml(indexHtml, violations);
+  for (const [label, html] of Object.entries(extraPages)) checkIndexHtml(html, violations, label);
   return violations;
 }
 
@@ -223,7 +226,7 @@ function isMainModule() {
 
 function runCli() {
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-  const inputs = { headers: 'public/_headers', html: 'dist/index.html', vercel: 'vercel.json' };
+  const inputs = { headers: 'public/_headers', html: 'dist/index.html', htmlPt: 'dist/pt/index.html', vercel: 'vercel.json' };
   const texts = {};
   const problems = [];
 
@@ -236,7 +239,7 @@ function runCli() {
   }
 
   if (problems.length === 0) {
-    problems.push(...checkHeaders(texts.headers, texts.html));
+    problems.push(...checkHeaders(texts.headers, texts.html, { 'pt/index.html': texts.htmlPt }));
     problems.push(...checkVercelMatches(texts.headers, texts.vercel));
   }
 
@@ -245,7 +248,7 @@ function runCli() {
     process.exitCode = 1;
     return;
   }
-  console.log('check-headers: OK (public/_headers, vercel.json and dist/index.html)');
+  console.log('check-headers: OK (public/_headers, vercel.json, dist/index.html and dist/pt/index.html)');
 }
 
 if (isMainModule()) {

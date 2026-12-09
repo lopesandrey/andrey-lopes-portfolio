@@ -10,6 +10,8 @@ Andrey Lopes's portfolio, in English and Portuguese, built with React, TypeScrip
 
 The page reads four things from the browser, and only in the browser: the preferred language and the color scheme, which pick the first language and theme; the reduced-motion preference, which turns animation off; and the `for` query parameter, which adds an optional greeting with a company name.
 
+The language toggle also writes the chosen language into the current browser history entry, so back and forward keep working; that stays in the session history and is not stored anywhere else.
+
 Those values stay in the browser. The one thing the page sends is a question typed or picked in the assistant, with the current language, to `/api/ask`, which forwards the question to the Claude API. The function logs token counts and error status, never the question. The rate limiter keeps the client IP in memory. The page sets no cookies, runs no analytics and uses no storage.
 
 The `for` parameter accepts letters, digits, space and `. , & ' ’ -` (up to 60

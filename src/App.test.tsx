@@ -33,7 +33,7 @@ describe('App', () => {
       prefersDark: true,
     })
     render(<App />)
-    expect(document.documentElement.lang).toBe('pt')
+    expect(document.documentElement.lang).toBe('pt-BR')
     expect(document.documentElement.dataset.theme).toBe('dark')
   })
 
@@ -43,7 +43,7 @@ describe('App', () => {
     expect(screen.getByText('See my work')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Português' }))
     expect(screen.queryByText('See my work')).toBeNull()
-    expect(document.documentElement.lang).toBe('pt')
+    expect(document.documentElement.lang).toBe('pt-BR')
     fireEvent.click(screen.getByRole('button', { name: 'English' }))
     expect(screen.getByText('See my work')).toBeTruthy()
     expect(document.documentElement.lang).toBe('en')
@@ -105,6 +105,89 @@ describe('App', () => {
     render(<App />)
     fireEvent.click(screen.getByRole('button', { name: 'Português' }))
     expect(spy).toHaveBeenCalledTimes(1)
+  })
+
+  describe('language URLs', () => {
+    it('starts in Portuguese at /pt/ even for an English browser', () => {
+      vi.spyOn(collect, 'collectEnv').mockImplementation((win) => ({
+        ...collect.SAFE_ENV,
+        languages: ['en-US'],
+        pathname: win.location.pathname,
+      }))
+      window.history.pushState({}, '', '/pt/')
+      render(<App />)
+      expect(screen.getByText('Ver meus trabalhos')).toBeTruthy()
+      expect(document.documentElement.lang).toBe('pt-BR')
+      expect(document.title).toBe('Andrey Lopes, Engenheiro Front-end')
+      expect(window.location.pathname).toBe('/pt/')
+    })
+
+    it('pushes the language URL on toggle, keeping the query string and the hash', () => {
+      vi.spyOn(collect, 'collectEnv').mockReturnValue({ ...collect.SAFE_ENV, languages: ['en-US'] })
+      window.history.pushState({}, '', '/?for=Acme#about')
+      const push = vi.spyOn(window.history, 'pushState')
+      render(<App />)
+      expect(document.title).toBe('Andrey Lopes, Front-end Engineer')
+      fireEvent.click(screen.getByRole('button', { name: 'Português' }))
+      expect(push).toHaveBeenCalledWith({ locale: 'pt' }, '', '/pt/?for=Acme#about')
+      expect(window.location.pathname).toBe('/pt/')
+      expect(window.location.search).toBe('?for=Acme')
+      expect(window.location.hash).toBe('#about')
+      expect(window.history.state).toEqual({ locale: 'pt' })
+      expect(document.title).toBe('Andrey Lopes, Engenheiro Front-end')
+      fireEvent.click(screen.getByRole('button', { name: 'English' }))
+      expect(window.location.pathname).toBe('/')
+      expect(window.location.search).toBe('?for=Acme')
+      expect(window.history.state).toEqual({ locale: 'en' })
+      expect(document.title).toBe('Andrey Lopes, Front-end Engineer')
+    })
+
+    it('does not push a history entry when the active language is pressed again', () => {
+      vi.spyOn(collect, 'collectEnv').mockReturnValue({ ...collect.SAFE_ENV, languages: ['en-US'] })
+      const push = vi.spyOn(window.history, 'pushState')
+      render(<App />)
+      fireEvent.click(screen.getByRole('button', { name: 'English' }))
+      expect(push).not.toHaveBeenCalled()
+    })
+
+    it('moves a Portuguese browser from / to /pt/ without adding a history entry', () => {
+      vi.spyOn(collect, 'collectEnv').mockReturnValue({ ...collect.SAFE_ENV, languages: ['pt-BR'], pathname: '/' })
+      window.history.pushState({}, '', '/?for=Acme')
+      const push = vi.spyOn(window.history, 'pushState')
+      const replace = vi.spyOn(window.history, 'replaceState')
+      render(<App />)
+      expect(replace).toHaveBeenCalledWith({ locale: 'pt' }, '', '/pt/?for=Acme')
+      expect(push).not.toHaveBeenCalled()
+      expect(window.location.pathname).toBe('/pt/')
+      expect(window.location.search).toBe('?for=Acme')
+    })
+
+    it('leaves the URL alone for an English browser at /', () => {
+      vi.spyOn(collect, 'collectEnv').mockReturnValue({ ...collect.SAFE_ENV, languages: ['en-US'] })
+      const replace = vi.spyOn(window.history, 'replaceState')
+      render(<App />)
+      expect(replace).not.toHaveBeenCalled()
+      expect(window.location.pathname).toBe('/')
+    })
+
+    it('follows back and forward between the language URLs', () => {
+      window.history.pushState({}, '', '/')
+      render(<App />)
+      fireEvent.click(screen.getByRole('button', { name: 'Português' }))
+      expect(screen.queryByText('See my work')).toBeNull()
+      act(() => {
+        window.history.replaceState({}, '', '/')
+        window.dispatchEvent(new PopStateEvent('popstate'))
+      })
+      expect(screen.getByText('See my work')).toBeTruthy()
+      expect(document.documentElement.lang).toBe('en')
+      act(() => {
+        window.history.replaceState({ locale: 'pt' }, '', '/pt/')
+        window.dispatchEvent(new PopStateEvent('popstate'))
+      })
+      expect(screen.queryByText('See my work')).toBeNull()
+      expect(document.documentElement.lang).toBe('pt-BR')
+    })
   })
 
   it('links the résumé in the visitor language and changes the link with the language', () => {

@@ -124,18 +124,6 @@ export const en = {
     '2023',
   'about.ch5.body':
     'Defined the architecture with the tech lead, moved the project to Vite and Vitest, upgraded Ant Design and delivered Tableau dashboards for budget analysis. Stack: React, styled-components and RTK Query.',
-  'chart.title':
-    'Career timeline, 2019 to 2026',
-  'chart.mb':
-    'MB Labs',
-  'chart.venturus':
-    'Venturus',
-  'chart.planning':
-    'Budget planning',
-  'chart.budgeting':
-    'Budgeting system',
-  'chart.supplier':
-    'Supplier and contract platform',
   'glance.title':
     'At a glance',
   'glance.role':
@@ -182,12 +170,6 @@ export const en = {
     '2020 to 2022',
   'about.ch6.body':
     'Rewrote a Java and JavaFX desktop system in React. Built with styled-components and Redux.',
-  'chart.stations':
-    'Factory station management',
-  'chart.research':
-    'Stock and options research',
-  'chart.acoustic':
-    'Acoustic data analysis',
   'ask.title':
     'Ask about my work',
   'ask.lead':
@@ -209,6 +191,7 @@ export const en = {
   'ask.suggest4':
     'What is he looking for next?',
   'ask.limit': 'Up to 300 characters.',
+  'meta.title': 'Andrey Lopes, Front-end Engineer',
   'skip.label': 'Skip to content',
   'ask.privacy':
     'Only the questions you ask here leave your browser, and they go to Claude through a server. The site does not save them.',

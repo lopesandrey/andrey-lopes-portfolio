@@ -22,14 +22,22 @@ describe('collectEnv', () => {
       asWin({
         navigator: { languages: ['pt-BR', 'en-US'] },
         matchMedia: matchMediaFor({ '(prefers-color-scheme: dark)': true, '(prefers-reduced-motion: reduce)': true }),
-        location: { search: '?for=Acme' },
+        location: { search: '?for=Acme', pathname: '/pt/' },
+        history: { state: { locale: 'en' } },
       }),
     )
-    expect(env).toEqual({ languages: ['pt-BR', 'en-US'], prefersDark: true, reducedMotion: true, search: '?for=Acme' })
+    expect(env).toEqual({
+      languages: ['pt-BR', 'en-US'],
+      prefersDark: true,
+      reducedMotion: true,
+      search: '?for=Acme',
+      pathname: '/pt/',
+      chosenLocale: 'en',
+    })
   })
 
   it('reads nothing else from the browser', () => {
-    expect(Object.keys(collectEnv(asWin({})))).toEqual(['languages', 'prefersDark', 'reducedMotion', 'search'])
+    expect(Object.keys(collectEnv(asWin({})))).toEqual(['languages', 'prefersDark', 'reducedMotion', 'search', 'pathname', 'chosenLocale'])
   })
 
   it('survives a throwing matchMedia and keeps the other fields', () => {
@@ -52,6 +60,9 @@ describe('collectEnv', () => {
       get matchMedia(): never {
         return throwing()
       },
+      get history(): never {
+        return throwing()
+      },
     })
     expect(collectEnv(win)).toEqual(SAFE_ENV)
   })
@@ -64,5 +75,21 @@ describe('collectEnv', () => {
   it('ignores non-string language entries and a non-string search', () => {
     expect(collectEnv(asWin({ navigator: { languages: ['pt', 3, null] } })).languages).toEqual(['pt'])
     expect(collectEnv(asWin({ location: { search: 5 } })).search).toBe('')
+  })
+
+  it('reads the pathname and ignores a non-string one', () => {
+    expect(collectEnv(asWin({ location: { pathname: '/pt/' } })).pathname).toBe('/pt/')
+    expect(collectEnv(asWin({ location: { pathname: 5 } })).pathname).toBe('/')
+  })
+
+  it('reads the chosen language from the history entry and validates it', () => {
+    const chosen = (state: unknown) => collectEnv(asWin({ history: { state } })).chosenLocale
+    expect(chosen({ locale: 'pt' })).toBe('pt')
+    expect(chosen({ locale: 'en' })).toBe('en')
+    expect(chosen({ locale: 'fr' })).toBeNull()
+    expect(chosen({ locale: 3 })).toBeNull()
+    expect(chosen({})).toBeNull()
+    expect(chosen(null)).toBeNull()
+    expect(chosen('pt')).toBeNull()
   })
 })

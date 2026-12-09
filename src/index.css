@@ -394,119 +394,6 @@ summary:focus-visible {
   font-weight: 500;
 }
 
-/* ---------- career gantt chart ---------- */
-.career {
-  margin: 2rem 0 2.5rem;
-  padding: 1.25rem 1.5rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.career-caption {
-  margin-bottom: 1rem;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.career-rows {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.career-row,
-.career-axis {
-  display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  gap: 1rem;
-  align-items: center;
-}
-
-.career-row {
-  padding: 0.45rem 0;
-}
-
-.career-label {
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
-.career-project .career-label {
-  padding-left: 1rem;
-  font-weight: 500;
-}
-
-.career-period {
-  display: block;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 400;
-}
-
-.career-track {
-  position: relative;
-  height: 0.9rem;
-  /* one vertical gridline per year: eight columns from 2019 to 2027 */
-  background: repeating-linear-gradient(
-    to right,
-    var(--border) 0 1px,
-    transparent 1px calc(100% / 8)
-  );
-}
-
-.career-bar {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--bar-left);
-  width: var(--bar-width);
-  min-width: 4px;
-  border-radius: 999px;
-  background: var(--fg);
-  opacity: 0.85;
-}
-
-.career-project .career-bar {
-  top: 0.15rem;
-  bottom: 0.15rem;
-  background: var(--accent);
-  opacity: 1;
-}
-
-.career-axis {
-  margin-top: 0.35rem;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-}
-
-.career-axis-years {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-}
-
-@media (max-width: 40rem) {
-  .career {
-    padding: 1rem;
-  }
-  .career-row,
-  .career-axis {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
-  }
-  .career-axis-spacer {
-    display: none;
-  }
-  .career-axis-years span:nth-child(even) {
-    visibility: hidden;
-  }
-}
-
 /* ---------- sections ---------- */
 .block {
   margin-top: 6rem;
@@ -1465,7 +1352,6 @@ body::before {
   .topbar-inner,
   .chips li,
   .glance,
-  .career,
   .timeline .chapters li,
   .project-card,
   .ask {
@@ -1513,7 +1399,6 @@ body::before {
   .topbar-inner,
   .chips li,
   .glance,
-  .career,
   .timeline .chapters li,
   .project-card,
   .ask {

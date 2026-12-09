@@ -130,18 +130,6 @@ export const pt: Record<MessageKey, string> = {
     '2023',
   'about.ch5.body':
     'Defini a arquitetura com o líder técnico, migrei o projeto para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau para análise de orçamento. Stack: React, styled-components e RTK Query.',
-  'chart.title':
-    'Linha do tempo da carreira, 2019 a 2026',
-  'chart.mb':
-    'MB Labs',
-  'chart.venturus':
-    'Venturus',
-  'chart.planning':
-    'Planejamento orçamentário',
-  'chart.budgeting':
-    'Sistema de orçamento',
-  'chart.supplier':
-    'Plataforma de fornecedores e contratos',
   'glance.title':
     'Em resumo',
   'glance.role':
@@ -186,12 +174,6 @@ export const pt: Record<MessageKey, string> = {
     '2020 a 2022',
   'about.ch6.body':
     'Reescrevi em React, com styled-components e Redux, um sistema desktop feito em Java e JavaFX.',
-  'chart.stations':
-    'Gestão de estações de fábrica',
-  'chart.research':
-    'Pesquisa de ações e opções',
-  'chart.acoustic':
-    'Análise de dados acústicos',
   'ask.title':
     'Pergunte sobre meu trabalho',
   'ask.lead':
@@ -213,6 +195,7 @@ export const pt: Record<MessageKey, string> = {
   'ask.suggest4':
     'O que ele procura agora?',
   'ask.limit': 'Até 300 caracteres.',
+  'meta.title': 'Andrey Lopes, Engenheiro Front-end',
   'skip.label': 'Ir para o conteúdo',
   'ask.privacy':
     'Só as perguntas feitas aqui saem do seu navegador, e vão para o Claude por um servidor. O site não as guarda.',

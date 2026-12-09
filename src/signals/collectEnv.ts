@@ -7,6 +7,8 @@ export const SAFE_ENV: BrowserEnv = {
   prefersDark: false,
   reducedMotion: false,
   search: '',
+  pathname: '/',
+  chosenLocale: null,
 }
 
 // Runs one browser access; any throw yields the fallback.
@@ -40,13 +42,27 @@ function readSearch(win: Window): string {
   return typeof search === 'string' ? search : SAFE_ENV.search
 }
 
+function readPathname(win: Window): string {
+  const pathname = guard<unknown>(() => win.location.pathname, '/')
+  return typeof pathname === 'string' ? pathname : SAFE_ENV.pathname
+}
+
+// The language chosen with the toggle lives in the history entry (not in storage).
+function readChosenLocale(win: Window): BrowserEnv['chosenLocale'] {
+  const locale = guard<unknown>(() => (win.history.state as { locale?: unknown } | null)?.locale, null)
+  return locale === 'en' || locale === 'pt' ? locale : SAFE_ENV.chosenLocale
+}
+
 // Only what the page uses: language and color scheme choose the defaults,
-// reduced motion turns animation off, and the query string carries `?for=`.
+// reduced motion turns animation off, the query string carries `?for=`, the
+// path selects the language page and the history entry remembers the toggle.
 export function collectEnv(win: Window & typeof globalThis): BrowserEnv {
   return {
     languages: readLanguages(win),
     prefersDark: matches(win, '(prefers-color-scheme: dark)', SAFE_ENV.prefersDark),
     reducedMotion: matches(win, '(prefers-reduced-motion: reduce)', SAFE_ENV.reducedMotion),
     search: readSearch(win),
+    pathname: readPathname(win),
+    chosenLocale: readChosenLocale(win),
   }
 }

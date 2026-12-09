@@ -1,5 +1,4 @@
 import { RESUME } from '../lib/resume'
-import { CareerChart } from './CareerChart'
 import { makeTranslator, type Locale, type MessageKey } from '../i18n'
 
 const EMAIL = 'lopesandrey199@gmail.com'
@@ -57,7 +56,6 @@ export function About({ locale }: { locale: Locale }) {
       <h2 id="about-title" className="block-title">
         {t('about.title')}
       </h2>
-      <CareerChart locale={locale} />
       <div className="about-grid">
         <div className="about-prose">
           <p>{t('about.p1')}</p>

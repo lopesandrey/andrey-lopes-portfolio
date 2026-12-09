@@ -288,6 +288,29 @@ describe('checkHeaders: index.html', () => {
   });
 });
 
+describe('checkHeaders: extra pages', () => {
+  const page = (body) => `<!doctype html><html><body>${body}</body></html>`;
+
+  it('accepts clean extra pages', () => {
+    expect(checkHeaders(headersFile(), CLEAN_HTML, { 'pt/index.html': CLEAN_HTML })).toEqual([]);
+  });
+
+  it('flags a violation in an extra page and names the page', () => {
+    expect(checkHeaders(headersFile(), CLEAN_HTML, { 'pt/index.html': page('<script>x()</script>') })).toEqual([
+      'pt/index.html: inline <script> without src is forbidden',
+    ]);
+    expect(checkHeaders(headersFile(), CLEAN_HTML, { 'pt/index.html': page('<b onclick="x()">y</b>') })).toEqual([
+      'pt/index.html: inline event handler "onclick" on <b> is forbidden',
+    ]);
+  });
+
+  it('still names index.html for the main page', () => {
+    expect(checkHeaders(headersFile(), page('<style>a{}</style>'), { 'pt/index.html': CLEAN_HTML })).toEqual([
+      'index.html: <style> element is forbidden',
+    ]);
+  });
+});
+
 describe('checkHeaders: the real public/_headers file', () => {
   it('passes against an empty page', () => {
     const text = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');

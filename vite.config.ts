@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import react from '@vitejs/plugin-react'
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { resolve } from 'node:path'
 import { defineConfig, loadEnv, type Connect, type Plugin } from 'vite'
 import { createAskHandler } from './src/server/ask'
 
@@ -67,6 +68,12 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), askApi(env.ANTHROPIC_API_KEY || env.CLAUDE_API)],
     // The 3D graph chunk (three.js) is about 580 KB minified but loads lazily,
     // outside the initial budget that check:budget enforces.
-    build: { chunkSizeWarningLimit: 650 },
+    // Two entry pages: the English root and the Portuguese /pt/ twin.
+    build: {
+      chunkSizeWarningLimit: 650,
+      rollupOptions: {
+        input: { main: resolve(import.meta.dirname, 'index.html'), pt: resolve(import.meta.dirname, 'pt/index.html') },
+      },
+    },
   }
 })

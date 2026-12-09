@@ -26,6 +26,20 @@ describe('deriveSignals locale', () => {
   })
 })
 
+describe('deriveSignals locale from the URL and the chosen language', () => {
+  it.each<[string, Partial<BrowserEnv>, 'en' | 'pt']>([
+    ['the /pt path wins over an English browser', { pathname: '/pt/', languages: ['en-US'] }, 'pt'],
+    ['the /pt path without a slash', { pathname: '/pt' }, 'pt'],
+    ['the /pt path wins over a chosen English', { pathname: '/pt/', chosenLocale: 'en' }, 'pt'],
+    ['a chosen language wins over the browser language', { chosenLocale: 'en', languages: ['pt-BR'] }, 'en'],
+    ['a chosen Portuguese wins over an English browser', { chosenLocale: 'pt', languages: ['en-US'] }, 'pt'],
+    ['no choice falls back to the browser language', { chosenLocale: null, languages: ['pt-BR'] }, 'pt'],
+    ['the root path with an English browser', { pathname: '/', languages: ['en-US'] }, 'en'],
+  ])('%s', (_name, overrides, expected) => {
+    expect(deriveSignals(envWith(overrides)).locale).toBe(expected)
+  })
+})
+
 describe('deriveSignals passthrough fields', () => {
   it('maps prefersDark to the theme', () => {
     expect(deriveSignals(envWith({ prefersDark: true })).theme).toBe('dark')
