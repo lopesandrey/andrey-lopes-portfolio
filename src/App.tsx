@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { conceptsOf } from './lib/ask'
-import { Intro } from './components/Intro'
+import { Intro, TopBar } from './components/Intro'
 import { Labs } from './components/Labs'
 import { About, Contact, Projects, Skills } from './components/Profile'
 import { makeTranslator, type Locale } from './i18n'
@@ -36,13 +36,16 @@ export function App() {
   // Concepts of the last answer, highlighted in the knowledge graph below.
   const [highlighted, setHighlighted] = useState<ReadonlySet<string>>(() => new Set())
 
+  const t = makeTranslator(locale)
+
   return (
-    <main className="page">
-      <Intro
-        signals={signals}
+    <div className="page">
+      <a className="skip-link" href="#main">
+        {t('skip.label')}
+      </a>
+      <TopBar
         locale={locale}
         onLocaleChange={setLocale}
-        onAnswer={(answer) => setHighlighted(answer === null ? new Set() : conceptsOf(answer))}
         controls={
           <button
             type="button"
@@ -50,16 +53,23 @@ export function App() {
             aria-pressed={theme === 'dark'}
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
           >
-            {makeTranslator(locale)('theme.dark')}
+            {t('theme.dark')}
           </button>
         }
       />
-      <About locale={locale} />
-      <Projects locale={locale} />
-      <Skills locale={locale} />
-      <Labs locale={locale} highlighted={highlighted} />
-      <Contact locale={locale} />
-      <footer className="footer">{makeTranslator(locale)('footer.note')}</footer>
-    </main>
+      <main id="main">
+        <Intro
+          signals={signals}
+          locale={locale}
+          onAnswer={(answer) => setHighlighted(answer === null ? new Set() : conceptsOf(answer))}
+        />
+        <About locale={locale} />
+        <Projects locale={locale} />
+        <Skills locale={locale} />
+        <Labs locale={locale} highlighted={highlighted} />
+        <Contact locale={locale} />
+      </main>
+      <footer className="footer">{t('footer.note')}</footer>
+    </div>
   )
 }

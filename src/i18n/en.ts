@@ -206,6 +206,8 @@ export const en = {
     'How does he use AI at work?',
   'ask.suggest4':
     'How did a hobby turn into a project?',
+  'ask.limit': 'Up to 300 characters.',
+  'skip.label': 'Skip to content',
   'ask.privacy':
     'Only the questions you ask here leave your browser, and they go to Claude through a server. The site does not save them.',
   'ask.loading':

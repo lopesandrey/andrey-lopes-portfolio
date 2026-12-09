@@ -101,6 +101,7 @@ export function AskPanel({ locale, onAnswer }: AskPanelProps) {
           value={question}
           maxLength={MAX_QUESTION_LENGTH}
           placeholder={t('ask.placeholder')}
+          aria-describedby={`${baseId}-limit`}
           autoComplete="off"
           onChange={(event) => setQuestion(event.target.value)}
         />
@@ -116,7 +117,9 @@ export function AskPanel({ locale, onAnswer }: AskPanelProps) {
         ))}
       </div>
 
-      <p className="ask-privacy">{t('ask.privacy')}</p>
+      <p className="ask-privacy">
+        <span id={`${baseId}-limit`}>{t('ask.limit')}</span> {t('ask.privacy')}
+      </p>
 
       <div className="ask-result" aria-live="polite" aria-busy={state.kind === 'loading'}>
         {state.kind === 'loading' ? (

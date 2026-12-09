@@ -132,7 +132,9 @@ function checkIndexHtml(html, violations) {
     const tag = match[1].toLowerCase();
     const attrNames = [...match[2].matchAll(ATTR_RE)].map((a) => a[1].toLowerCase());
 
-    if (tag === 'script' && !attrNames.includes('src')) {
+    // A JSON-LD block is data, not code: CSP does not run it and it cannot carry handlers.
+    const isJsonLd = /\btype\s*=\s*(["'])application\/ld\+json\1/i.test(match[2]);
+    if (tag === 'script' && !attrNames.includes('src') && !isJsonLd) {
       violations.push('index.html: inline <script> without src is forbidden');
     }
     if (tag === 'style') {

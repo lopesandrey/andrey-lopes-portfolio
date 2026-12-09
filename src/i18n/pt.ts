@@ -210,6 +210,8 @@ export const pt: Record<MessageKey, string> = {
     'Como ele usa IA no trabalho?',
   'ask.suggest4':
     'Como um hobby virou projeto?',
+  'ask.limit': 'Até 300 caracteres.',
+  'skip.label': 'Ir para o conteúdo',
   'ask.privacy':
     'Só as perguntas feitas aqui saem do seu navegador, e vão para o Claude por um servidor. O site não as guarda.',
   'ask.loading':

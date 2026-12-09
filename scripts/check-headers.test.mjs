@@ -182,6 +182,17 @@ describe('checkHeaders: parsing edge cases', () => {
     expect(violations).toEqual(['Content-Security-Policy is missing from the /* block']);
   });
 
+  it('allows a JSON-LD data block but not other inline script types or a handler on it', () => {
+    const page = (script) => `<!doctype html><html><head>${script}</head><body></body></html>`;
+    expect(checkHeaders(headersFile(), page('<script type="application/ld+json">{"@type":"Person"}</script>'))).toEqual([]);
+    expect(checkHeaders(headersFile(), page('<script type="text/plain">x</script>'))).toEqual([
+      'index.html: inline <script> without src is forbidden',
+    ]);
+    expect(checkHeaders(headersFile(), page('<script type="application/ld+json" onerror="x()">{}</script>'))).toEqual([
+      'index.html: inline event handler "onerror" on <script> is forbidden',
+    ]);
+  });
+
   it('flags an uppercase <SCRIPT> without src as an inline script', () => {
     const html = '<!doctype html><html><body><SCRIPT>alert(1)</SCRIPT></body></html>';
     expect(checkHeaders(headersFile(), html)).toEqual([

@@ -17,9 +17,13 @@ describe('App', () => {
     window.history.pushState({}, '', '/')
   })
 
-  it('renders a main landmark', () => {
+  it('renders the landmarks: banner and navigation before main, footer after it, and a skip link', () => {
     render(<App />)
-    expect(screen.getByRole('main')).toBeTruthy()
+    const main = screen.getByRole('main')
+    expect(main.id).toBe('main')
+    expect(main.contains(screen.getByRole('banner'))).toBe(false)
+    expect(main.contains(screen.getByRole('contentinfo'))).toBe(false)
+    expect(screen.getByRole('link', { name: 'Skip to content' }).getAttribute('href')).toBe('#main')
   })
 
   it('sets the document language and theme from the derived signals', () => {

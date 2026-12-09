@@ -32,17 +32,58 @@ const NAV: readonly { href: string; label: MessageKey }[] = [
 interface IntroProps {
   signals: VisitorSignals
   locale: Locale
+  /** Called with each answer from the assistant, or null after an error. */
+  onAnswer?: (answer: AskAnswer | null) => void
+}
+
+interface TopBarProps {
+  locale: Locale
   onLocaleChange: (locale: Locale) => void
   /** Extra controls rendered next to the language toggle (for example the theme toggle). */
   controls?: ReactNode
-  /** Called with each answer from the assistant, or null after an error. */
-  onAnswer?: (answer: AskAnswer | null) => void
+}
+
+export function TopBar({ locale, onLocaleChange, controls }: TopBarProps) {
+  const t = (key: Parameters<typeof translate>[1]) => translate(locale, key)
+  return (
+    <header className="topbar">
+      <div className="topbar-inner">
+        <a className="brand" href="#top" aria-label={OWNER_NAME}>
+          AL
+        </a>
+        <nav className="nav" aria-label={t('nav.label')}>
+          {NAV.map((item) => (
+            <a key={item.href} href={item.href}>
+              {t(item.label)}
+            </a>
+          ))}
+        </nav>
+        <div className="toolbar">
+          {controls}
+          <div className="lang-toggle" role="group" aria-label={t('lang.toggleLabel')}>
+            {LOCALES.map((option) => (
+              <button
+                key={option.locale}
+                type="button"
+                lang={option.locale}
+                className="lang-button"
+                aria-pressed={locale === option.locale}
+                onClick={() => onLocaleChange(option.locale)}
+              >
+                {t(option.labelKey)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </header>
+  )
 }
 
 // Every value that comes from the visitor's environment (company, referrer
 // host) is passed to translate() and rendered as a React text node, so it can
 // never be interpreted as markup.
-export function Intro({ signals, locale, onLocaleChange, controls, onAnswer = () => {} }: IntroProps) {
+export function Intro({ signals, locale, onAnswer = () => {} }: IntroProps) {
   const titleId = useId()
   const glanceId = useId()
   const t = (key: Parameters<typeof translate>[1], params?: Record<string, string>) =>
@@ -56,39 +97,6 @@ export function Intro({ signals, locale, onLocaleChange, controls, onAnswer = ()
   const fadeIn = signals.reducedMotion ? 'intro' : 'intro motion-fade-in'
 
   return (
-    <>
-      <header className="topbar">
-        <div className="topbar-inner">
-          <a className="brand" href="#top" aria-label={OWNER_NAME}>
-            AL
-          </a>
-          <nav className="nav" aria-label={t('nav.label')}>
-            {NAV.map((item) => (
-              <a key={item.href} href={item.href}>
-                {t(item.label)}
-              </a>
-            ))}
-          </nav>
-          <div className="toolbar">
-            {controls}
-            <div className="lang-toggle" role="group" aria-label={t('lang.toggleLabel')}>
-              {LOCALES.map((option) => (
-                <button
-                  key={option.locale}
-                  type="button"
-                  lang={option.locale}
-                  className="lang-button"
-                  aria-pressed={locale === option.locale}
-                  onClick={() => onLocaleChange(option.locale)}
-                >
-                  {t(option.labelKey)}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </header>
-
       <section id="top" className={fadeIn} aria-labelledby={titleId}>
         <div className="hero-grid">
           <div>
@@ -143,6 +151,5 @@ export function Intro({ signals, locale, onLocaleChange, controls, onAnswer = ()
         </div>
         <AskPanel locale={locale} onAnswer={onAnswer} />
       </section>
-    </>
   )
 }

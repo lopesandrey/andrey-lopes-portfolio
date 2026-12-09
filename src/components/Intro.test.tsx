@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import html from '../../index.html?raw'
 import type { VisitorSignals } from '../signals/types'
 import { expectNoAxeViolations } from '../test/axe'
-import { Intro } from './Intro'
+import { Intro, TopBar } from './Intro'
 
 function makeSignals(overrides: Partial<VisitorSignals> = {}): VisitorSignals {
   return {
@@ -17,33 +17,33 @@ function makeSignals(overrides: Partial<VisitorSignals> = {}): VisitorSignals {
 
 describe('Intro', () => {
   it('greets the company by name as text', () => {
-    render(<Intro signals={makeSignals({ forCompany: 'Acme' })} locale="en" onLocaleChange={vi.fn()} />)
+    render(<Intro signals={makeSignals({ forCompany: 'Acme' })} locale="en" />)
     expect(screen.getByText('Hello, Acme.')).toBeTruthy()
   })
 
   it('shows no greeting without a company', () => {
-    const { container } = render(<Intro signals={makeSignals()} locale="en" onLocaleChange={vi.fn()} />)
+    const { container } = render(<Intro signals={makeSignals()} locale="en" />)
     expect(container.querySelector('.intro-greeting')).toBeNull()
   })
 
   it('renders a hostile company value as literal text, not markup', () => {
     const hostile = '<img src=x onerror=alert(1)>'
     const { container } = render(
-      <Intro signals={makeSignals({ forCompany: hostile })} locale="en" onLocaleChange={vi.fn()} />,
+      <Intro signals={makeSignals({ forCompany: hostile })} locale="en" />,
     )
     expect(container.querySelector('img[src="x"], [onerror]')).toBeNull()
     expect(container.textContent).toContain(hostile)
   })
 
   it('shows the name and the role', () => {
-    render(<Intro signals={makeSignals()} locale="en" onLocaleChange={vi.fn()} />)
+    render(<Intro signals={makeSignals()} locale="en" />)
     expect(screen.getByRole('heading', { level: 1, name: 'Andrey Lopes' })).toBeTruthy()
     expect(screen.getByText(/Front-end engineer with 7 years/)).toBeTruthy()
   })
 
-  it('marks the active language and reports a change', () => {
+  it('top bar: marks the active language and reports a change', () => {
     const onLocaleChange = vi.fn()
-    render(<Intro signals={makeSignals()} locale="en" onLocaleChange={onLocaleChange} />)
+    render(<TopBar locale="en" onLocaleChange={onLocaleChange} />)
     const group = screen.getByRole('group', { name: 'Language' })
     const english = within(group).getByRole('button', { name: 'English' })
     const portuguese = within(group).getByRole('button', { name: 'Português' })
@@ -53,9 +53,15 @@ describe('Intro', () => {
     expect(onLocaleChange).toHaveBeenCalledWith('pt')
   })
 
+  it('top bar: is a banner with a labelled navigation', () => {
+    render(<TopBar locale="pt" onLocaleChange={vi.fn()} />)
+    expect(screen.getByRole('banner')).toBeTruthy()
+    expect(screen.getByRole('navigation', { name: 'Seções' })).toBeTruthy()
+  })
+
   it('has no inline style attributes', () => {
     const { container } = render(
-      <Intro signals={makeSignals({ forCompany: 'Acme' })} locale="en" onLocaleChange={vi.fn()} />,
+      <Intro signals={makeSignals({ forCompany: 'Acme' })} locale="en" />,
     )
     expect(container.querySelector('[style]')).toBeNull()
   })
@@ -69,14 +75,14 @@ describe('Intro', () => {
 
     it('carries no motion classes when reduced motion is requested', () => {
       const { container } = render(
-        <Intro signals={makeSignals({ reducedMotion: true })} locale="en" onLocaleChange={vi.fn()} />,
+        <Intro signals={makeSignals({ reducedMotion: true })} locale="en" />,
       )
       expect(motionElements(container)).toHaveLength(0)
     })
 
     it('carries motion classes otherwise', () => {
       const { container } = render(
-        <Intro signals={makeSignals({ reducedMotion: false })} locale="en" onLocaleChange={vi.fn()} />,
+        <Intro signals={makeSignals({ reducedMotion: false })} locale="en" />,
       )
       expect(motionElements(container).length).toBeGreaterThan(0)
     })
@@ -92,7 +98,7 @@ describe('Intro', () => {
     ]
     it.each(cases)('has no axe violations: %s', async (_name, signals, locale) => {
       const { container } = render(
-        <Intro signals={signals} locale={locale} onLocaleChange={vi.fn()} />,
+        <Intro signals={signals} locale={locale} />,
       )
       await expectNoAxeViolations(container)
     })
@@ -113,8 +119,25 @@ describe('index.html', () => {
     expect(doc.querySelector('noscript')).toBeNull()
   })
 
+  it('describes the person in JSON-LD with only facts shown on the page', () => {
+    const block = doc.querySelector('script[type="application/ld+json"]')
+    const data = JSON.parse(block?.textContent ?? '{}') as { '@graph': { '@type': string; name?: string; sameAs?: string[] }[] }
+    const person = data['@graph'].find((entry) => entry['@type'] === 'Person')
+    expect(person?.name).toBe('Andrey Lopes')
+    expect(person?.sameAs).toEqual(['https://www.linkedin.com/in/lopes-andrey/', 'https://github.com/lopesandrey'])
+  })
+
+  it('has social preview tags with an absolute image URL and a canonical link', () => {
+    expect(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')).toMatch(/^https:\/\/.+\/og\.png$/)
+    expect(doc.querySelector('meta[name="twitter:card"]')?.getAttribute('content')).toBe('summary_large_image')
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute('href')).toMatch(/^https:\/\//)
+  })
+
   it('has no inline script and no style attributes', () => {
-    const inline = [...doc.querySelectorAll('script')].filter((s) => !s.hasAttribute('src'))
+    // A JSON-LD block is data that CSP does not execute; any other inline script is not allowed.
+    const inline = [...doc.querySelectorAll('script')].filter(
+      (s) => !s.hasAttribute('src') && s.getAttribute('type') !== 'application/ld+json',
+    )
     expect(inline).toHaveLength(0)
     expect(html).not.toMatch(/\sstyle\s*=/i)
     expect(doc.querySelector('style')).toBeNull()
