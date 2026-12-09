@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run check:headers && npm run check:budget",
-    "build:notes": "node scripts/build-notes.mjs"
+    "build:notes": "node scripts/build-notes.mjs",
+    "build:resume": "node scripts/build-resume.mjs"
   },
   "engines": {
     "node": ">=22"

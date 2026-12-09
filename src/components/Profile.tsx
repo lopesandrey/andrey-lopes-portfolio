@@ -1,3 +1,4 @@
+import { RESUME } from '../lib/resume'
 import { CareerChart } from './CareerChart'
 import { makeTranslator, type Locale, type MessageKey } from '../i18n'
 
@@ -137,6 +138,9 @@ export function Contact({ locale }: { locale: Locale }) {
       <div className="contact-links">
         <a className="cta" href={`mailto:${EMAIL}`}>
           {EMAIL}
+        </a>
+        <a className="cta cta-outline" href={RESUME[locale].href} download={RESUME[locale].filename}>
+          {t('resume.download')}
         </a>
         <a className="cta cta-outline" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
           LinkedIn

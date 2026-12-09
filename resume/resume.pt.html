@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Andrey Lopes - Currículo</title>
+<style>
+  @page { size: A4; margin: 0.34in 0.46in; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    font-size: 8.8pt;
+    line-height: 1.24;
+    color: #111;
+  }
+  h1 { margin: 0; font-size: 21pt; letter-spacing: 0.2pt; }
+  .headline { margin: 2pt 0 3pt; font-size: 10.8pt; font-weight: 700; color: #1d4ed8; }
+  .contact { margin: 0; font-size: 9.1pt; color: #333; }
+  h2 {
+    margin: 5pt 0 2.5pt;
+    padding-bottom: 2pt;
+    border-bottom: 1.2pt solid #111;
+    font-size: 10pt;
+    letter-spacing: 0.9pt;
+    text-transform: uppercase;
+  }
+  p { margin: 0 0 3pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; align-items: baseline; }
+  .role { margin-top: 3.5pt; font-weight: 700; font-size: 10.1pt; }
+  .dates { white-space: nowrap; font-size: 9pt; color: #333; }
+  .sub { margin: 0 0 1pt; color: #333; }
+  .project { margin: 3.5pt 0 1pt; font-weight: 700; }
+  .project span { font-weight: 400; color: #333; }
+  ul { margin: 0 0 2pt; padding-left: 13pt; }
+  li { margin: 0 0 1pt; }
+  .skills p { display: flex; margin-bottom: 2pt; }
+  .skills b { flex: 0 0 112pt; }
+  .project, .role { break-after: avoid; }
+  li, .row { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Andrey Lopes</h1>
+<p class="headline">Engenheiro Front-end &middot; React, TypeScript, Next.js</p>
+<p class="contact">Poços de Caldas, MG (remoto) &nbsp;|&nbsp; lopesandrey199@gmail.com &nbsp;|&nbsp; linkedin.com/in/lopes-andrey &nbsp;|&nbsp; github.com/lopesandrey</p>
+
+<h2>Resumo</h2>
+<p>Engenheiro front-end com 7 anos de experiência em aplicações com React e TypeScript, a maior parte para clientes corporativos da América do Norte, com Node.js no back-end do projeto mais recente. Trabalho em sistemas com fluxos de aprovação, controle de acesso por perfil e telas com muitos dados; quando nenhuma biblioteca atendeu, construí um gráfico de Gantt do zero. Defini a arquitetura em três projetos, dois junto ao líder técnico e um sozinho. Uso agentes de IA para programar todos os dias (Claude Code, MCP) e ajudei um time de produção a montar um pipeline de entrega com IA.</p>
+
+<h2>Competências</h2>
+<div class="skills">
+  <p><b>Front-end</b><span>TypeScript, JavaScript, React, Next.js, React Router, Zustand, TanStack Query (React Query), React Hook Form, Yup, Chakra UI, Ant Design, Tailwind CSS, Vite</span></p>
+  <p><b>Back-end</b><span>Node.js, Express, Python, Flask, SQLite, OpenAPI, Docker</span></p>
+  <p><b>Testes e qualidade</b><span>Vitest, React Testing Library, Playwright, Sentry, SonarQube</span></p>
+  <p><b>Engenharia com IA</b><span>Claude Code (skills e fluxos de agentes), Model Context Protocol (MCP), API do Claude, revisão de código com apoio de LLM, LLMs locais (Ollama)</span></p>
+</div>
+
+<h2>Experiência</h2>
+
+<div class="row role"><span>Analista de Desenvolvimento, Venturus</span><span class="dates">mar. 2020 a nov. 2026</span></div>
+<p class="sub">Tempo integral, remoto. Aplicações web para clientes corporativos da América do Norte. Os projetos são confidenciais, por isso os clientes não são citados.</p>
+
+<p class="project">Plataforma de gestão de fornecedores e contratos <span>(empresa de tecnologia de grande porte, dez. 2025 a nov. 2026)</span></p>
+<ul>
+  <li>Trabalhei na gestão de usuários, no controle de tempo de trabalho e na área administrativa.</li>
+  <li>Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis administrativos, e reconstruí a tela de ordens de compra e o menu de conta com foco em acessibilidade.</li>
+  <li>Criei endpoints OpenAPI com testes de integração, numa base com mais de 130 arquivos de teste. Configurei o Sentry do zero e reduzi a complexidade apontada pelo SonarQube.</li>
+  <li>Construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build; minha parte foram as skills e os fluxos do Claude Code.</li>
+</ul>
+
+<p class="project">Gestão de estações de fábrica <span>(2025)</span></p>
+<ul>
+  <li>Front-end para gerenciar estações de fábrica: o que cada estação precisa para montar um produto, com as listas de materiais (BOM) e seus itens.</li>
+</ul>
+
+<p class="project">Aplicação de pesquisa de ações e opções <span>(2025, alguns meses)</span></p>
+<ul>
+  <li>Construí todo o front-end sozinho, a partir de um repositório vazio, e escolhi arquitetura, estrutura e bibliotecas: React, Zustand, React Query, React Hook Form, Yup, Chakra UI e React Router.</li>
+</ul>
+
+<p class="project">Sistema de orçamento <span>(2022 a 2024)</span></p>
+<ul>
+  <li>Principal contribuidor do front-end; escolhi arquitetura, estrutura e tecnologias junto ao líder técnico e construí os fluxos de aprovação.</li>
+  <li>Construí um gráfico de Gantt do zero, porque nenhuma biblioteca de gráficos atendia à visão de planejamento que o sistema exigia.</li>
+  <li>Reorganizei as rotas, que ficavam em arquivos muito grandes, sem módulos, sem separação por perfil e com loops desnecessários. O tempo de carregamento caiu cerca de 50%.</li>
+</ul>
+
+<p class="project">Planejamento orçamentário <span>(2023)</span></p>
+<ul>
+  <li>Defini a arquitetura junto ao líder técnico, migrei o build para Vite e Vitest, atualizei o Ant Design e entreguei painéis em Tableau.</li>
+</ul>
+
+<p class="project">Análise de dados acústicos <span>(2020 a 2022)</span></p>
+<ul>
+  <li>Reescrevi em React um sistema desktop legado em Java/JavaFX.</li>
+</ul>
+
+<div class="row role"><span>Desenvolvedor Web Front-end, MB Labs Aplicativos</span><span class="dates">ago. 2019 a fev. 2020</span></div>
+<ul>
+  <li>Front-end em Angular 8 e TypeScript de uma aplicação web com back-end .NET (Entity Framework).</li>
+</ul>
+
+<h2>Projetos pessoais</h2>
+<p class="project">B3 Stock Analysis <span>(github.com/lopesandrey/stock-analysis)</span></p>
+<ul><li>Análise de ações brasileiras com Next.js 16, React 19, TypeScript e TanStack Query sobre uma API em Python/Flask: pontuação, padrões de candle, scanner do IBOV, backtesting de recomendações passadas e explicações geradas pela API do Claude.</li></ul>
+<p class="project">BR Setups <span>(github.com/lopesandrey/br-setups)</span></p>
+<ul><li>Plataforma para compartilhar setups de carros de automobilismo virtual, feita com Next.js 16, Supabase e Cloudflare R2.</li></ul>
+<p class="project">generate-story <span>(github.com/lopesandrey/generate-story)</span></p>
+<ul><li>CLI que gera stories do Storybook para componentes React usando um LLM local (Ollama).</li></ul>
+
+<h2>Formação</h2>
+<div class="row"><span>UNINTER: Tecnólogo em Análise e Desenvolvimento de Sistemas</span><span class="dates">2018 a 2020</span></div>
+<div class="row"><span>Etec Arnaldo Pereira Cheregatti: Técnico em Informática</span><span class="dates">2017 a 2018</span></div>
+
+</body>
+</html>

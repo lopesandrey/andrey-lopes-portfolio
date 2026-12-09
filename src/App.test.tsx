@@ -101,4 +101,12 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Português' }))
     expect(spy).toHaveBeenCalledTimes(1)
   })
+
+  it('links the résumé in the visitor language and changes the link with the language', () => {
+    render(<App />)
+    const link = () => screen.getAllByRole('link', { name: /résumé|currículo/i }).map((a) => a.getAttribute('href'))
+    expect(link()).toEqual(['/Andrey-Lopes-Resume.pdf', '/Andrey-Lopes-Resume.pdf'])
+    fireEvent.click(screen.getByRole('button', { name: 'Português' }))
+    expect(link()).toEqual(['/Andrey-Lopes-Curriculo.pdf', '/Andrey-Lopes-Curriculo.pdf'])
+  })
 })

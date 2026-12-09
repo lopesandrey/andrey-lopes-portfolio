@@ -24,6 +24,7 @@ export const pt: Record<MessageKey, string> = {
   'adapt.referrer':
     'Percebi que você chegou de {host}, o site que o seu navegador disse ter apontado para cá.',
   'hero.cta': 'Ver meus trabalhos',
+  'resume.download': 'Baixar currículo (PDF)',
   'graph.title':
     'O grafo de conhecimento',
   'graph.explain':

@@ -1,3 +1,4 @@
+import { RESUME } from '../lib/resume'
 import { useId, type ReactNode } from 'react'
 import { translate, type Locale, type MessageKey } from '../i18n'
 import type { AskAnswer } from '../shared/ask'
@@ -122,6 +123,9 @@ export function Intro({ signals, locale, onLocaleChange, controls, onAnswer = ()
               </a>
               <a className="cta cta-outline" href="#ask">
                 {t('hero.cta2')}
+              </a>
+              <a className="hero-resume" href={RESUME[locale].href} download={RESUME[locale].filename}>
+                {t('resume.download')}
               </a>
             </div>
           </div>

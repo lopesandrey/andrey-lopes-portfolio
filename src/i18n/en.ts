@@ -18,6 +18,7 @@ export const en = {
   'adapt.greeting': 'I greeted {company} by name because the link you followed included it.',
   'adapt.referrer': 'I noticed you arrived from {host}, the site your browser said linked here.',
   'hero.cta': 'See my work',
+  'resume.download': 'Download résumé (PDF)',
   'graph.title':
     'The knowledge graph',
   'graph.explain':
