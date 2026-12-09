@@ -18,7 +18,7 @@ export const pt: Record<MessageKey, string> = {
   'graph.title':
     'O grafo de conhecimento',
   'graph.explain':
-    'Empresas, projetos, tecnologias e hobbies, e como se conectam. O Claude usa o grafo para perguntas sobre relações, como um hobby que virou projeto. Depois de uma resposta, os conceitos usados ficam em destaque.',
+    'Empresas, projetos, tecnologias e hobbies, e como se conectam. Os conceitos da última resposta ficam em destaque.',
   'graph.pick': 'Escolha um conceito',
   'graph.svgLabel':
     'Diagrama da carreira, dos projetos e dos interesses do Andrey e de como se conectam',
@@ -79,11 +79,11 @@ export const pt: Record<MessageKey, string> = {
   'about.title':
     'Engenheiro front-end para aplicações corporativas complexas',
   'about.p1':
-    'Engenheiro front-end com 7 anos de experiência, principalmente em aplicações corporativas para clientes da América do Norte, com React e TypeScript, e com Node.js no back-end no projeto mais recente.',
+    'A maior parte do meu trabalho foi em aplicações corporativas para clientes da América do Norte, e o projeto mais recente também tinha back-end em Node.js.',
   'about.p2':
-    'Os sistemas em que trabalho têm muita regra de negócio: fluxos de aprovação, permissões por perfil e telas que apresentam um grande volume de dados ao mesmo tempo. Meu foco são componentes que dão conta dessa complexidade e continuam fáceis de manter. Isso inclui visualização de dados: quando nenhuma biblioteca de gráficos atendia ao comportamento exigido, construí um gráfico de Gantt do zero.',
+    'Defini a arquitetura em três projetos, dois com o líder técnico e um sozinho.',
   'about.p3':
-    'Em três projetos defini arquitetura, estrutura e bibliotecas, em dois deles com o líder técnico e em um de forma independente. Uso agentes de IA para programar todos os dias. No último time, escrevi as skills e os fluxos do Claude Code do pipeline de entrega com IA e construí um servidor MCP para revisão de código.',
+    'Uso agentes de IA para programar todos os dias. No último time, escrevi as skills do Claude Code do pipeline de entrega com IA e um servidor MCP para revisão de código.',
   'about.note':
     'Os projetos de clientes são confidenciais, então aparecem sem nomes.',
   'about.venturus.period':
@@ -95,25 +95,25 @@ export const pt: Record<MessageKey, string> = {
   'about.ch1.period':
     'dez 2025 a nov 2026',
   'about.ch1.body':
-    'Trabalhei na gestão de usuários, no controle de horas trabalhadas e na área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, com novos perfis de administrador, e refiz a tela de pedidos de compra e o menu da conta com foco em acessibilidade. Criei endpoints em Node.js e Express, documentados com OpenAPI e cobertos por testes de integração. Configurei o Sentry do zero, reduzi a complexidade apontada pelo SonarQube e construí um servidor MCP que revisa código conforme os padrões do time. O time montou um pipeline de IA da análise da tarefa até a revisão e o build; minha parte foram as skills e os fluxos do Claude Code. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod, Zustand, Node.js e Express.',
+    'Gestão de usuários, controle de horas trabalhadas e área administrativa. Implementei controle de acesso por perfil no front-end e no back-end, refiz a tela de pedidos de compra com foco em acessibilidade e criei endpoints em Node.js e Express, com OpenAPI e testes de integração. Configurei o Sentry e reduzi a complexidade apontada pelo SonarQube. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod, Zustand, Node.js e Express.',
   'about.ch2.title':
     'Gestão de estações de fábrica',
   'about.ch2.period':
     '2025',
   'about.ch2.body':
-    'Construí o front-end de gestão de estações de fábrica: o que cada estação precisa para montar um produto, com as listas de materiais (BOM) e seus itens. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form e Zod.',
+    'Construí o front-end que controla o que cada estação precisa para montar um produto, com as listas de materiais (BOM). Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form e Zod.',
   'about.ch3.title':
     'Aplicação de pesquisa de ações e opções',
   'about.ch3.period':
     '2025',
   'about.ch3.body':
-    'Construí o front-end inteiro sozinho, a partir de um repositório vazio, e escolhi arquitetura, estrutura e bibliotecas: React, Zustand, React Query, React Hook Form, Yup, Chakra UI e React Router.',
+    'Construí o front-end inteiro sozinho e escolhi a arquitetura e as bibliotecas: React, Zustand, React Query, React Hook Form, Yup, Chakra UI e React Router.',
   'about.ch4.title':
     'Sistema de orçamento com fluxos de aprovação',
   'about.ch4.period':
     '2022 a 2024',
   'about.ch4.body':
-    'Fui o principal desenvolvedor front-end: escolhi a arquitetura com o líder técnico e construí os fluxos de aprovação. Construí um gráfico de Gantt do zero, porque nenhuma biblioteca de gráficos atendia à visão de planejamento que o sistema exigia. As rotas ficavam em arquivos enormes, sem módulos, sem separação por perfil e com loops desnecessários. Separei tudo, e o tempo de carregamento caiu cerca de 50%. Stack: React, styled-components e RTK Query.',
+    'Fui o principal desenvolvedor front-end: escolhi a arquitetura com o líder técnico e construí os fluxos de aprovação. Construí um gráfico de Gantt do zero, porque nenhuma biblioteca atendia, e separei os arquivos de rotas, o que reduziu o tempo de carregamento em cerca de 50%. Stack: React, styled-components e RTK Query.',
   'about.mb.period':
     'ago 2019 a fev 2020',
   'about.mb.role':

@@ -14,7 +14,7 @@ export const en = {
   'graph.title':
     'The knowledge graph',
   'graph.explain':
-    'Companies, projects, technologies and hobbies, and how they connect. Claude uses it for questions about relationships, such as how a hobby became a project. After an answer, the concepts it used are highlighted.',
+    'Companies, projects, technologies and hobbies, and how they connect. The concepts behind the last answer are highlighted.',
   'graph.pick': 'Pick a concept',
   'graph.svgLabel':
     'Diagram of Andrey\'s career, projects and interests and how they connect',
@@ -75,11 +75,11 @@ export const en = {
   'about.title':
     'Front-end engineer for complex business applications',
   'about.p1':
-    'Front-end engineer with 7 years of experience, mostly on enterprise applications for North American clients, using React and TypeScript, with Node.js on the back end in my most recent project.',
+    'Most of my work has been on enterprise applications for North American clients, and my latest project also had a Node.js back end.',
   'about.p2':
-    'The systems I work on carry heavy business rules: approval flows, role-based permissions and screens that present a large amount of data at once. My focus is on components that handle that complexity and stay maintainable. This includes data visualization; when no charting library supported the required behavior, I built a Gantt chart from scratch.',
+    'I defined the architecture on three projects, two with the tech lead and one alone.',
   'about.p3':
-    'On three projects I defined the architecture, structure and libraries, two of them with the tech lead and one independently. I use AI coding agents daily. On my last team I wrote the Claude Code skills and workflows for its AI delivery pipeline and built an MCP server for code review.',
+    'I use AI coding agents daily. On my last team I wrote the Claude Code skills for our AI delivery pipeline and an MCP server for code review.',
   'about.note':
     'Client work is confidential, so projects are described without names.',
   'about.venturus.period':
@@ -95,19 +95,19 @@ export const en = {
   'about.ch2.period':
     '2025',
   'about.ch2.body':
-    'Built the front end for managing factory stations: what each station needs to build a product, with its bills of materials (BOM) and their items. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form and Zod.',
+    'Built the front end that tracks what each station needs to build a product, with its bills of materials (BOM). Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form and Zod.',
   'about.ch3.title':
     'Stock and options research application',
   'about.ch3.period':
     '2025',
   'about.ch3.body':
-    'Built the whole front end alone, from an empty repository, and chose the architecture, structure and libraries: React, Zustand, React Query, React Hook Form, Yup, Chakra UI and React Router.',
+    'Built the whole front end alone and chose the architecture and libraries: React, Zustand, React Query, React Hook Form, Yup, Chakra UI and React Router.',
   'about.ch4.title':
     'Budgeting system with approval flows',
   'about.ch4.period':
     '2022 to 2024',
   'about.ch4.body':
-    'Main front-end contributor; chose the architecture with the tech lead and built the approval flows. Built a Gantt chart from scratch because no charting library supported the planning view the system needed. The routes lived in huge files with no modules, no role separation and needless loops. I split them up, and load time dropped by about 50%. Stack: React, styled-components and RTK Query.',
+    'Main front-end contributor; chose the architecture with the tech lead and built the approval flows. Built a Gantt chart from scratch when no library fit, and split the oversized route files, which cut load time by about 50%. Stack: React, styled-components and RTK Query.',
   'about.mb.period':
     'Aug 2019 to Feb 2020',
   'about.mb.role':
@@ -163,7 +163,7 @@ export const en = {
   'intro.photoAlt':
     'Portrait of Andrey Lopes',
   'about.ch1.body':
-    'Worked on user management, work-time tracking and the admin area. Built role-based access control across front end and back end, including new admin profiles, and rebuilt the purchase-order screen and the account menu with a focus on accessibility. Added Node.js and Express endpoints, documented with OpenAPI and covered by integration tests. Set up Sentry from scratch, reduced the complexity flagged by SonarQube and built an MCP server that reviews code against the team\'s standards. The team built an AI pipeline from task analysis to review and build; my part was the Claude Code skills and workflows. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod, Zustand, Node.js and Express.',
+    'User management, work-time tracking and the admin area. Built role-based access across front end and back end, rebuilt the purchase-order screen with a focus on accessibility, and added Node.js and Express endpoints with OpenAPI docs and integration tests. Set up Sentry and reduced the complexity flagged by SonarQube. Stack: React, Tailwind CSS, React Query, Radix UI, React Hook Form, Zod, Zustand, Node.js and Express.',
   'about.ch6.title':
     'Acoustic data analysis',
   'about.ch6.period':

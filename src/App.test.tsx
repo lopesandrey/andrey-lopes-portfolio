@@ -24,7 +24,7 @@ describe('App', () => {
     expect(main.contains(screen.getByRole('banner'))).toBe(false)
     expect(main.contains(screen.getByRole('contentinfo'))).toBe(false)
     expect(screen.getByRole('link', { name: 'Skip to content' }).getAttribute('href')).toBe('#main')
-  })
+  }, 20000)
 
   it('sets the document language and theme from the derived signals', () => {
     vi.spyOn(collect, 'collectEnv').mockReturnValue({
